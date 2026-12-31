@@ -1845,12 +1845,10 @@ html.js .bottle-flow image.is-filled {
   line-height: inherit;
   letter-spacing: inherit;
   text-align: left;
-  text-decoration: underline dotted rgba(31, 62, 52, .45);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .3em;
+  text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color .2s ease, text-decoration-color .2s ease;
+  transition: color .2s ease;
 }
 .evidence-trigger::after {
   display: inline-block;
@@ -1865,10 +1863,36 @@ html.js .bottle-flow image.is-filled {
 .evidence-trigger:hover,
 .evidence-trigger[aria-expanded="true"] {
   color: var(--terracotta);
-  text-decoration-color: var(--terracotta);
 }
 .evidence-trigger:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
 .evidence-trigger--title { display: inline; text-align: left; }
+.evidence-char {
+  display: inline-block;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .3em;
+  text-decoration-color: rgba(196, 106, 78, .58);
+  transition: text-decoration-color .2s ease;
+}
+.evidence-trigger:hover .evidence-char,
+.evidence-trigger[aria-expanded="true"] .evidence-char { text-decoration-color: var(--terracotta); }
+@keyframes evidence-char-pop {
+  0% { transform: translateY(0); }
+  36% { transform: translateY(-.3em) rotate(-3deg); }
+  66% { transform: translateY(.06em) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.evidence-trigger:hover .evidence-char,
+.evidence-trigger:focus-visible .evidence-char {
+  animation: evidence-char-pop .48s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 22ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .evidence-trigger:hover .evidence-char,
+  .evidence-trigger:focus-visible .evidence-char { animation: none; }
+}
 
 .evidence-popover {
   position: fixed;
@@ -1958,4 +1982,17 @@ html.js .bottle-flow image.is-filled {
 .evidence-popover__image { margin-inline: auto; }
 @media (max-width: 560px) {
   .evidence-popover__image { max-height: min(22vh, 220px); }
+}
+
+
+/* The four later pages use the same little daisy cursor as the cover's TOC. */
+body[data-view="about"],
+body[data-view="work"],
+body[data-view="skills"],
+body[data-view="contact"],
+body[data-view="about"] *,
+body[data-view="work"] *,
+body[data-view="skills"] *,
+body[data-view="contact"] * {
+  cursor: url("../book/daisy-cursor.png") 15 15, auto;
 }

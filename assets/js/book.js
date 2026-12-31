@@ -498,6 +498,32 @@
     window.setTimeout(reveal, 50);
   }
 
+  // Split each evidence trigger into individual characters for the hover pop.
+  doc.querySelectorAll(".evidence-trigger").forEach((trigger) => {
+    let letterIndex = 0;
+    const split = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (!node.textContent) return;
+        const fragment = doc.createDocumentFragment();
+        [...node.textContent].forEach((char) => {
+          if (/\s/.test(char)) {
+            fragment.appendChild(doc.createTextNode(char));
+            return;
+          }
+          const span = doc.createElement("span");
+          span.className = "evidence-char";
+          span.textContent = char;
+          span.style.setProperty("--i", String(letterIndex++));
+          fragment.appendChild(span);
+        });
+        node.replaceWith(fragment);
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "BR") {
+        [...node.childNodes].forEach(split);
+      }
+    };
+    [...trigger.childNodes].forEach(split);
+  });
+
   evidencePopup?.addEventListener("pointerdown", (event) => event.stopPropagation());
   evidenceCloseButton?.addEventListener("click", () => closeEvidence());
   evidenceImage?.addEventListener("load", () => {
