@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，小书终稿微调版）
-最新首页提交：`b03ed0f`（已上线，待验收；`27ae98e` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，小书证书弹层版）
+最新首页提交：`142e761`（已上线，待验收；`b03ed0f` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书终稿微调版（commit `b03ed0f`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书证书弹层版（commit `142e761`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（最新 `b03ed0f`，已上线）
+  - 首页：<https://michi12138.github.io/>（最新 `142e761`，已上线）
   - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
@@ -88,6 +88,13 @@
   - 许愿瓶：`.bottle-flow image` 默认 `opacity:0; scale:.44; translate:0 16px`，按 y+height 从瓶底向上排序，进入 Contact 时 450ms 后每 280ms add `.is-filled`，14 朵约 4.5s 填满；reduced-motion 立即全显；每次重进可重播。CSS transition 使用 opacity/scale/translate（transform-box:fill-box）。
   - 本地验证：删字 0 残留（2026 仅剩简历日期）；语言行两者 computed `13.12px/500/rgb(31,62,52)` 同一行；`PHONE 17622681234 COPY` / `EMAIL` / `GITHUB` 顺序；瓶填充计数 0.1s=0 → 0.8s=2 → 1.9s=6 → 5s=14/14；真鼠标 COPY 手机号→COPIED/“手机号已复制”；390宽无横向溢出，3 行、14 朵。
   - 线上验证（b03ed0f）：`book.html` 无 Portrait/Vol 文本、有 copy-phone/17622681234；book.js 有 startBottleFill/bottleTimers；BarcodeDetector 验证的 QR 资产仍在；线上 headless `#contact` 三行正确、5.2s 后 14/14 填充、语言样式同、console 0。
+- **点击证书局部弹层（2027-01-01，commit `142e761`，已上线待验收）**：
+  - 用户发来三张证书照片，要求：About 奖项「全国大学生数学建模竞赛」点开→绿色数学建模证书（图3）；「全国物流设计大赛」点开→物流证书（图2）；Work 第一张「课堂多模态质量评价系统」点开→大创结题证书（图1）。参考 InlineHoverReveals 的局部卡片思路，但这里是 click 触发、不用全屏遮罩。
+  - 资产：`assets/awards/modeling.jpg` (1000×792，133K，裁边)、`logistics.jpg` (1200×899，249K，手动逆时针转90°+裁剪)、`project.jpg` (992×1618，169K)；三张都加了轻对比度/锐度。未上传未裁原图。
+  - 交互：`.evidence-trigger`（button，继承原字，点状下划线 + ↘/↗ arrow），`data-evidence` 映射；`#evidence-popover` 是 position:fixed 奶油纸卡，宽≤410、图片 max-height min(31vh,300)（手机 max-height 22vh），暗绿边 + 阴影 + 指向词的小三角 + 关闭× + caption；点击词在文字上方14px居中弹出（空间不够转下方；手机修正后 above），不设 backdrop。点相同词关闭；点另词换图且只有一张；Esc、点外、滚动、resize、切换章节关闭；Esc 还焦点到 trigger；用 `aria-expanded`/`aria-controls`/`role=dialog` `aria-modal=false`。
+  - JS 细节：`evidenceData` 3 项含 src/width/height/alt/caption；`placeEvidence()` 算 offsetWidth/offsetHeight + 视口 clamp，箭头 `--arrow-x`；`ResizeObserver` 和 image load 后重定位；rAF+50ms 兜底加 `.is-open`；hover/focus 预载。`show()` 开始先 `closeEvidence`。
+  - 验证：本地 1440×900 三处实际点击，`open=true`/`placement=above`/naturalWidth 1000、1200、992；建模和物流上边界与 trigger 间距 14px（用 offsetHeight + style.top 对比；headless transition 的 getBoundingRect 会带 scale .96 误差）；手机 390：modeling pop 279×221，project 322×221，均 above 且视口内，无横向溢出；Esc 关且 focus 回 logistics，点外关，同词 toggle，换页关，滚动事件 console 0。
+  - 线上验证：book.html 有 3 个 trigger + popover；book.js/CSS 含 evidence；3 张 image 均 200（物流第一次 30s 超时，重抓完整 254618 bytes 且 sha256 与本地一致）；live headless About modeling→above nw1000、Work project→above nw992、console 0。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
 
@@ -389,3 +396,12 @@
 - Contact 行顺序改为 PHONE (`17622681234`, tel/COPY) → EMAIL (`3395838377@qq.com`, COPY) → GITHUB。复制改成 `button[data-copy]` 通用；真点击手机 COPY 播报“手机号已复制”。
 - 瓶子：`.bottle-flow image` 默认 opacity0 / scale .44 / translateY16px；进入 Contact 450ms 后按从下到上排序每 280ms 加 `.is-filled`，14 朵约 4.5s 填满；reduced-motion 直接全显；离开/重进重置。
 - 验证：0.1s=0 → 0.8s=2 → 1.9s=6 → 5s=14/14，线上也 0→14；语言样式同；390 宽无溢出；console 0。
+
+
+### 2027-01-01 · 证书点击弹层 — commit `142e761`
+
+- 用户上传三张证书并要求用 InlineHoverReveals 那类「点击相应文字才弹出图片」：About 奖项「全国大学生数学建模竞赛」→图3；「全国物流设计大赛」→图2；Work 第一张「课堂多模态质量评价系统」→图1；要浮现在文字上方一点、不要全覆盖页面。
+- 资产 `assets/awards/`：modeling.jpg（1000×792，133K，裁边）、logistics.jpg（1200×899，249K，原图横拍已逆时针旋转90°）、project.jpg（992×1618，169K）；均略调对比/锐度。原始上传未放入仓库。
+- 交互：`.evidence-trigger` button（继承原文字，点状下划线+↗）、`data-evidence` key；全局 `#evidence-popover` fixed 奶油卡（`role=dialog` `aria-modal=false`，caption 为 labelledby，close×，最大宽410，图 max-height min(31vh,300)，手机22vh），local anchor，无 backdrop。默认放上字上方14px居中、clamp视口；空间不够才下方。点击同词关闭，点不同词换图，Esc/点外/滚动/resize/换页关闭，Esc回焦 trigger；同时只有一张。
+- JS：`evidenceData`（src/w/h/alt/caption）、`placeEvidence` 用 offsetWidth/offsetHeight 与 clamp；ResizeObserver、image load 后重定位；rAF + 50ms 兜底 reveal；pointerenter/focus 预载；`show` 开首 close。
+- 验证：1440 三处 click→`open=true` / `placement=above` / naturalWidth 1000、1200、992；手机390 modeling pop279×221、project pop322×221均 above 且在屏内，无横向溢出；Esc 后 focus logistics；同词 toggle、点外、换页均关；旧滚轮换页/视差/瓶子/复制回归通过，console 0。线上 book.html 有3 trigger+popover，book.js/CSS 含 evidence，3 图200（物流首次 curl timeout，重抓完整 254618 字节且 sha 与本地同），live headless About modeling+Work project 实地点击通过。

@@ -13,18 +13,18 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 本地根目录：`/Users/michi/Downloads/个人网站`
 - 发布：GitHub Pages，`main` 分支根目录；产品入口是 `index.html`
 - 当前实现：静态 HTML / CSS / JS，无构建步骤（AI 选择，技术选型用户未确认）；角色试演页 `character-lab.html` 用原生 JS 做 2.5D 动效
-- 已下载两个参考方向：内嵌悬停显现、空间深度滚动。两者都还不是已确认的产品需求。
+- 已下载两个参考方向：内嵌悬停显现（本轮按「点击文字→局部证书卡片」落地）、空间深度滚动（已用于章节连续转场与视差）。
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
 - 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
-- 当前首页/个人小书：<https://michi12138.github.io/>（已上线 `b03ed0f`：图1字体「你好，我是李淼。」＋ Daria 英文按钮 → `book.html` 书页 → 按目录变雏菊图标进入 3 章 → Contact＋逐朵填满的雏菊许愿瓶；v3 在标题下方会打招呼；最新删了 2026 装饰/V3 图注，新增手机号行；详见 PROJECT_MEMORY 与 DARIA_STUDIO_NOTES.md）
+- 当前首页/个人小书：<https://michi12138.github.io/>（已上线 `142e761`：图1字体「你好，我是李淼。」＋ Daria 英文按钮 → `book.html` 书页 → 按目录变雏菊图标进入 3 章 → Contact＋逐朵填满的雏菊许愿瓶；v3 在标题下方会打招呼；最新新增 About 奖项与 Work 第一项目的点击局部证书弹层；详见 PROJECT_MEMORY 与 DARIA_STUDIO_NOTES.md）
 
 ## 关键目录
 
 | 路径 | 用途 |
 | --- | --- |
-| `index.html` | 首页最新版（`b03ed0f`）：墨绿暗夜 + 60% 白雏菊 + 图1字体「你好，我是李淼。」+ Daria 英文按钮（无 tagline/小字）；点击进 `book.html`；无像素字、无框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
-| `book.html` | 新版个人小书（`b03ed0f`）：图1式书页（肖像＋打开的小书／目录，无 2026 装饰）→ `#about` `#work` `#skills` `#contact`；v3 在标题下问候、目录雏菊点击 morph、滚轮/触摸连续延伸、Contact 有手机号行、许愿瓶逐朵填满 |
+| `index.html` | 首页最新版（`142e761`）：墨绿暗夜 + 60% 白雏菊 + 图1字体「你好，我是李淼。」+ Daria 英文按钮（无 tagline/小字）；点击进 `book.html`；无像素字、无框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
+| `book.html` | 新版个人小书（`142e761`）：图1式书页（肖像＋打开的小书／目录，无 2026 装饰）→ `#about` `#work` `#skills` `#contact`；v3 在标题下问候、目录雏菊点击 morph、滚轮/触摸连续延伸、Contact 有手机号行、许愿瓶逐朵填满；About 奖项/Work 第一项点击显示局部证书弹层（`assets/awards/`） |
 | `DARIA_STUDIO_NOTES.md` | Daria Studio 参考站的结构/文案/星瓶/字体/滚动静止点笔记；只参考不复制资产 |
 | `character-lab.html` | 已上线的 2.5D 小人试演页（`95690df`）；用户反馈像纸片，跑动已暂停，不再迭代 |
 | `daisy-background.html` | 小雏菊背景最新版（`2039920`）：暖光束、写实彩色雏菊慢开满、整朵花上浮、点小花停住；无可见文字；未并入首页 |
