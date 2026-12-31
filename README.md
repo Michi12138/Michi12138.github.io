@@ -6,3 +6,8 @@
 - 仓库：<https://github.com/Michi12138/Michi12138.github.io>
 
 首页文件是 `index.html`，直接编辑后推送到 `main` 分支即可更新。
+
+## 角色试演
+
+- 可动小人试演：<https://michi12138.github.io/character-lab.html>
+- 已确认的 v3 角色设定稿：`assets/character/michi-pixar-v3.png`

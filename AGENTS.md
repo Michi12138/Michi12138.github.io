@@ -2,25 +2,28 @@
 
 本文件是接手本项目的 AI agent 的简短入口。项目现状、已确认决定、验收状态、证据和历史以 [PROJECT_MEMORY.md](PROJECT_MEMORY.md) 为准，开始工作前先读它。
 
-> 本版整理于 2026-12-31。凡标为「AI 建议（未确认）」「待确认」的内容只是默认草案，不是用户已确认的规则。
+> 本版整理于 2026-12-31，2027-01-01 补充角色试演进度。凡标为「AI 建议（未确认）」「待确认」的内容只是默认草案，不是用户已确认的规则。
 
 ## 项目背景
 
-Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHub（账号 `Michi12138`）。目前只有一个临时占位页；真实内容、视觉设计和交互都还没有开始。
+Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHub（账号 `Michi12138`）。线上首页仍是临时占位页；角色可动试演页已上线；首页视觉和真实内容尚未定稿。
 
 - 线上：<https://michi12138.github.io/>
 - 仓库：<https://github.com/Michi12138/Michi12138.github.io>
 - 本地根目录：`/Users/michi/Downloads/个人网站`
 - 发布：GitHub Pages，`main` 分支根目录；产品入口是 `index.html`
-- 当前实现：单文件静态 HTML / CSS / JS，无构建步骤（AI 选择，技术选型用户未确认）
+- 当前实现：静态 HTML / CSS / JS，无构建步骤（AI 选择，技术选型用户未确认）；角色试演页 `character-lab.html` 用原生 JS 做 2.5D 动效
 - 已下载两个参考方向：内嵌悬停显现、空间深度滚动。两者都还不是已确认的产品需求。
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
+- 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`，待验收动效）
 
 ## 关键目录
 
 | 路径 | 用途 |
 | --- | --- |
-| `index.html` | 当前唯一产品页面，临时占位页，待用户验收 |
+| `index.html` | 首页；线上仍是 `4373bd7` 的占位页；本地有未提交的雏菊书页 WIP，**不要误推** |
+| `character-lab.html` | 已上线的可动小人试演页（`95690df`，待用户验收动效） |
+| `assets/character/` | v3 已确认角色设定稿、透明抠图、网页 WebP；v1/v2 为非最终试稿 |
 | `README.md` | 项目简介与网站地址 |
 | `AGENTS.md` | 本文件，agent 入口 |
 | `PROJECT_MEMORY.md` | 当前快照、决定、验收状态、历史；本项目唯一项目记忆 |
@@ -28,7 +31,7 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 | `references/InlineHoverReveals/` | Codrops 内嵌悬停参考代码（本地、已 gitignore） |
 | `references/DepthScrollEffects/` | Codrops 空间深度滚动参考代码（本地、已 gitignore） |
 | `references/threejs-docs-llms.txt` | three.js 官方 `docs/llms.txt` 的本地副本 |
-| `~/.dsh/skills/` | 用户级 DSH skills，共 22 个相关 skill（不在仓库内） |
+| `~/.dsh/skills/` | 用户级 DSH skills（GSAP / three.js / Bailian 系列等，以目录实际情况为准；不在仓库内） |
 | `~/.local/bin/gh` | GitHub CLI 2.108.0（不在仓库内） |
 
 ## 开始工作前
