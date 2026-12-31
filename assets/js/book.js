@@ -9,10 +9,9 @@
   const viewNodes = [...doc.querySelectorAll("[data-view]")];
   const views = new Map(viewNodes.map((node) => [node.dataset.view, node]));
   const tabs = [...doc.querySelectorAll(".chapter-tab")];
-  const book = doc.getElementById("book");
-  const mascot = doc.querySelector(".book-mascot");
   const viewStatus = doc.getElementById("view-status");
   const scrollMemory = Object.create(null);
+  const viewOrder = [...views.keys()];
   const titles = {
     cover: "李淼 · 一本关于我的小书",
     about: "01 个人介绍 · 李淼的小书",
@@ -39,7 +38,6 @@
   let current = hashView();
   let busy = false;
   let queued = null;
-  let mascotTab = tabs[0] || null;
 
   function applyVisibility(name) {
     for (const [key, node] of views) {
@@ -91,7 +89,11 @@
     updateTitleAndStatus(name);
     window.scrollTo({ top: scrollMemory[name] || 0, left: 0, behavior: "instant" });
     setProgress(name);
-    if (name === "cover") requestAnimationFrame(() => placeMascot(mascotTab));
+    updateScrollDepth(name);
+    if (name === "cover") {
+      tabs.forEach((tab) => tab.classList.remove("is-blooming"));
+      scheduleMichiGreeting(650);
+    }
     if (focus) focusHeading(name);
   }
 
@@ -120,6 +122,7 @@
     } else if (historyMode === "replace") {
       history.replaceState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
     }
+    if (animate && !reduceMotion.matches) launchDaisyFlight();
 
     const done = () => {
       busy = false;
@@ -193,6 +196,7 @@
       tabs[0]?.focus();
       return;
     }
+    if (link.classList.contains("chapter-tab")) link.classList.add("is-blooming");
     show(link.dataset.go, { historyMode: "push" });
   });
 
@@ -241,6 +245,7 @@
       image.style.setProperty("--y", `${(-8 + random() * 112).toFixed(2)}%`);
       image.style.setProperty("--size", `${Math.round((small ? 38 : 55) + random() * (small ? 52 : 86))}px`);
       image.style.setProperty("--o", (0.1 + random() * 0.16).toFixed(2));
+      image.dataset.speed = (0.035 + random() * 0.11).toFixed(3);
       image.style.setProperty("--r", `${Math.round(-30 + random() * 60)}deg`);
       image.style.setProperty("--dr", `${Math.round(-20 + random() * 40)}deg`);
       image.style.setProperty("--dx", `${Math.round(-20 + random() * 40)}px`);
@@ -278,37 +283,151 @@
     requestAnimationFrame(() => {
       scrollQueued = false;
       setProgress(current);
+      updateScrollDepth(current);
     });
   }, { passive: true });
 
-  // ----- Place the saved V3 little Michi above the directory ----------------
-  function placeMascot(tab) {
-    if (!book || !mascot || book.hidden || !tab) return;
-    const label = tab.querySelector(".chapter-tab__label") || tab;
-    const labelRect = label.getBoundingClientRect();
-    const bookRect = book.getBoundingClientRect();
-    if (!labelRect.width || !bookRect.width) return;
-    const box = mascot.getBoundingClientRect();
-    const width = box.width || 36;
-    const height = box.height || 84;
-    const x = clamp(labelRect.left - bookRect.left + (labelRect.width - width) / 2, 4, bookRect.width - width - 4);
-    const y = clamp(labelRect.top - bookRect.top - height - 2, 0, bookRect.height - height - 4);
-    mascot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    mascot.classList.add("is-placed");
-    mascotTab = tab;
+  function updateScrollDepth(name) {
+    const view = views.get(name);
+    if (!view) return;
+    const scrolled = window.scrollY;
+    view.querySelectorAll(".daisy-field img").forEach((image) => {
+      const speed = Number(image.dataset.speed || 0.06);
+      image.style.translate = `0 ${(-scrolled * speed).toFixed(1)}px`;
+    });
   }
 
-  function positionMascotFor(tab) {
-    if (current !== "cover") return;
-    /* `inert` + hidden covers the small window before the first frame; wait
-       until the cover has layout again before measuring. */
-    requestAnimationFrame(() => placeMascot(tab));
+  // ----- Little Michi says hello ---------------------------------------------
+  const littleMichi = doc.getElementById("little-michi");
+  let greeted = false;
+  let greetingTimer = 0;
+
+  function greetMichi() {
+    if (!littleMichi) return;
+    littleMichi.classList.remove("is-greeting");
+    void littleMichi.offsetWidth;
+    littleMichi.classList.add("is-greeting");
+    window.clearTimeout(greetingTimer);
+    greetingTimer = window.setTimeout(() => littleMichi.classList.remove("is-greeting"), 1420);
   }
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("pointerenter", () => positionMascotFor(tab));
-    tab.addEventListener("focus", () => positionMascotFor(tab));
-  });
+  function scheduleMichiGreeting(delay = 650) {
+    if (greeted || !littleMichi || reduceMotion.matches) return;
+    greeted = true;
+    window.setTimeout(greetMichi, delay);
+  }
+
+  littleMichi?.addEventListener("click", greetMichi);
+
+  // ----- A little real-daisy weather when the page turns ---------------------
+  const flightLayer = doc.getElementById("book-flight");
+  let flightSeed = 0;
+  function launchDaisyFlight() {
+    if (!flightLayer || reduceMotion.matches) return;
+    const random = seededRandom(20270101 + (flightSeed += 1) * 313);
+    const narrow = window.innerWidth < 700;
+    const count = narrow ? 7 : 13;
+    const fragment = doc.createDocumentFragment();
+    for (let i = 0; i < count; i += 1) {
+      const image = doc.createElement("img");
+      const angle = (i / count) * Math.PI * 2 + (random() - .5) * .55;
+      const reach = Math.max(window.innerWidth, window.innerHeight) * (.23 + random() * .36);
+      image.alt = "";
+      image.decoding = "async";
+      image.draggable = false;
+      image.src = daisyFiles[random() < .7 ? 0 : 1 + Math.floor(random() * 7)];
+      image.style.setProperty("--fsize", `${Math.round(22 + random() * 48)}px`);
+      image.style.setProperty("--fx", `${(Math.cos(angle) * reach).toFixed(0)}px`);
+      image.style.setProperty("--fy", `${(Math.sin(angle) * reach * .68).toFixed(0)}px`);
+      image.style.setProperty("--fr", `${Math.round((random() - .5) * 190)}deg`);
+      image.style.setProperty("--fdur", `${(0.9 + random() * .45).toFixed(2)}s`);
+      image.style.setProperty("--fdelay", `${(random() * .11).toFixed(2)}s`);
+      fragment.appendChild(image);
+    }
+    flightLayer.replaceChildren(fragment);
+    window.setTimeout(() => flightLayer.replaceChildren(), 1500);
+  }
+
+  // ----- Pointer light on cards + wishing-bottle tilt ------------------------
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  function setupPointerMotion() {
+    if (!finePointer.matches || reduceMotion.matches) return;
+    doc.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height * 100).toFixed(1)}%`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "20%");
+      });
+    });
+    const bottle = doc.querySelector(".wish-bottle");
+    if (bottle) {
+      bottle.addEventListener("pointermove", (event) => {
+        const rect = bottle.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width * 2 - 1;
+        const y = (event.clientY - rect.top) / rect.height * 2 - 1;
+        bottle.style.setProperty("--tilt-y", `${(x * 3.2).toFixed(2)}deg`);
+        bottle.style.setProperty("--tilt-x", `${(-y * 2.4).toFixed(2)}deg`);
+      });
+      bottle.addEventListener("pointerleave", () => {
+        bottle.style.setProperty("--tilt-y", "0deg");
+        bottle.style.setProperty("--tilt-x", "0deg");
+      });
+    }
+  }
+  setupPointerMotion();
+
+  // ----- Keep extending: wheel/touch at an edge reaches the next chapter -----
+  let wheelTotal = 0;
+  let wheelUntil = 0;
+  let wheelReset = 0;
+  function neighborView(direction) {
+    const index = viewOrder.indexOf(current);
+    return viewOrder[index + direction] || null;
+  }
+  window.addEventListener("wheel", (event) => {
+    if (busy || event.ctrlKey || current === "cover" || Math.abs(event.deltaY) < 1) return;
+    const direction = Math.sign(event.deltaY);
+    const atEnd = window.scrollY + window.innerHeight >= doc.documentElement.scrollHeight - 2;
+    const atStart = window.scrollY <= 1;
+    if (!(direction > 0 ? atEnd : atStart)) return;
+    const target = neighborView(direction);
+    if (!target) return;
+    event.preventDefault();
+    if (Date.now() < wheelUntil) return;
+    wheelTotal += event.deltaY;
+    window.clearTimeout(wheelReset);
+    wheelReset = window.setTimeout(() => { wheelTotal = 0; }, 220);
+    if (Math.abs(wheelTotal) >= 95) {
+      wheelTotal = 0;
+      wheelUntil = Date.now() + 900;
+      show(target, { historyMode: "push" });
+    }
+  }, { passive: false });
+
+  let touchStart = null;
+  window.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1 || busy || current === "cover") return;
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY, at: Date.now() };
+  }, { passive: true });
+  window.addEventListener("touchend", (event) => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStart.x;
+    const dy = touch.clientY - touchStart.y;
+    const elapsed = Date.now() - touchStart.at;
+    touchStart = null;
+    if (elapsed > 700 || Math.abs(dx) > 70 || Math.abs(dy) < 72) return;
+    const atEnd = window.scrollY + window.innerHeight >= doc.documentElement.scrollHeight - 2;
+    const atStart = window.scrollY <= 1;
+    const direction = dy < 0 ? 1 : -1;
+    if (!(direction > 0 ? atEnd : atStart)) return;
+    const target = neighborView(direction);
+    if (target) show(target, { historyMode: "push" });
+  }, { passive: true });
 
   // ----- Contact: copy email --------------------------------------------------
   const copyButton = doc.getElementById("copy-email");
@@ -354,15 +473,14 @@
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   updateTitleAndStatus(current);
   if (current === "cover") {
-    const startTab = tabs[0] || null;
-    requestAnimationFrame(() => placeMascot(startTab));
-    Promise.resolve(doc.fonts?.ready).then(() => positionMascotFor(startTab));
+    scheduleMichiGreeting(900);
   }
   setProgress(current);
+  updateScrollDepth(current);
 
   window.addEventListener("resize", () => {
-    if (current === "cover") positionMascotFor(mascotTab);
     setProgress(current);
+    updateScrollDepth(current);
   }, { passive: true });
 
   window.__bookJourney = {

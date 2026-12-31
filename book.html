@@ -55,7 +55,6 @@
         <span class="portrait-stamp__name">Michi</span>
         <span class="portrait-stamp__meta">Portrait · 2026</span>
       </div>
-      <p class="portrait-side" aria-hidden="true">Oh, hello — a work in progress.</p>
     </aside>
 
     <main class="content">
@@ -93,11 +92,10 @@
               <section class="leaf leaf--left">
                 <p class="leaf__eyebrow">A little book about me</p>
                 <h1 class="book-title" id="hero-title">你好，<br>我是 <em>李淼</em>。</h1>
-                <p class="book-lead">把好奇心，<br>做成看得见的东西。</p>
-                <div class="leaf__foot">
-                  <span class="leaf__star" aria-hidden="true">✿</span>
-                  <span>一本还在慢慢长大的小书</span>
-                </div>
+                <button class="little-michi" id="little-michi" type="button" aria-label="和 Little Michi 打个招呼">
+                  <span class="little-michi__bubble" aria-hidden="true">嗨！</span>
+                  <img class="little-michi__img" src="assets/character/michi-pixar-v3-cutout.webp" width="617" height="1800" alt="" draggable="false">
+                </button>
                 <span class="pageno" aria-hidden="true">01</span>
               </section>
 
@@ -111,33 +109,26 @@
                   <a class="chapter-tab" id="tab-about" href="#about" data-go="about">
                     <span class="chapter-tab__num" aria-hidden="true">01</span>
                     <span class="chapter-tab__label">个人介绍</span>
-                    <span class="chapter-tab__flower" aria-hidden="true">✿</span>
+                    <span class="chapter-tab__flower" aria-hidden="true"><img src="assets/daisy-garden/daisy-01-ivory.png" alt=""></span>
                   </a>
                   <a class="chapter-tab" id="tab-work" href="#work" data-go="work">
                     <span class="chapter-tab__num" aria-hidden="true">02</span>
                     <span class="chapter-tab__label">项目和实习经历</span>
-                    <span class="chapter-tab__flower" aria-hidden="true">✿</span>
+                    <span class="chapter-tab__flower" aria-hidden="true"><img src="assets/daisy-garden/daisy-01-ivory.png" alt=""></span>
                   </a>
                   <a class="chapter-tab" id="tab-skills" href="#skills" data-go="skills">
                     <span class="chapter-tab__num" aria-hidden="true">03</span>
                     <span class="chapter-tab__label">个人技能和优势</span>
-                    <span class="chapter-tab__flower" aria-hidden="true">✿</span>
+                    <span class="chapter-tab__flower" aria-hidden="true"><img src="assets/daisy-garden/daisy-01-ivory.png" alt=""></span>
                   </a>
                 </nav>
 
-                <div class="chapter-panels">
-                  <p>我是李淼。在数据、AI 与内容表达之间，把好奇心做成看得见的东西。</p>
-                </div>
 
-
-                <p class="leaf__hint"><span aria-hidden="true">↓</span> 点一下目录，翻开对应的一章。</p>
+                <p class="leaf__hint"><span aria-hidden="true">↓</span> 点一下目录。</p>
                 <span class="pageno" aria-hidden="true">02</span>
               </section>
             </div>
 
-            <div class="girl-layer" aria-hidden="true">
-              <img class="book-mascot" src="assets/character/michi-pixar-v3-cutout.webp" alt="" width="617" height="1800">
-            </div>
           </div>
 
           <div class="daisies daisies--bottom" aria-hidden="true">
@@ -187,12 +178,13 @@
         </div>
 
         <footer class="page-footer">
-          <span>点开一页，慢慢认识我。</span>
           <span>李淼 · 2026</span>
         </footer>
       </section>
     </main>
   </div>
+
+  <div class="book-flight" id="book-flight" aria-hidden="true"></div>
 
   <div class="chapter-stage" id="chapter-stage">
     <p class="sr-only" id="view-status" role="status" aria-live="polite"></p>
@@ -208,9 +200,7 @@
       <div class="chapter-inner">
         <div class="about-intro">
           <div class="chapter-lede">
-            <p class="chapter-kicker">个人介绍</p>
-            <h2 class="chapter-title" id="about-title">把好奇心，<br><em>做成看得见的东西。</em></h2>
-            <p class="chapter-lead">你好，我是李淼。东北林业大学数据科学与大数据专业本科在读。喜欢在数据与 AI 之间找答案，也喜欢把答案讲清楚。</p>
+            <h2 class="chapter-title" id="about-title">个人介绍</h2>
           </div>
           <figure class="michi-figure">
             <img src="assets/character/michi-pixar-v3-cutout.webp" width="617" height="1800" alt="李淼的 3D 小人：长棕发、白底碎花上衣、深色短裤，手里拿着一副眼镜" loading="lazy" decoding="async">
@@ -247,10 +237,6 @@
           </article>
         </div>
 
-        <div class="chapter-tags" data-reveal>
-          <span>数据科学</span><span>AI 应用</span><span>内容表达</span><span>需求拆解</span><span>跨团队协同</span>
-        </div>
-
         <footer class="chapter-end">
           <a class="chapter-end__back" href="#cover" data-go="cover">回到目录</a>
           <a class="chapter-end__next" href="#work" data-go="work">
@@ -270,9 +256,7 @@
       </header>
       <div class="chapter-inner">
         <div class="chapter-lede">
-          <p class="chapter-kicker">项目和实习经历</p>
-          <h2 class="chapter-title" id="work-title">把问题拆开，<br><em>再把它做成。</em></h2>
-          <p class="chapter-lead">从课堂到仓库，从研究到上线。四段实践里，我做的都是同一件事：把模糊的问题变成可以验证的结果。</p>
+          <h2 class="chapter-title" id="work-title">项目和实习经历</h2>
         </div>
 
         <div class="work-grid">
@@ -361,9 +345,7 @@
       </header>
       <div class="chapter-inner">
         <div class="chapter-lede">
-          <p class="chapter-kicker">个人技能和优势</p>
-          <h2 class="chapter-title" id="skills-title">工具会变，<br><em>解题的能力会留下。</em></h2>
-          <p class="chapter-lead">数据是底座，AI 是工具。把模糊的问题拆成可验证的答案，再把答案做成别人也能用的东西。</p>
+          <h2 class="chapter-title" id="skills-title">个人技能和优势</h2>
         </div>
 
         <div class="skill-grid">
@@ -394,11 +376,11 @@
         </div>
 
         <div class="advantages" data-reveal>
-          <p class="label">What I bring</p>
+          <p class="label">优势</p>
           <div class="advantage-list">
-            <article><span>01</span><h3>把问题说清楚</h3><p>从需求到指标，先确认真正要解决的问题，再动手。</p></article>
-            <article><span>02</span><h3>把过程做出来</h3><p>原型、数据、结果、验收——习惯把想法推进成一个闭环。</p></article>
-            <article><span>03</span><h3>把结果讲明白</h3><p>内容与审美的训练，让数字也能被更多人理解。</p></article>
+            <article><span>01</span><h3>落地力</h3><p>30 个课堂、1,200 段视频的课堂多模态项目；8 个实时任务、99.6% 入库成功率的海康实习。</p></article>
+            <article><span>02</span><h3>拆解力</h3><p>把“流转效率”拆成处理时长、积压量、吞吐量，完成 5,000 单 / 日仿真，获国赛二等奖。</p></article>
+            <article><span>03</span><h3>表达力</h3><p>校媒统筹 18 场活动、协调 50+ 部员；累计照片 12,000+ 张、短视频 112 条、图文推送 216 篇。</p></article>
           </div>
         </div>
 
@@ -421,9 +403,7 @@
       </header>
       <div class="chapter-inner contact-grid">
         <div class="contact-copy">
-          <p class="chapter-kicker">最后的一页</p>
           <h2 class="contact-title" id="contact-title">Contact<br><em>me</em></h2>
-          <p class="contact-lead">如果有一个值得做的事，或者只是想说一声你好，都欢迎写信给我。</p>
           <div class="contact-list">
             <div class="contact-row">
               <span class="label">Email</span>
@@ -437,7 +417,6 @@
             </div>
           </div>
           <p class="sr-only" id="contact-status" role="status" aria-live="polite"></p>
-          <p class="contact-note">更多联系方式，之后再慢慢补上。</p>
           <a class="contact-back" href="#cover" data-go="cover"><span aria-hidden="true">←</span> 回到书的开头</a>
         </div>
 
@@ -489,7 +468,7 @@
               <path d="M188 40C210 29 250 29 272 40" fill="none" stroke="#f0d4a6" stroke-width="8" stroke-linecap="round" opacity=".65"/>
             </g>
           </svg>
-          <figcaption><span>Wish bottle</span><span>把想发生的好事，都装进来。</span></figcaption>
+          <figcaption><span>Wish bottle</span></figcaption>
         </figure>
       </div>
     </section>
