@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，证书弹层动效版）
-最新首页提交：`8f444b2`（已上线，待验收；`142e761` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，许愿瓶满溢彩蛋版）
+最新首页提交：`0f563de`（已上线，待验收；`8f444b2` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书证书弹层动效版（commit `8f444b2`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书许愿瓶彩蛋版（commit `0f563de`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（最新 `8f444b2`，已上线）
+  - 首页：<https://michi12138.github.io/>（最新 `0f563de`，已上线）
   - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
@@ -78,6 +78,12 @@
   - 改动：JS 把三个 `.evidence-trigger` 的文本节点拆成 `.evidence-char` span（保留 `<br>`，共 30 字：11+8+11，`--i` 递增）；CSS 下划线改实线 1.5px 米色→hover 砖红，hover/focus-visible 下 `.evidence-char` 用 `evidence-char-pop .48s` 逐字延迟 22ms 弹跳（0s 到 .22s），reduced-motion 时 animation none；hover 文字颜色仍是 --terracotta。弹层点击逻辑不变。
   - Cursor：`body[data-view="about|work|skills|contact"]` 以及这些 view 的 `*` 使用 `url("../book/daisy-cursor.png") 15 15, auto`；cover body 仍 auto，仅三行 `.chapter-tab[href]` 原有雏菊 cursor（未动）。
   - 验证：本地+线上 headless；ALL3 实际鼠标 hover 后 color rgb(196,106,78)、animationName evidence-char-pop，真实 click 分别 open=true（modeling/logistics/project） placement=above；线上 30 字、solid、1.5px、daisy URL、delay .22；390 无横向溢出，四页 cursor 生效；console 0。注意 headless 里先 finish 入场 transition 再量坐标（否则 reveal 带动坐标偏移导致测试误判，不是产品问题）。
+- **许愿瓶点击瓶塞满溢彩蛋（2027-01-01，commit `0f563de`，已上线待验收）**：
+  - 用户要在现有都不变的基础上，Contact 的许愿瓶点击瓶塞出现「花满溢出来」的效果。
+  - HTML：把 SVG 瓶塞的 rect+高光包成 `#bottle-cork`（`role=button`、`tabindex=0`、aria-label="点击瓶塞，让雏菊满溢出来"，透明 hit rect 扩大热区）；svg 改 role=group；加 `#wish-bloom` 绝对叠层与 `#wish-status` aria-live。原瓶内 14 张 `.bottle-flow image`、逐朵填充、pointer tilt、小雏菊 cursor、图注、文案都保持。
+  - CSS：`.wish-bottle{position:relative}`；`.bottle-cork.is-popped` 0.95s `bottle-cork-pop` 弹起（+hover 微光/focus 描边）；`.wish-bloom__daisy` 用 `wish-bloom-spill`（0→10% opacity→50% 外扩→80% 近终点→100% 淡出）动画，`--dx/--dy/--rot/--dur/--delay/--end-scale`；reduced-motion 走 `.is-still` 静态花环（animation:none）。
+  - JS：`spillWishBloom()` 根据 svg 瓶口 (230,68) 与当前视口边距（56px 安全边）计算 dx/up/down 范围；桌面26朵/手机18朵/reduced 8朵；主扇面向上、约1/5沿瓶肩向下，1/5贴瓶口；每朵用瓶内原 daisy 图、随机尺寸36–76*size、旋转±140°、时长1.85–2.65s+延迟0–140ms；2.9s 后清空（reduced 1.7s）。可重复点、点击后清旧再生成；show 切换页面会清理；Enter/Space 键也触发；aria-live 播报「瓶塞打开了，雏菊满溢出来。」。
+  - 验证：本地1440 等瓶内14满→真实鼠标点塞→count26/loaded26/popped=true/status；900ms seek op1 边界962–1266×84–328 全在视口内；延时截图成功（截图耗时需把清理计时临时延长到600s，非产品）；恢复计时重播→3.3s后 count0/popped=false/status""；Enter 触发26；手机390 count18/无横向溢出/bounds101–283×349–657；reduced count8 all is-still anim none→后清空；console 0。线上 0f563de：CSS/JS 含 wish-bloom-spill/spillWishBloom，live 点击→26 loaded，popped true，console 0。
 - **下一步**：等用户看已上线的这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。线上验证：首页含「你好，我是李淼。」与 `scroll to step inside` 字图；`book.html`、`book.css`、`book.js`、肖像、按钮 SVG、v3 cutout 均 HTTP 200；线上首页 HTML 已不含旧 `欢迎进入李淼的秘密花园` / `hero__hi` / `DotGothic16`。
 - **小书互动增强（2027-01-01，commit `27ae98e`，已被 `b03ed0f` 接续）**：
   - 用户反馈：「把3d小人放在你好我是李淼的下面，拿着眼镜并且可以打招呼那种。鼠标点击那三行文字就变成小雏菊图标吧。然后所有页面的好奇心吧啦吧啦的删除掉。还有我希望它每一页的切换都是动态一直延伸延伸的状态，而且缺少动态交互后面那几页，排版没问题可以考虑像我给你的参考网站一样加一些动态特效，或者是我之前让你下载的skill可以用得上的。一些不必要的小字也不用加了。」
@@ -416,3 +422,9 @@
 - 用户最后的要求：三个能点开图片的文字和别的稍微不一样（加下划线），或每个字随鼠标弹一下；后面几页鼠标也要小雏菊。
 - `.evidence-trigger` 文本拆成 `.evidence-char` span、`--i`；下划线 solid 1.5px；hover/focus-visible 逐字 `evidence-char-pop` 弹跳（delay 22ms×i）；reduced-motion 关闭动画。About/Work/Skills/Contact 整页 cursor 改为 `assets/book/daisy-cursor.png` 15 15；cover 三行原有 cursor 保留。
 - 验证：1440 本地+线上 headless：30 个 evidence-char（11+8+11）、underline solid 1.5px、daisy URL；hover color rgb(196,106,78)、anim evidence-char-pop、最后字延迟 .22s；三处真实点击仍 `open=true/above`；390 无溢出且四页 cursor；console 0。已 push `ea0913e..8f444b2`。
+
+### 2027-01-01 · 许愿瓶点击瓶塞满溢彩蛋 — commit `0f563de`
+
+- 用户最后要：现有都不变，Contact 许愿瓶点击瓶塞出现「花满溢出来」的小惊喜。
+- 新 `#bottle-cork` role=button/tabindex=0（透明 hit rect），`#wish-bloom` absolute z4 叠层、`#wish-status` aria-live；`bottle-cork-pop` 0.95s；26/18/8(reduced) 张原瓶雏菊从瓶口沿 dx/dy 扇出向上，1/5 顺瓶肩向下，1/5 贴瓶口，时长1.85–2.65s，2.9s清空；可重复、Enter/Space 可触，show 清；原填充/tilt/cursor/文字不变。
+- 验证：1440 real click count26、900ms 边界962–1266×84–328；手机 count18 边界101–283×349–657 无溢出；reduced count8 is-still；3.3s后 count0；线上 0f563de 点击26 loaded、popped、console0。
