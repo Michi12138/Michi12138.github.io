@@ -1,0 +1,75 @@
+/* Shared floating vinyl player for the personal website. */
+.vinyl-toggle {
+  position: fixed;
+  z-index: 90;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: clamp(48px, 4.4vw, 64px);
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(246, 236, 208, .32), 0 15px 30px rgba(14, 27, 20, .28);
+  cursor: pointer;
+  filter: saturate(.95);
+  transition: filter .2s ease, translate .25s cubic-bezier(.2, .8, .2, 1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.vinyl-toggle:hover { filter: brightness(1.14); translate: 0 -3px; }
+.vinyl-toggle:active { translate: 0 -1px; }
+.vinyl-toggle:focus-visible { outline: 2px solid #c46a4e; outline-offset: 5px; }
+
+.vinyl-disc {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #0b0d0b 0 1.4px, #242721 1.4px 2.5px, #090a09 2.5px 4.2px);
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 223, .18), inset 0 0 16px rgba(0, 0, 0, .44);
+  animation: vinyl-spin 10s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.vinyl-disc::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 48deg, transparent 0 9%, rgba(255, 252, 235, .14) 14%, transparent 21% 52%, rgba(255, 252, 235, .07) 62%, transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+.vinyl-label {
+  position: absolute;
+  inset: 31%;
+  display: block;
+  border: 1px solid rgba(177, 140, 84, .65);
+  border-radius: 50%;
+  background: #f8efdb url("../daisy-garden/daisy-01-ivory.png") center / 82% no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 252, 235, .7);
+}
+.vinyl-toggle.is-playing .vinyl-disc { animation-play-state: running; }
+@keyframes vinyl-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 560px) {
+  .vinyl-toggle {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-toggle { transition: none; }
+  .vinyl-toggle.is-playing .vinyl-disc { animation: none; }
+}
+@media print {
+  .vinyl-toggle { display: none; }
+}
+@media (max-width: 560px) {
+  /* Leave a clear strip for the floating vinyl at the end of each chapter. */
+  .chapter { padding-bottom: 104px; }
+}
