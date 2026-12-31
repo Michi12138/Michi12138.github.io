@@ -17,7 +17,7 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
 - 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
-- 当前首页/个人小书：<https://michi12138.github.io/>（本地待推 `982e50d`：图1字体「你好，我是李淼。」＋ Daria 英文 `scroll to step inside` 按钮 → <https://michi12138.github.io/book.html>：书页目录 → 个人介绍／项目和实习经历／个人技能和优势 → Contact me＋雏菊许愿瓶；详见 PROJECT_MEMORY 与 DARIA_STUDIO_NOTES.md）
+- 当前首页/个人小书：<https://michi12138.github.io/>（已上线 `982e50d`：图1字体「你好，我是李淼。」＋ Daria 英文 `scroll to step inside` 按钮 → <https://michi12138.github.io/book.html>：书页目录 → 个人介绍／项目和实习经历／个人技能和优势 → Contact me＋雏菊许愿瓶；详见 PROJECT_MEMORY 与 DARIA_STUDIO_NOTES.md）
 
 ## 关键目录
 

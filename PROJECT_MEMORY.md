@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
 最后核对：2027-01-01（Asia/Shanghai，个人小书五章旅程）
-最新首页提交：`982e50d`（本地，待推送/验收；`94ddd49` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最新首页提交：`982e50d`（已上线，待验收；`94ddd49` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -13,8 +13,8 @@
 
 - **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**新个人小书旅程（commit `982e50d`，待验收）**：`index.html` 的标题换成图1的宋体字「你好，我是李淼。」（砖红斜体名字）＋ tagline；底部是 Daria 的 `scroll to step inside` 字图按钮；点击进入 `book.html`。`book.html` 首先是一张图1式书页（左肖像／右书），点目录三项进入「个人介绍」「项目和实习经历」「个人技能和优势」，最后是 Contact me 与装满真雏菊的许愿瓶。参考 Daria 的深度转场与星星→结尾瓶子的叙事，但**全部星星换成真实雏菊**；3D 小人用已保存的 v3 透明图。详见下一条。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（本地最新 `982e50d`，待推送；现线上是 `94ddd49`）
-  - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`）
+  - 首页：<https://michi12138.github.io/>（最新 `982e50d`，已上线）
+  - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
   - 原型是用户照片（`assets/images/michi-portrait.jpg`，2485×1687）：长棕发中分、白底黑碎花泡泡袖上衣、银项链、黑框眼镜。
@@ -72,7 +72,7 @@
   - 动效：`book.js` 用 WAAPI 做「旧页放大淡出、新页从 -860px 深处放大进入」（390/780ms，覆盖 1600px），并加 520/920ms 的 timer fallback（避免 background throttling 卡住）；`data-view` 四章 + cover；目录/下一章/返回链接统一 `data-go`；`history.pushState` + `popstate`；Esc 回目录。章节有 13 张真实雏菊 PNG（68% 是 ivory，尺寸/位置/透明度/漂移随机）、`data-reveal` 滚动显现、sticky 章节条与滚动进度线。Contact 的玻璃瓶用 clipPath 内嵌 14 张真实雏菊图（含白/黄/粉/紫/蓝），有玻璃高光与轻微浮动。
   - 验证：端到端（Edge headless）首页点击 → cover → about → work → skills → contact，`window.__bookJourney.state().current`/hash 都正确；各章 reveal 出现（about 4/4）；1440×900 无横向溢出，about 内容高 1183、work 1515、skills 1392、contact 900；390×844 无横向溢出（work 2180、skills 1989、contact 1122）；返回技能页、Esc 回封面、深链 `book.html#work` 都正确；`prefers-reduced-motion` 时雏菊动画 none、内容直接显示、返回即时；真实鼠标点 COPY 变 COPIED 并 announcer 说“邮箱地址已复制”；console 0 异常。hover 仅把 v3 小人移到对应目录项。
   - 已知待用户确认：Contact 页目前是先用简历的邮箱＋GitHub 的轻量版，电话/微信等没有放；书页标题用“李淼”还是“Michi”、小书的字体/背景等都需要再看。**不要擅自把他们的站点资产当自有设计**。
-- **下一步**：把 `982e50d` 推到线上并核对 `book.html` 与资源；等用户看这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。
+- **下一步**：等用户看已上线的这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。线上验证：首页含「你好，我是李淼。」与 `scroll to step inside` 字图；`book.html`、`book.css`、`book.js`、肖像、按钮 SVG、v3 cutout 均 HTTP 200；线上首页 HTML 已不含旧 `欢迎进入李淼的秘密花园` / `hero__hi` / `DotGothic16`。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
 
