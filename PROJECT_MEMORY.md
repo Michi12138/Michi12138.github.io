@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，首页卡通字＋一秒爆发）
-最新首页提交：`2b23fa9`（前版 `e9167ef` 已被取代）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，暖浅橘色调＋像素字首页）
+最新首页提交：`22772b0`（前版 `2b23fa9`/`e9167ef` 已被取代）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已经用户认可（「好的，记住这个网页现在」）。**首页首屏最新版已上线待验收**：底图用动态写实花园，中心卡通字「Hi」换行「我是李淼。」（同一 ZCOOL KuaiLe 字体，透明无框），无左上 logo、无白色 title 提示；开场 1 秒内 323 朵全开并 220 朵整花腾空；底部仍是 Daria Studio 式「点击，走进花园」按钮。旧「雏菊书页」WIP 在 `git stash@{0}`。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已经用户认可（「好的，记住这个网页现在」）。**首页首屏最新版已上线待验收**：暖浅橘色渐变底（奶白→杏桃→暖橘），白色雏菊约 60%；中心像素字「Hi」换行「我是李淼。」（两行同一 DotGothic16，透明无框），无左上 logo、无白色 title 提示；开场 1 秒内 323 朵全开并 220 朵整花腾空；底部是 Daria Studio 同款 Silkscreen 英文按钮「scroll to step inside」。旧「雏菊书页」WIP 在 `git stash@{0}`。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（新首屏最新版，commit `2b23fa9`；旧「雏菊书页」WIP 在 stash）
+  - 首页：<https://michi12138.github.io/>（新首屏最新版，commit `22772b0`；旧「雏菊书页」WIP 在 stash）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
   - 原型是用户照片（`assets/images/michi-portrait.jpg`，2485×1687）：长棕发中分、白底黑碎花泡泡袖上衣、银项链、黑框眼镜。
@@ -41,13 +41,20 @@
   - 点击行为：`body.is-entering` 让标题/按钮淡出；调用 `window.__daisyGarden.advance()` 把花园推到 `readyElapsed+0.5` 全开；1.1s 后 `body.is-entered` 隐藏封面和按钮，只留全开花园可交互（悬停/点击小花停住）。
   - 验证：1440×900 `scrollWidth/scrollHeight=1440/900`，标题块 764×145 无溢出，按钮 192×44、y=786、elementFromPoint 命中 `enter-garden`，`hero` aria-label 正确；点击后 1.4s 处 `is-entered`、hero/enter-wrap `visibility:hidden`、button disabled；进入后点小花 stopped=1 且 500ms 坐标一致；390×844 标题 320 宽、按钮 99,714,192,44、无滚动；console 0 异常。
   - 旧首页 WIP：`git stash@{0}` = `On main: WIP old book-page homepage before secret garden hero`，含旧 index、`assets/css`、`assets/js`、`assets/images`、`assets/vendor`、角色 v1/v2。旧书页要求仍在历史里；当前不要 pop/恢复它，除非用户明确要求。
-- **首页首屏最新版（2027-01-01，commit `2b23fa9`，待验收）**：
+- **首页首屏第 2 版（2027-01-01，commit `2b23fa9`，已被 `22772b0` 取代）**：
   - 用户连续反馈：白色提示不要（那是 canvas 的 `title` 原生悬停提示，属性已删）；花亮起来太慢，要 **1 秒内全部飘起、震撼**；中心换卡通文字模板「Hi」换行「我是李淼。」；不要文字胶囊框、不要左上角 logo；Hi 与李淼用同一字体。
   - 文字：两行均用 ZCOOL KuaiLe（子集只有 `Hi我是李淼。` 需要的字形，含 OFL；Fredoka 已删）；Hi 暖金渐变、约 10px 墨绿描边和 3D 错位阴影，`我是李淼。` 暖白渐变同描边/阴影、无 border/background/padding，均透明贴纸字。
   - 时间：`readyElapsed=0.96`（全部花从出现到全开的最晚结束）；光在 0.24s 内亮到目标；`FLOATER_MAX=220`，0.08–0.92s 内把整朵花数量按 easeOutCubic 拉到 220 并加向上 `boost`（150–390，按 e^-3.1t 衰减）；0.95s 的 `drawBurst()` 做暖金闪光+扩散光环。按钮进入逻辑不变（点击→标题/按钮淡出，花园全开，留可点小花）。
   - 精确验证（`setStill(true)` 冻结后 advance）：0.2s：light .96，floaters 81；0.5s：21 朵全开，193 朵整花；0.8s：287 朵全开，219 朵；0.96s：323/323 + 220/220；1.0s：323/323 + 220/220。全部在 1 秒内。
   - 结构验证：Hi 与中文 computed font-family 都是 `ZCOOL KuaiLe`；`我是李淼。` computed border=none、background=transparent、padding=0；无 `.michi-mark`；canvas 无 title 属性；旧 `欢迎进入…` 文案不存在；1440×900 和 390×844 均无溢出；按钮点击 1.3s 后 `is-entered`、hero hidden；console 0 异常。
   - 用户对“欢迎进入李淼的秘密花园”＋邀请函宋体版的反馈已由本版覆盖；不要再恢复那套文字或胶囊框/logo。
+- **首页首屏最新版（2027-01-01，commit `22772b0`，待验收）**：
+  - 用户先要求“参考 Daria 的字体”，并嫌深绿色丑、让参考网上换色；随后明确最终配色/按钮：「把深绿色换成暖浅橘色基调背景，小雏菊希望白色的多一点，底部点击按钮就按那个网站的英文就可以」。
+  - 配色：暖浅橘渐变（`#fffaf0 → #ffefd7 → #ffdfb7 → #ffca95 → #f5b079 → #e99a64`），左上奶白、右上有浅杏光；描边/按钮硬阴影改深棕 `#4d2a18` / `#2d1c12`。参考了 Coolors “Violet Twilight” 与 “Hero Dusk” 的色盘讨论，最终按用户指定改为暖橘。
+  - 字体：标题两行同为 **DotGothic16**（OFL 子集，含 `Hi我是李淼。`）；**按钮改回 Daria 的原文 `scroll to step inside`，使用其按钮同款 Silkscreen 像素字**（OFL 子集），大小 10px。ZCOOL KuaiLe 的字体文件/License 与 Fredoka 均已删除。
+  - 白雏菊权重：`PALETTE_WEIGHTS` 三列 `ivory` 从 0.06–0.18 提到 0.60–0.62（约 60% 白色），其余 7 色保留少量。
+  - 手机修复：`.hero__iam` 描边 min 2.5px→1.2px、Hi 描边 min5→3.5px（小屏的 DotGothic 像素笔画不被描边吞掉）；桌面仍 3.5 / 10px 左右。
+  - 验证：1 秒时序数据不变（0.96s 323/323 + 220/220）；两行 font-family 均为 DotGothic16，border none / bg transparent / padding 0；无 `.michi-mark`、无 canvas title、旧欢迎文案不存在；1440×900 与 390×844 无滚动；按钮点击后 `is-entered`、hero hidden；console 0 异常。
 - **下一步**：等用户看最新首页并反馈；角色跑步不再继续，旧书页 WIP 继续 stash，未经明确指示不要恢复或提交它。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
@@ -302,3 +309,11 @@
 - 最终实现：中心两行均为 ZCOOL KuaiLe（子集只含 `Hi我是李淼。` 字形，OFL），温暖金黄/暖白渐变＋墨绿描边＋错位阴影；没有外框、底色、logo，也没有 token 提示；按钮、点击进入逻辑保留。
 - 时序重做：全部花 `readyElapsed=0.96`；0.24s 内光到目标强度，0.08–0.92s 依 easeOutCubic 把整花飘起数量拉到 220，并加向上 boost（150–390，e^-3.1t 衰减）；0.95s 扩散光环。冻结态精确验证：0.2s light=.96 / floaters81；0.5s bloomed21 / floaters193；0.8s bloomed287 / floaters219；0.96s 323/323 + 220/220；1.0s 323/323 + 220/220。
 - 其他验证：两行 computed font-family 同为 `ZCOOL KuaiLe`；`我是李淼。` 无 border / background / padding；无 `.michi-mark`、无 canvas title、旧欢迎文案不存在；1440×900 与 390×844 无溢出；按钮点击后 `is-entered`、hero hidden；console 0 异常。字体子集：`assets/fonts/ZCOOLKuaiLe-subset.woff2` + `OFL-zcoolkuaile.txt`；试过的 Fredoka 已删除。
+
+### 2027-01-01 · 暖浅橘配色＋像素字＋Silkscreen 英文按钮 — commit `22772b0`
+
+- 用户：「https://daria-studio.pages.dev/，你参考它的字体呢。或者而且深绿色有点丑。你参考网上的试试别的颜色呢。」→ 随后明确：「把深绿色换成暖浅橘色基调背景，小雏菊希望白色的多一点，底部点击按钮就按那个网站的英文就可以。」
+- 查参考站：`#hint` 用 Silkscreen 像素字体（图片 `scroll-to-step-inside-pixel.svg`，注释写 Silkscreen OFL）；logo 为 crayon 手绘图片；正文 system sans、Georgia 标题、等宽标签。选 DotGothic16 作中英统一像素字（Daria 的 Silkscreen 没有中文字形）。
+- 变更：背景换暖浅橘渐变；文字描边换深棕；`PALETTE_WEIGHTS` 奶白权重提到约60%；按钮 HTML 文案改 `scroll to step inside`、Silkscreen 10px；新增 `DotGothic16-subset.woff2`（1.7K）+ `OFL-dotgothic16.txt`、`Silkscreen-subset.woff2`（820B）+ `OFL-silkscreen.txt`；删除 ZCOOL 字体/许可；手机中文描边 min 1.2px、Hi min 3.5px。
+- 验证：1 秒时序不变（.96s 323/323 + 220/220；1s 同）；font-family 两行同为 DotGothic16；无框无 logo 无 canvas title；1440/390 无溢出；点击 enters；console 0 异常；手机放大确认「我是李淼。」填充可见。
+- 当前只是本地/待上线：提交后需 push + 核对 Pages。配色灵感来源：<https://coolors.co/454ade-1b1f3b-b14aed-c874d9-e1bbc9>（Violet Twilight）、<https://styles.refero.design/style/c25e8eb5-634d-4aca-b30b-d8ba5a50dc5a#2>（Hero Dusk 渐变）。
