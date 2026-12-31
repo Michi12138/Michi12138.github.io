@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，个人小书五章旅程）
-最新首页提交：`982e50d`（已上线，待验收；`94ddd49` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，小书互动增强版）
+最新首页提交：`27ae98e`（本地，待推送/验收；`982e50d` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**新个人小书旅程（commit `982e50d`，待验收）**：`index.html` 的标题换成图1的宋体字「你好，我是李淼。」（砖红斜体名字）＋ tagline；底部是 Daria 的 `scroll to step inside` 字图按钮；点击进入 `book.html`。`book.html` 首先是一张图1式书页（左肖像／右书），点目录三项进入「个人介绍」「项目和实习经历」「个人技能和优势」，最后是 Contact me 与装满真雏菊的许愿瓶。参考 Daria 的深度转场与星星→结尾瓶子的叙事，但**全部星星换成真实雏菊**；3D 小人用已保存的 v3 透明图。详见下一条。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书互动增强版（commit `27ae98e`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人现在就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。详见下一条。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（最新 `982e50d`，已上线）
+  - 首页：<https://michi12138.github.io/>（本地最新 `27ae98e`，待推送；现线上 `982e50d`）
   - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
@@ -73,6 +73,14 @@
   - 验证：端到端（Edge headless）首页点击 → cover → about → work → skills → contact，`window.__bookJourney.state().current`/hash 都正确；各章 reveal 出现（about 4/4）；1440×900 无横向溢出，about 内容高 1183、work 1515、skills 1392、contact 900；390×844 无横向溢出（work 2180、skills 1989、contact 1122）；返回技能页、Esc 回封面、深链 `book.html#work` 都正确；`prefers-reduced-motion` 时雏菊动画 none、内容直接显示、返回即时；真实鼠标点 COPY 变 COPIED 并 announcer 说“邮箱地址已复制”；console 0 异常。hover 仅把 v3 小人移到对应目录项。
   - 已知待用户确认：Contact 页目前是先用简历的邮箱＋GitHub 的轻量版，电话/微信等没有放；书页标题用“李淼”还是“Michi”、小书的字体/背景等都需要再看。**不要擅自把他们的站点资产当自有设计**。
 - **下一步**：等用户看已上线的这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。线上验证：首页含「你好，我是李淼。」与 `scroll to step inside` 字图；`book.html`、`book.css`、`book.js`、肖像、按钮 SVG、v3 cutout 均 HTTP 200；线上首页 HTML 已不含旧 `欢迎进入李淼的秘密花园` / `hero__hi` / `DotGothic16`。
+- **小书互动增强（2027-01-01，commit `27ae98e`，待验收）**：
+  - 用户反馈：「把3d小人放在你好我是李淼的下面，拿着眼镜并且可以打招呼那种。鼠标点击那三行文字就变成小雏菊图标吧。然后所有页面的好奇心吧啦吧啦的删除掉。还有我希望它每一页的切换都是动态一直延伸延伸的状态，而且缺少动态交互后面那几页，排版没问题可以考虑像我给你的参考网站一样加一些动态特效，或者是我之前让你下载的skill可以用得上的。一些不必要的小字也不用加了。」
+  - 小人：从目录上方移到左页 `<h1>` 下方（`.little-michi` button，`gap` 约 11px，1440 时高268，手机58vw/220）；v3 原图仍拿着眼镜。自动首次进入问候一次（延迟 650/900ms），点击随时再问候；1.35s 身体轻晃 + 「嗨！」气泡（只加在 `.is-greeting`）；alt/aria-label 可用。删掉旧 `.book-mascot` CSS/JS/HTML 与目录上方定位；`.book` 的 `--actor-h` 改小，目录更紧凑。
+  - 目录：三行的 `✿` 换为真实雏菊 PNG；`.chapter-tab` 用 `assets/book/daisy-cursor.png`（34px 奶油雏菊，热点15,15）当 mouse cursor；点击 `.chapter-tab` 给它加 `.is-blooming`：`label` 文字变透明、在文字位置长出 2.05em 的雏菊（`::after`，0.4s bloom）、编号/末尾花淡出，然后 390ms 转场；回到 cover 时 afterShown 清除 `is-blooming`，原文字恢复。
+  - 文案瘦身：全站 `好奇` = 0；首页去掉 eyebrow/tagline；书页移除 `.book-lead`、`.chapter-panels` 总结、`.leaf__foot`、`.portrait-side`、footer「点开一页…」；三章标题改为干净的「个人介绍」「项目和实习经历」「个人技能和优势」，删 kicker/lead、`.chapter-tags`；Contact 删 kicker/lead/note 与瓶 caption 第二句；advantages 改成有数据支撑的「落地力／拆解力／表达力」，不再用空泛句。
+  - 连续动态：`book.js` 在 wheel 到页尾继续向下 / 页首向上时用累加阈值 95 与 900ms cooldown 转到下一/上一章（`show(...,{historyMode:'push'})`），touchend 有上/下越界延续；`book-flight` 转场层每次生成 13（手机7）张真实雏菊从镜头深处飞过（WAAPI/CSS 动画）；daisy field 的每张图有 `data-speed`，scroll 时 `image.style.translate` 做多层深度视差；首次进场后自动问候、点击目录 bloom、卡片 pointer 跟随高光 (`--mx/--my`)、工作卡 hover 上浮、skill-card hover、许愿瓶 pointer 倾斜 (`--tilt-x/y`)、focus heading 不再出现大 outline。
+  - 验证（Edge headless, 1440×900）：cover 小人在标题下 gap 11，`.book-height` 508；greet class 触发时 `hi` 气泡 rect `[821,424,62,33]`、opacity1（截图需手动 seek 动画因为 headless 时间不动）；点 #tab-about 后 150ms is-blooming true、label color transparent、flight 13；状态等待正确进入 about，标题「个人介绍」；从 about 页尾 wheel 4×120 自动到 work，再 skills→contact；card glow mx=70.1% / my=54.8%，parallax translate 0px -18.4px，bottle tilt x=.72/y=1.28 deg；回 cover 后 is-blooming 全清除、label颜色恢复；console 0。320/390 布局待再查（上轮 390 无横向溢出，这次新增 little-michi 后 390 时书页高 1141）。
+  - 尚未推送：`27ae98e` 只在本地（origin 仍 `a373bc6`）。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
 
@@ -351,3 +359,12 @@
 - 章节内容：来自简历，pypdf 坐标确认 `项目与实习经历` 下 4 段（大创课堂多模态／物流设计大赛／海康实习／RAG），校园经历只有新媒体部长。三章分别含教育/校园/奖项、四张项目卡＋指标、技能 4 组＋优势 3 条。Contact 用邮箱、GitHub、COPY；电话等未公开，等用户再定。
 - 动效：Daria 式“旧页放大淡出 → 新页从 -860 深度放大进入”；WAAPI 390/780ms + 520/920ms fallback 以免 headless/后台 `.finished` 暂停；`data-view` 状态以 `window.__bookJourney.state()` 为准；章节有 13 张真实雏菊 (mostly ivory)、data-reveal 渐显、sticky 章节条进度线；Contact 瓶用 clipPath 装 14 张 daisy PNG，玻璃高光+轻浮动。
 - 验证：首页点击进 book、cover→about→work→skills→contact 的 `state().current`/hash 正确；about reveal 4/4；1440×900 与 390×844 无横向溢出；返回 skills、Esc 回 cover、深链 #work 正确；reduced-motion 无动画直接显示；真实鼠标 COPY → COPIED；console 0 异常。测试中遇到过 `view-status` 缺少 `.sr-only`、`.contact-copy` 同名冲突、headless `.finished` 慢，均已修/用状态等待验证。
+
+### 2027-01-01 · 小书互动增强 — commit `27ae98e`
+
+- 用户指出（原话）：「我希望把3d小人放在你好我是李淼的下面，拿着眼镜并且可以打招呼那种。鼠标点击那三行文字就变成小雏菊图标吧。然后所有页面的好奇心吧啦吧啦的删除掉。还有我希望它每一页的切换都是动态一直延伸延伸的状态，而且缺少动态交互后面那几页，排版没问题可以考虑像我给你的参考网站一样加一些动态特效，或者是我之前让你下载的skill可以用得上的。一些不必要的小字也不用加了。」
+- 做法：把 `little-michi` button（`michi-pixar-v3-cutout.webp`，仍拿着眼镜）从左目录上方移到左页 book-title 下方；自动问候一次 + 点击问候，1.35s 身体轻晃与「嗨！」气泡；删除旧的 `book-mascot`/`placeMascot`。
+- 目录三行的 `✿` 换为真实雏菊 PNG；`assets/book/daisy-cursor.png`（奶油黄雏菊 34px，热点15,15）当该三行的 cursor；点击 `chapter-tab` 加 `.is-blooming`，label 文字透明、原位置 `::after` 长出雏菊（0.4s），编号/尾花淡出；回到 cover 时清除。
+- 文案：全站「好奇」0；删去 homepage eyebrow/tagline、book-lead、chapter-panels 总结、leaf__foot、portrait-side、footer 第一句、三章的 kicker/长 slogan/lead、chapter-tags、contact kicker/lead/note、瓶 caption 第二句；三章 h2 变为「个人介绍／项目和实习经历／个人技能和优势」；advantages 改成有简历证据的「落地力／拆解力／表达力」。
+- 动态：`book-flight` 转场雏菊层（真实 daisy 图，13/7 张，从镜头深处飞过）；章节 daisy 有 `data-speed` 并在 scroll 时用 `style.translate` 做视差；work-card pointer 跟随高光（`--mx/--my`）与 hover 上浮；skill-card hover；wish-bottle pointer 倾斜；滚轮/触摸在页尾/页首继续延伸到下一/上一章（95 累加阈值、900ms cooldown）；click 进入前 bloom；focus heading 无黑 outline。
+- 验证：1440 cover `little-michi` 紧接 h1 下（gap 11）；点后 `is-blooming=true`、`book-flight`13、动画期间正确进入 about；wheel about→work→skills→contact；card glow / parallax / bottle tilt 均读到值；回 cover bloom 清零；console 0。390 时书页高1141、无横向溢出（`scrollWidth=390`）。气泡是可见的（rect 821,424,62,33、opacity1），headless 真实时间截图会错过1.35s 动画，用 seek 400ms 验证。
