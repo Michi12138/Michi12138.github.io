@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hi，我是李淼。 · Michi</title>
-  <meta name="description" content="Hi，我是李淼。这里是 Michi 的彩色雏菊秘密花园。">
-  <meta name="theme-color" content="#fff1d8">
+  <title>欢迎进入李淼的秘密花园</title>
+  <meta name="description" content="欢迎进入李淼的秘密花园——一束暖光照亮夜色里的彩色雏菊小花园。">
+  <meta name="theme-color" content="#041310">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
-    :root { color-scheme: light; }
+    :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-    html { background: #fff4e3; }
+    html { background: #020d0b; }
     body {
       position: relative;
       background:
-        radial-gradient(58% 54% at 8% 0%, rgba(255, 253, 244, 0.8) 0%, transparent 76%),
-        radial-gradient(46% 42% at 96% 6%, rgba(255, 225, 187, 0.55) 0%, transparent 78%),
-        linear-gradient(180deg, #fffaf0 0%, #ffefd7 24%, #ffdfb7 46%, #ffca95 68%, #f5b079 85%, #e99a64 100%);
-      background-color: #fff6e8;
+        radial-gradient(58% 54% at 8% 0%, rgba(25, 72, 70, 0.3) 0%, transparent 76%),
+        linear-gradient(180deg, #020e0c 0%, #051713 26%, #071d18 48%, #0a241b 70%, #0e2a1d 100%);
+      background-color: #020e0c;
     }
 
     /* Dark edge vignette. */
@@ -28,7 +27,7 @@
       z-index: 2;
       pointer-events: none;
       content: "";
-      background: radial-gradient(92% 88% at 50% 53%, transparent 48%, rgba(103, 65, 36, 0.16) 86%, rgba(91, 55, 28, 0.34) 100%);
+      background: radial-gradient(92% 88% at 50% 53%, transparent 48%, rgba(0, 7, 5, 0.36) 86%, rgba(0, 6, 5, 0.64) 100%);
     }
 
     /* Subtle photographic grain. */
@@ -75,18 +74,6 @@
       font-weight: 400 700;
       font-display: swap;
     }
-    @font-face {
-      font-family: "DotGothic16";
-      src: url("assets/fonts/DotGothic16-subset.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Silkscreen";
-      src: url("assets/fonts/Silkscreen-subset.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
 
     .hero {
       position: fixed;
@@ -95,8 +82,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 0 20px 10vh;
+      padding: clamp(74px, 12.5vh, 128px) 20px 0;
       color: #fff5de;
       font-family: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", sans-serif;
       text-align: center;
@@ -106,8 +92,11 @@
     .hero::before {
       position: absolute;
       z-index: -1;
-      inset: 0;
-      background: radial-gradient(55% 55% at 50% 48%, rgba(255, 250, 236, 0.78) 0%, rgba(255, 243, 214, 0.4) 48%, transparent 78%);
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: min(74vh, 670px);
+      background: radial-gradient(58% 68% at 50% 32%, rgba(1, 13, 10, 0.64) 0%, rgba(1, 14, 11, 0.28) 53%, transparent 80%);
       content: "";
       pointer-events: none;
     }
@@ -115,53 +104,61 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: heroEnter 0.58s 0.04s both cubic-bezier(0.22, 0.8, 0.24, 1);
+      animation: heroEnter 1.35s 0.12s both cubic-bezier(0.22, 0.8, 0.24, 1);
     }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 20px);
+      margin: 0;
+      color: rgba(247, 226, 178, 0.7);
+      font-size: clamp(0.54rem, 0.7vw, 0.69rem);
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      line-height: 1;
+      text-shadow: 0 1px 12px rgba(0, 12, 8, 0.6);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hero__eyebrow::before,
+    .hero__eyebrow::after {
+      display: block;
+      width: clamp(24px, 4vw, 68px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(241, 201, 125, 0.7));
+      content: "";
+    }
+    .hero__eyebrow::after { transform: scaleX(-1); }
     .hero__title {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(12px, 1.9vh, 22px);
-      margin: 0;
-      text-align: center;
+      margin: clamp(20px, 3vh, 34px) 0 0;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-weight: 600;
+      line-height: 1;
     }
-
-    .hero__hi {
-      display: block;
-      color: #ffd35e;
-      font-family: "DotGothic16", "Yuanti SC", "PingFang SC", monospace;
-      font-size: clamp(7rem, 16.5vw, 15rem);
-      font-weight: 400;
-      letter-spacing: -0.035em;
-      line-height: 0.68;
-      white-space: nowrap;
-      background: linear-gradient(180deg, #fff4b5 0%, #ffdd76 55%, #f4b53a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: clamp(3.5px, 0.7vw, 10px) #4d2a18;
-      paint-order: stroke fill;
-      filter: drop-shadow(0 7px 0 #4d2a18) drop-shadow(0 18px 14px rgba(75, 35, 12, 0.3));
-      transform: rotate(-5deg);
+    .hero__welcome {
+      color: #f7eacb;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: clamp(1rem, 1.68vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: 0.55em;
+      text-indent: 0.55em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 2px 18px rgba(0, 10, 7, 0.74);
     }
-    .hero__iam {
-      display: inline-block;
-      margin: 0;
-      color: #fff7de;
-      font-family: "DotGothic16", "Yuanti SC", "PingFang SC", monospace;
-      font-size: clamp(2.2rem, 4.8vw, 4.4rem);
-      font-weight: 400;
-      line-height: 1.08;
+    .hero__name {
+      margin-top: clamp(12px, 1.8vh, 20px);
+      color: #fff6de;
+      font-size: clamp(2.75rem, 7.5vw, 6.75rem);
+      letter-spacing: 0.01em;
+      line-height: 0.98;
       white-space: nowrap;
-      background: linear-gradient(180deg, #fffdf1 0%, #ffe7aa 55%, #f6cf78 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: clamp(1.2px, 0.22vw, 3.5px) #4d2a18;
-      paint-order: stroke fill;
-      filter: drop-shadow(0 5px 0 #4d2a18) drop-shadow(0 11px 12px rgba(75, 35, 12, 0.26));
-      transform: rotate(2.2deg);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 0 46px rgba(255, 225, 155, 0.34), 0 3px 18px rgba(0, 12, 8, 0.62);
+    }
+    .hero__name em {
+      color: #f2d492;
+      font-style: normal;
     }
 
     .enter-wrap {
@@ -174,7 +171,7 @@
       transition: opacity 0.45s ease, transform 0.75s cubic-bezier(0.2, 0.75, 0.2, 1);
     }
     .enter-wrap > .garden-button {
-      animation: buttonEnter 0.55s 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: buttonEnter 1.05s 0.7s both cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .garden-button {
       display: flex;
@@ -184,11 +181,11 @@
       width: 192px;
       height: 44px;
       padding: 0 13px;
-      border: 1.5px solid #2d1c12;
+      border: 1.5px solid #1e2b22;
       border-radius: 28px;
       background: rgba(243, 238, 219, 0.9);
-      color: #2d1c12;
-      box-shadow: 3px 3px 0 #2d1c12;
+      color: #1e2b22;
+      box-shadow: 3px 3px 0 #1e2b22;
       cursor: pointer;
       font: inherit;
       transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -197,14 +194,14 @@
     .garden-button:hover {
       background: #f3eedb;
       transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 #2d1c12;
+      box-shadow: 4px 4px 0 #1e2b22;
     }
     .garden-button:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #2d1c12;
+      box-shadow: 1px 1px 0 #1e2b22;
     }
     .garden-button:focus-visible {
-      outline: 2px solid #b44a28;
+      outline: 2px solid #f3d595;
       outline-offset: 6px;
     }
     .garden-button__mouse {
@@ -224,9 +221,9 @@
       background: currentColor;
     }
     .garden-button__label {
-      font-family: "Silkscreen", "DotGothic16", monospace;
-      font-size: 10px;
-      letter-spacing: 0.035em;
+      font-family: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
       line-height: 1;
       white-space: nowrap;
     }
@@ -254,16 +251,20 @@
     }
 
     @media (max-width: 700px) {
-      .hero { padding: 0 14px 9vh; }
-      .hero__hi { font-size: clamp(6.2rem, 22vw, 10rem); }
-      .hero__iam { font-size: clamp(2rem, 8.3vw, 2.8rem); }
+      .hero { padding-top: clamp(70px, 12vh, 104px); }
+      .hero__eyebrow { gap: 9px; font-size: 0.49rem; letter-spacing: 0.23em; }
+      .hero__eyebrow::before, .hero__eyebrow::after { width: 22px; }
+      .hero__welcome { font-size: clamp(0.94rem, 3.7vw, 1.12rem); letter-spacing: 0.48em; text-indent: 0.48em; }
+      .hero__name { font-size: clamp(2.75rem, 11.6vw, 3.6rem); }
       .enter-wrap { bottom: max(86px, env(safe-area-inset-bottom)); }
     }
 
     @media (max-height: 620px) {
-      .hero { padding: 0 14px 4vh; }
-      .hero__hi { font-size: clamp(4.4rem, 17vh, 7.5rem); }
-      .hero__iam { font-size: clamp(1.55rem, 4.8vh, 2.45rem); }
+      .hero { padding-top: 34px; }
+      .hero__title { margin-top: 14px; }
+      .hero__welcome { font-size: 0.86rem; }
+      .hero__name { margin-top: 8px; font-size: clamp(2.2rem, 6.4vw, 4.1rem); }
+      .hero::before { height: 86vh; }
       .enter-wrap { bottom: 22px; }
     }
 
@@ -281,9 +282,10 @@
 
     <header class="hero" id="hero">
       <div class="hero__inner">
-        <h1 class="hero__title" aria-label="Hi，我是李淼。">
-          <span class="hero__hi" aria-hidden="true">Hi</span>
-          <span class="hero__iam" aria-hidden="true">我是李淼。</span>
+        <p class="hero__eyebrow" aria-hidden="true">Welcome to the secret garden</p>
+        <h1 class="hero__title" aria-label="欢迎进入李淼的秘密花园">
+          <span class="hero__welcome" aria-hidden="true">欢迎进入</span>
+          <span class="hero__name" aria-hidden="true">李淼的<em>秘密花园</em></span>
         </h1>
       </div>
     </header>
@@ -291,7 +293,7 @@
     <div class="enter-wrap" id="enter-wrap">
       <button class="garden-button" id="enter-garden" type="button">
         <span class="garden-button__mouse" aria-hidden="true"><span></span></span>
-        <span class="garden-button__label" lang="en">scroll to step inside</span>
+        <span class="garden-button__label">点击，走进花园</span>
       </button>
     </div>
     <p class="sr-only" id="enter-status" role="status" aria-live="polite"></p>
