@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>欢迎进入李淼的秘密花园</title>
-  <meta name="description" content="欢迎进入李淼的秘密花园——一束暖光照亮夜色里的彩色雏菊小花园。">
+  <title>你好，我是李淼。 · Michi</title>
+  <meta name="description" content="你好，我是李淼。一本在夜色雏菊花园里翻开的小书。">
   <meta name="theme-color" content="#041310">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
@@ -134,31 +134,37 @@
       flex-direction: column;
       align-items: center;
       margin: clamp(20px, 3vh, 34px) 0 0;
+      color: #fff6de;
       font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: clamp(2.85rem, 6.6vw, 6.3rem);
       font-weight: 600;
-      line-height: 1;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 0 46px rgba(255, 225, 155, 0.28), 0 3px 18px rgba(0, 12, 8, 0.62);
     }
-    .hero__welcome {
-      color: #f7eacb;
-      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-      font-size: clamp(1rem, 1.68vw, 1.45rem);
-      font-weight: 500;
-      letter-spacing: 0.55em;
-      text-indent: 0.55em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 2px 18px rgba(0, 10, 7, 0.74);
+    .hero__hello,
+    .hero__name {
+      display: block;
     }
     .hero__name {
-      margin-top: clamp(12px, 1.8vh, 20px);
-      color: #fff6de;
-      font-size: clamp(2.75rem, 7.5vw, 6.75rem);
-      letter-spacing: 0.01em;
-      line-height: 0.98;
+      margin-top: 0.06em;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 0 46px rgba(255, 225, 155, 0.34), 0 3px 18px rgba(0, 12, 8, 0.62);
     }
     .hero__name em {
-      color: #f2d492;
-      font-style: normal;
+      color: #e9a47c;
+      font-family: "Songti SC", "STSong", serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.06em;
+    }
+    .hero__tagline {
+      margin: clamp(16px, 2.8vh, 28px) 0 0;
+      color: rgba(250, 243, 226, 0.75);
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+      line-height: 1.7;
+      letter-spacing: 0.055em;
+      text-shadow: 0 2px 14px rgba(0, 12, 8, 0.55);
     }
 
     .enter-wrap {
@@ -227,6 +233,11 @@
       line-height: 1;
       white-space: nowrap;
     }
+    .garden-button__lettering {
+      display: block;
+      width: 140px;
+      height: auto;
+    }
 
     body.is-entering .hero {
       opacity: 0;
@@ -254,16 +265,14 @@
       .hero { padding-top: clamp(70px, 12vh, 104px); }
       .hero__eyebrow { gap: 9px; font-size: 0.49rem; letter-spacing: 0.23em; }
       .hero__eyebrow::before, .hero__eyebrow::after { width: 22px; }
-      .hero__welcome { font-size: clamp(0.94rem, 3.7vw, 1.12rem); letter-spacing: 0.48em; text-indent: 0.48em; }
-      .hero__name { font-size: clamp(2.75rem, 11.6vw, 3.6rem); }
+      .hero__title { font-size: clamp(2.75rem, 11.6vw, 3.6rem); }
       .enter-wrap { bottom: max(86px, env(safe-area-inset-bottom)); }
     }
 
     @media (max-height: 620px) {
       .hero { padding-top: 34px; }
       .hero__title { margin-top: 14px; }
-      .hero__welcome { font-size: 0.86rem; }
-      .hero__name { margin-top: 8px; font-size: clamp(2.2rem, 6.4vw, 4.1rem); }
+      .hero__title { font-size: clamp(2.2rem, 6.4vw, 4.1rem); }
       .hero::before { height: 86vh; }
       .enter-wrap { bottom: 22px; }
     }
@@ -282,18 +291,21 @@
 
     <header class="hero" id="hero">
       <div class="hero__inner">
-        <p class="hero__eyebrow" aria-hidden="true">Welcome to the secret garden</p>
-        <h1 class="hero__title" aria-label="欢迎进入李淼的秘密花园">
-          <span class="hero__welcome" aria-hidden="true">欢迎进入</span>
-          <span class="hero__name" aria-hidden="true">李淼的<em>秘密花园</em></span>
+        <p class="hero__eyebrow" aria-hidden="true">A little book about me</p>
+        <h1 class="hero__title" aria-label="你好，我是李淼。">
+          <span class="hero__hello" aria-hidden="true">你好，</span>
+          <span class="hero__name" aria-hidden="true">我是<em>李淼</em>。</span>
         </h1>
+        <p class="hero__tagline">把好奇心，做成看得见的东西。</p>
       </div>
     </header>
 
     <div class="enter-wrap" id="enter-wrap">
       <button class="garden-button" id="enter-garden" type="button">
         <span class="garden-button__mouse" aria-hidden="true"><span></span></span>
-        <span class="garden-button__label">点击，走进花园</span>
+        <span class="garden-button__label" lang="en">
+          <img class="garden-button__lettering" src="assets/book/scroll-to-step-inside-pixel.svg" alt="scroll to step inside" width="140" height="8">
+        </span>
       </button>
     </div>
     <p class="sr-only" id="enter-status" role="status" aria-live="polite"></p>
@@ -943,6 +955,7 @@
       const enterWrap = document.getElementById("enter-wrap");
       const enterButton = document.getElementById("enter-garden");
       const enterStatus = document.getElementById("enter-status");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       let entered = false;
 
@@ -962,15 +975,23 @@
         entered = true;
         body.classList.add("is-entering");
         enterButton.disabled = true;
-        enterStatus.textContent = "你已经走进李淼的秘密花园。点击一朵飘起的小花，可以把它停在半空。";
+        enterStatus.textContent = "正在翻开李淼的小书。";
         completeGardenWhenReady();
 
         window.setTimeout(() => {
-          body.classList.remove("is-entering");
-          body.classList.add("is-entered");
-          hero.setAttribute("aria-hidden", "true");
-          enterWrap.setAttribute("aria-hidden", "true");
-        }, 1100);
+          window.location.assign("book.html");
+        }, reduceMotion.matches ? 120 : 760);
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        entered = false;
+        enterButton.disabled = false;
+        body.classList.remove("is-entering", "is-entered");
+        hero.removeAttribute("aria-hidden");
+        enterWrap.removeAttribute("aria-hidden");
+        enterStatus.textContent = "";
+        window.__daisyGarden?.setStill(false);
       });
     })();
   </script>

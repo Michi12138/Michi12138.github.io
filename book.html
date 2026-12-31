@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>李淼 · 一本关于我的小书</title>
+  <meta name="description" content="李淼的个人主页：一本关于我的小书。个人介绍、项目和实习经历、个人技能和优势。">
+  <meta name="theme-color" content="#f6f0e0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/michi-portrait.jpg" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/fonts/HostGrotesk-Latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/book.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/book.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#cover" data-go="cover">回到书的目录</a>
+
+  <!-- Reusable hand-drawn daisy. Colour comes from the <use> element. -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="daisy" viewBox="0 0 64 64">
+        <g fill="currentColor" stroke="#c9c2ad" stroke-width="0.55">
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(0 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(36 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(72 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(108 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(144 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(180 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(216 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(252 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(288 32 32)"/>
+          <ellipse cx="32" cy="14.5" rx="5.2" ry="11.8" transform="rotate(324 32 32)"/>
+        </g>
+        <circle cx="32" cy="32" r="7.1" fill="#f0bf50"/>
+        <circle cx="29.4" cy="29.5" r="2.1" fill="#ffe7a2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="site" id="cover" data-view="cover">
+    <aside class="portrait-panel" aria-label="Michi 的肖像">
+      <figure class="portrait-frame">
+        <img
+          id="portrait-image"
+          src="assets/images/michi-portrait.jpg"
+          width="2485"
+          height="1687"
+          alt="李淼（Michi）的肖像：长棕发，穿着白底黑色小碎花上衣，手里拿着一副黑框眼镜，背景是墨绿色。"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </figure>
+      <div class="portrait-stamp" aria-hidden="true">
+        <span class="portrait-stamp__name">Michi</span>
+        <span class="portrait-stamp__meta">Portrait · 2026</span>
+      </div>
+      <p class="portrait-side" aria-hidden="true">Oh, hello — a work in progress.</p>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <a class="wordmark" href="#cover" data-go="cover" aria-label="李淼 · 回到小书开头">
+          <span class="wordmark__seal" aria-hidden="true">M</span>
+          <span>Michi <span class="wordmark__slash">/</span> 一本关于我的小书</span>
+        </a>
+        <p class="folio" aria-hidden="true">Vol. 01 <span>—</span> 2026</p>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="book-scene">
+          <div class="daisies daisies--top" aria-hidden="true">
+            <svg viewBox="0 0 320 290">
+              <g fill="none" stroke="#698562" stroke-width="3.5" stroke-linecap="round">
+                <path d="M238 290 C230 210 224 150 187 104"/>
+                <path d="M190 290 C200 240 215 200 227 175"/>
+                <path d="M106 290 C112 195 110 150 99 128"/>
+              </g>
+              <g fill="#8ca67e">
+                <path d="M229 204 C252 183 275 186 292 202 C270 216 247 215 229 204Z"/>
+                <path d="M218 163 C194 146 174 149 159 163 C179 179 202 178 218 163Z"/>
+                <path d="M111 204 C132 184 151 185 166 198 C148 213 127 214 111 204Z"/>
+              </g>
+              <use href="#daisy" x="135" y="28" width="104" height="104" color="#fffdf6"/>
+              <use href="#daisy" x="190" y="133" width="74" height="74" color="#e2eee0"/>
+              <use href="#daisy" x="58" y="70" width="82" height="82" color="#fffdf6"/>
+            </svg>
+          </div>
+
+          <div class="book" id="book">
+            <div class="book__cover" aria-hidden="true"></div>
+            <div class="book__pages">
+              <section class="leaf leaf--left">
+                <p class="leaf__eyebrow">A little book about me</p>
+                <h1 class="book-title" id="hero-title">你好，<br>我是 <em>李淼</em>。</h1>
+                <p class="book-lead">把好奇心，<br>做成看得见的东西。</p>
+                <div class="leaf__foot">
+                  <span class="leaf__star" aria-hidden="true">✿</span>
+                  <span>一本还在慢慢长大的小书</span>
+                </div>
+                <span class="pageno" aria-hidden="true">01</span>
+              </section>
+
+              <section class="leaf leaf--right">
+                <div class="contents-label">
+                  <span>目录</span>
+                  <span>CONTENTS</span>
+                </div>
+
+                <nav class="tabs" id="tabs" aria-label="小书的三个章节">
+                  <a class="chapter-tab" id="tab-about" href="#about" data-go="about">
+                    <span class="chapter-tab__num" aria-hidden="true">01</span>
+                    <span class="chapter-tab__label">个人介绍</span>
+                    <span class="chapter-tab__flower" aria-hidden="true">✿</span>
+                  </a>
+                  <a class="chapter-tab" id="tab-work" href="#work" data-go="work">
+                    <span class="chapter-tab__num" aria-hidden="true">02</span>
+                    <span class="chapter-tab__label">项目和实习经历</span>
+                    <span class="chapter-tab__flower" aria-hidden="true">✿</span>
+                  </a>
+                  <a class="chapter-tab" id="tab-skills" href="#skills" data-go="skills">
+                    <span class="chapter-tab__num" aria-hidden="true">03</span>
+                    <span class="chapter-tab__label">个人技能和优势</span>
+                    <span class="chapter-tab__flower" aria-hidden="true">✿</span>
+                  </a>
+                </nav>
+
+                <div class="chapter-panels">
+                  <p>我是李淼。在数据、AI 与内容表达之间，把好奇心做成看得见的东西。</p>
+                </div>
+
+
+                <p class="leaf__hint"><span aria-hidden="true">↓</span> 点一下目录，翻开对应的一章。</p>
+                <span class="pageno" aria-hidden="true">02</span>
+              </section>
+            </div>
+
+            <div class="girl-layer" aria-hidden="true">
+              <img class="book-mascot" src="assets/character/michi-pixar-v3-cutout.webp" alt="" width="617" height="1800">
+            </div>
+          </div>
+
+          <div class="daisies daisies--bottom" aria-hidden="true">
+            <svg viewBox="0 0 700 330">
+              <g fill="none" stroke="#698562" stroke-width="4" stroke-linecap="round">
+                <path d="M106 330 C100 270 88 210 98 136"/>
+                <path d="M171 330 C170 250 161 165 151 100"/>
+                <path d="M258 330 C260 250 246 230 238 212"/>
+                <path d="M355 330 C370 260 350 196 355 157"/>
+                <path d="M486 330 C485 240 500 170 491 111"/>
+                <path d="M553 330 C540 270 548 240 553 207"/>
+              </g>
+              <g fill="#8ca67e">
+                <path d="M100 255 C76 230 51 229 30 244 C51 257 77 262 100 255Z"/>
+                <path d="M99 212 C122 190 141 190 154 202 C135 216 115 217 99 212Z"/>
+                <path d="M163 224 C132 207 109 209 95 222 C117 237 144 237 163 224Z"/>
+                <path d="M152 164 C128 145 108 146 96 159 C113 173 135 175 152 164Z"/>
+                <path d="M252 265 C226 247 204 250 189 264 C210 278 236 277 252 265Z"/>
+                <path d="M355 251 C379 228 402 230 413 245 C393 262 370 261 355 251Z"/>
+                <path d="M476 219 C450 201 427 205 415 219 C433 233 457 233 476 219Z"/>
+                <path d="M503 181 C528 160 548 162 560 177 C541 192 521 191 503 181Z"/>
+                <path d="M548 257 C574 236 596 240 606 254 C586 270 565 268 548 257Z"/>
+              </g>
+              <use href="#daisy" x="48" y="80" width="100" height="100" color="#fffdf6"/>
+              <use href="#daisy" x="94" y="33" width="118" height="118" color="#fffdf6"/>
+              <use href="#daisy" x="203" y="162" width="78" height="78" color="#e2eee0"/>
+              <use href="#daisy" x="312" y="102" width="94" height="94" color="#fffdf6"/>
+              <use href="#daisy" x="439" y="48" width="114" height="114" color="#fffdf6"/>
+              <use href="#daisy" x="512" y="158" width="88" height="88" color="#f1f6ea"/>
+            </svg>
+          </div>
+
+          <div class="daisies daisies--front" aria-hidden="true">
+            <svg viewBox="0 0 260 220">
+              <g fill="none" stroke="#698562" stroke-width="3.5" stroke-linecap="round">
+                <path d="M150 220 C144 160 128 120 112 90"/>
+                <path d="M190 220 C200 185 218 164 232 154"/>
+              </g>
+              <g fill="#8ca67e">
+                <path d="M133 168 C157 147 177 150 190 164 C170 179 148 178 133 168Z"/>
+                <path d="M200 186 C182 168 166 170 155 181 C169 193 187 194 200 186Z"/>
+              </g>
+              <use href="#daisy" x="72" y="35" width="92" height="92" color="#fffdf6"/>
+              <use href="#daisy" x="190" y="128" width="60" height="60" color="#fffdf6"/>
+            </svg>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>点开一页，慢慢认识我。</span>
+          <span>李淼 · 2026</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="chapter-stage" id="chapter-stage">
+    <p class="sr-only" id="view-status" role="status" aria-live="polite"></p>
+
+    <section class="chapter chapter--about" id="about" data-view="about" hidden aria-labelledby="about-title">
+      <div class="daisy-field" data-daisy-field aria-hidden="true"></div>
+      <header class="chapter-bar">
+        <a class="chapter-back" href="#cover" data-go="cover"><span aria-hidden="true">←</span> 书的目录</a>
+        <p class="chapter-bar__label">Chapter 01 <span>/</span> About me</p>
+        <p class="chapter-bar__count">01 <span>/</span> 03</p>
+        <i class="chapter-bar__progress" aria-hidden="true"></i>
+      </header>
+      <div class="chapter-inner">
+        <div class="about-intro">
+          <div class="chapter-lede">
+            <p class="chapter-kicker">个人介绍</p>
+            <h2 class="chapter-title" id="about-title">把好奇心，<br><em>做成看得见的东西。</em></h2>
+            <p class="chapter-lead">你好，我是李淼。东北林业大学数据科学与大数据专业本科在读。喜欢在数据与 AI 之间找答案，也喜欢把答案讲清楚。</p>
+          </div>
+          <figure class="michi-figure">
+            <img src="assets/character/michi-pixar-v3-cutout.webp" width="617" height="1800" alt="李淼的 3D 小人：长棕发、白底碎花上衣、深色短裤，手里拿着一副眼镜" loading="lazy" decoding="async">
+            <figcaption><span>Little Michi</span><span>V3</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="about-facts">
+          <article class="fact" data-reveal>
+            <p class="label">Education</p>
+            <h3>东北林业大学</h3>
+            <p class="fact__strong">数据科学与大数据 · 本科</p>
+            <p class="fact__meta">2023.09—2027.07 · 双一流 / 211</p>
+            <p>主修：Python、SQL、机器学习、数据挖掘、数据分析可视化、数据库系统原理、大数据开发基础、Web 开发基础。</p>
+          </article>
+          <article class="fact" data-reveal style="--reveal-delay:.08s">
+            <p class="label">Campus</p>
+            <h3>校团委青年媒体中心</h3>
+            <p class="fact__strong">新媒体部长 · 2024.06—2026.03</p>
+            <ul class="dot-list">
+              <li>统筹 18 场校级重点活动，协调摄影、文案、设计 50+ 部员；建立任务排期，宣传对接周期平均缩短 25%。</li>
+              <li>完成迎新晚会、草地音乐节、话剧展演、学术会议等活动的影像与物料；累计照片 12,000+ 张、短视频 112 条、图文推送 216 篇，素材二次调用率提升 40%。</li>
+            </ul>
+          </article>
+          <article class="fact fact--awards" data-reveal style="--reveal-delay:.16s">
+            <p class="label">A little more</p>
+            <h3>奖项与语言</h3>
+            <ul class="award-list">
+              <li><span>全国大学生数学建模竞赛</span><strong>省级一等奖 · 2025.12</strong></li>
+              <li><span>优秀学生校级奖学金</span><strong>2024.10</strong></li>
+              <li><span>全国物流设计大赛</span><strong>国赛二等奖 · 2025.09</strong></li>
+              <li><span>CET-6</span><strong>普通话二级甲等</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="chapter-tags" data-reveal>
+          <span>数据科学</span><span>AI 应用</span><span>内容表达</span><span>需求拆解</span><span>跨团队协同</span>
+        </div>
+
+        <footer class="chapter-end">
+          <a class="chapter-end__back" href="#cover" data-go="cover">回到目录</a>
+          <a class="chapter-end__next" href="#work" data-go="work">
+            <span>下一章</span><strong>项目和实习经历</strong><span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="chapter chapter--work" id="work" data-view="work" hidden aria-labelledby="work-title">
+      <div class="daisy-field" data-daisy-field aria-hidden="true"></div>
+      <header class="chapter-bar">
+        <a class="chapter-back" href="#cover" data-go="cover"><span aria-hidden="true">←</span> 书的目录</a>
+        <p class="chapter-bar__label">Chapter 02 <span>/</span> Practical experience</p>
+        <p class="chapter-bar__count">02 <span>/</span> 03</p>
+        <i class="chapter-bar__progress" aria-hidden="true"></i>
+      </header>
+      <div class="chapter-inner">
+        <div class="chapter-lede">
+          <p class="chapter-kicker">项目和实习经历</p>
+          <h2 class="chapter-title" id="work-title">把问题拆开，<br><em>再把它做成。</em></h2>
+          <p class="chapter-lead">从课堂到仓库，从研究到上线。四段实践里，我做的都是同一件事：把模糊的问题变成可以验证的结果。</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card work-card--mint" data-reveal>
+            <div class="work-card__top"><span class="work-no">01</span><span>大创科研 · AI × 教育</span><time>2024.11—2026.05</time></div>
+            <h3>课堂多模态<br>质量评价系统</h3>
+            <p class="work-card__summary">把主观评课，转成可观测的指标体系。</p>
+            <ul class="work-points">
+              <li>融合视频视觉与自然语言，结合姿态识别、语义情感分析设计评估能力。</li>
+              <li>拆解行为特征、量化互动参与度，整合多维指标构建评分模型，并对照人工评分验收。</li>
+            </ul>
+            <dl class="work-stats">
+              <div><dt>30</dt><dd>个课堂</dd></div>
+              <div><dt>1,200</dt><dd>段课堂视频</dd></div>
+              <div><dt>3.2万</dt><dd>条师生对话</dd></div>
+              <div><dt>85%</dt><dd>识别准确率</dd></div>
+              <div><dt>82%</dt><dd>人工一致率</dd></div>
+            </dl>
+          </article>
+
+          <article class="work-card work-card--gold" data-reveal style="--reveal-delay:.08s">
+            <div class="work-card__top"><span class="work-no">02</span><span>全国物流设计大赛 · 国赛</span><time>2025.04—2025.09</time></div>
+            <h3>物流仿真模型<br>与评估</h3>
+            <p class="work-card__summary">把“流转效率”拆成处理时长、积压量、吞吐量。</p>
+            <ul class="work-points">
+              <li>以核心成员完成进、出库流程模拟开发，对接团队分工，负责可视化大屏与实时看板。</li>
+              <li>模拟 5,000 单 / 日，效率提升 30%，积压量下降 50%，获国赛二等奖。</li>
+            </ul>
+            <dl class="work-stats">
+              <div><dt>5,000</dt><dd>单 / 日</dd></div>
+              <div><dt>+30%</dt><dd>效率</dd></div>
+              <div><dt>−50%</dt><dd>积压量</dd></div>
+              <div><dt>国赛</dt><dd>二等奖</dd></div>
+            </dl>
+          </article>
+
+          <article class="work-card work-card--rose" data-reveal>
+            <div class="work-card__top"><span class="work-no">03</span><span>海康网络科技有限公司 · 校企实习</span><time>2026.06—2026.07</time></div>
+            <h3>实时数仓开发</h3>
+            <p class="work-card__summary">从数据采集到实时看板，把一条链路做完整。</p>
+            <ul class="work-points">
+              <li>参与采集、清洗、去重校验与分层存储方案设计，沉淀可复用的数据处理模板。</li>
+              <li>协同完成 Kafka、HBase、Sugar BI 联动开发，跟进上线、监控与异常排查。</li>
+            </ul>
+            <dl class="work-stats">
+              <div><dt>8</dt><dd>个实时任务</dd></div>
+              <div><dt>4</dt><dd>类数据源</dd></div>
+              <div><dt>&lt;3s</dt><dd>端到端延迟</dd></div>
+              <div><dt>99.6%</dt><dd>入库成功率</dd></div>
+              <div><dt>−40%</dt><dd>开发耗时</dd></div>
+            </dl>
+          </article>
+
+          <article class="work-card work-card--lilac" data-reveal style="--reveal-delay:.08s">
+            <div class="work-card__top"><span class="work-no">04</span><span>个人 AI 应用项目</span><time>2026.08—2026.10</time></div>
+            <h3>文档 RAG<br>智能问答助手</h3>
+            <p class="work-card__summary">把用户的原问题，变成可以迭代的产品问题。</p>
+            <ul class="work-points">
+              <li>基于 DeepSeek API 搭建检索增强问答 Demo，覆盖文档问答、联网查询、多轮对话、历史留存与评分反馈。</li>
+              <li>分类用户 Query、审阅负面案例并归因（检索缺失 / 理解偏差 / 回答冗长），对比多款大模型并迭代。</li>
+            </ul>
+            <dl class="work-stats">
+              <div><dt>200</dt><dd>篇测试文档</dd></div>
+              <div><dt>150</dt><dd>条评测 Query</dd></div>
+              <div><dt>56→78%</dt><dd>首答命中率</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <footer class="chapter-end">
+          <a class="chapter-end__back" href="#cover" data-go="cover">回到目录</a>
+          <a class="chapter-end__next" href="#skills" data-go="skills">
+            <span>下一章</span><strong>个人技能和优势</strong><span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="chapter chapter--skills" id="skills" data-view="skills" hidden aria-labelledby="skills-title">
+      <div class="daisy-field" data-daisy-field aria-hidden="true"></div>
+      <header class="chapter-bar">
+        <a class="chapter-back" href="#cover" data-go="cover"><span aria-hidden="true">←</span> 书的目录</a>
+        <p class="chapter-bar__label">Chapter 03 <span>/</span> Tools &amp; strengths</p>
+        <p class="chapter-bar__count">03 <span>/</span> 03</p>
+        <i class="chapter-bar__progress" aria-hidden="true"></i>
+      </header>
+      <div class="chapter-inner">
+        <div class="chapter-lede">
+          <p class="chapter-kicker">个人技能和优势</p>
+          <h2 class="chapter-title" id="skills-title">工具会变，<br><em>解题的能力会留下。</em></h2>
+          <p class="chapter-lead">数据是底座，AI 是工具。把模糊的问题拆成可验证的答案，再把答案做成别人也能用的东西。</p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card" data-reveal>
+            <p class="label">01 / Data &amp; code</p>
+            <h3>数据与分析</h3>
+            <p>熟练 Python、SQL 完成采集、清洗与统计；掌握 Java、Web 基础，熟悉 Linux、Git 与 RAG 检索。</p>
+            <div class="skill-tags"><span>Python</span><span>SQL</span><span>机器学习</span><span>数据挖掘</span><span>数据分析可视化</span><span>Java</span><span>Linux</span><span>Git</span></div>
+          </article>
+          <article class="skill-card" data-reveal style="--reveal-delay:.06s">
+            <p class="label">02 / AI &amp; product</p>
+            <h3>AI 与产品</h3>
+            <p>熟悉 AIGC 与 AI 工作流，日常深度使用 ChatGPT、Claude、DeepSeek、Qwen、文心等模型，理解能力边界与典型失效场景；能完成 Query 分类、评测设计和反馈闭环。</p>
+            <div class="skill-tags"><span>AIGC</span><span>RAG</span><span>评测设计</span><span>用户反馈</span><span>需求拆解</span></div>
+          </article>
+          <article class="skill-card" data-reveal style="--reveal-delay:.12s">
+            <p class="label">03 / Engineering</p>
+            <h3>工程基础</h3>
+            <p>能把数据分析放到真实链路里：从采集与清洗，到 Kafka、HBase、Sugar BI 联动，再到监控与异常排查。</p>
+            <div class="skill-tags"><span>实时数仓</span><span>Kafka</span><span>HBase</span><span>Sugar BI</span><span>模板化流程</span></div>
+          </article>
+          <article class="skill-card" data-reveal style="--reveal-delay:.18s">
+            <p class="label">04 / Words &amp; people</p>
+            <h3>表达与协同</h3>
+            <p>在校园媒体的一年多里，协调 50+ 部员、18 场重点活动，累计产出照片 12,000+ 张、短视频 112 条、图文推送 216 篇；普通话二级甲等，CET-6，具备英文文档阅读能力。</p>
+            <div class="skill-tags"><span>内容表达</span><span>跨团队协同</span><span>方案输出</span><span>Excel / WPS</span></div>
+          </article>
+        </div>
+
+        <div class="advantages" data-reveal>
+          <p class="label">What I bring</p>
+          <div class="advantage-list">
+            <article><span>01</span><h3>把问题说清楚</h3><p>从需求到指标，先确认真正要解决的问题，再动手。</p></article>
+            <article><span>02</span><h3>把过程做出来</h3><p>原型、数据、结果、验收——习惯把想法推进成一个闭环。</p></article>
+            <article><span>03</span><h3>把结果讲明白</h3><p>内容与审美的训练，让数字也能被更多人理解。</p></article>
+          </div>
+        </div>
+
+        <footer class="chapter-end">
+          <a class="chapter-end__back" href="#cover" data-go="cover">回到目录</a>
+          <a class="chapter-end__next" href="#contact" data-go="contact">
+            <span>最后一页</span><strong>Contact me</strong><span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="chapter chapter--contact" id="contact" data-view="contact" hidden aria-labelledby="contact-title">
+      <div class="daisy-field" data-daisy-field aria-hidden="true"></div>
+      <header class="chapter-bar">
+        <a class="chapter-back" href="#cover" data-go="cover"><span aria-hidden="true">←</span> 书的目录</a>
+        <p class="chapter-bar__label">Chapter 04 <span>/</span> Contact</p>
+        <p class="chapter-bar__count">04 <span>/</span> 04</p>
+        <i class="chapter-bar__progress" aria-hidden="true"></i>
+      </header>
+      <div class="chapter-inner contact-grid">
+        <div class="contact-copy">
+          <p class="chapter-kicker">最后的一页</p>
+          <h2 class="contact-title" id="contact-title">Contact<br><em>me</em></h2>
+          <p class="contact-lead">如果有一个值得做的事，或者只是想说一声你好，都欢迎写信给我。</p>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="label">Email</span>
+              <a class="contact-value" href="mailto:3395838377@qq.com">3395838377@qq.com</a>
+              <button class="contact-action" id="copy-email" type="button" aria-label="复制邮箱地址">COPY</button>
+            </div>
+            <div class="contact-row">
+              <span class="label">GitHub</span>
+              <a class="contact-value" href="https://github.com/Michi12138" target="_blank" rel="noopener noreferrer">Michi12138</a>
+              <a class="contact-action" href="https://github.com/Michi12138" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 主页（新标签页）">OPEN</a>
+            </div>
+          </div>
+          <p class="sr-only" id="contact-status" role="status" aria-live="polite"></p>
+          <p class="contact-note">更多联系方式，之后再慢慢补上。</p>
+          <a class="contact-back" href="#cover" data-go="cover"><span aria-hidden="true">←</span> 回到书的开头</a>
+        </div>
+
+        <figure class="wish-bottle">
+          <svg viewBox="0 0 460 660" class="bottle-svg" role="img" aria-label="一只装满白色与浅色小雏菊的透明许愿瓶">
+
+            <defs>
+              <clipPath id="wish-bottle-clip">
+                <path d="M166 166C166 150 171 132 162 112C153 93 167 72 195 68L265 68C293 72 307 93 298 112C289 132 294 150 294 166C350 198 391 258 401 338C410 418 407 499 398 536C386 592 336 621 280 627L180 627C124 621 74 592 62 536C53 499 50 418 59 338C69 258 110 198 166 166Z"/>
+              </clipPath>
+              <linearGradient id="wish-glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffdf4" stop-opacity=".66"/>
+                <stop offset=".46" stop-color="#e7f1de" stop-opacity=".18"/>
+                <stop offset="1" stop-color="#b4d3be" stop-opacity=".45"/>
+              </linearGradient>
+              <linearGradient id="wish-inside" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf3" stop-opacity=".55"/>
+                <stop offset=".55" stop-color="#e9f0dc" stop-opacity=".15"/>
+                <stop offset="1" stop-color="#a8c0a0" stop-opacity=".42"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="230" cy="638" rx="145" ry="16" fill="rgba(31,62,52,.16)"/>
+            <g class="bottle-body">
+              <g clip-path="url(#wish-bottle-clip)">
+                <rect x="45" y="58" width="370" height="582" fill="#eff3df"/>
+                <g class="bottle-flow">
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="177" y="170" width="106" height="106" transform="rotate(12 230 223)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="91" y="226" width="150" height="150" transform="rotate(-15 166 301)"/>
+                  <image href="assets/daisy-garden/daisy-02-butter.png" x="229" y="236" width="112" height="112" transform="rotate(18 285 292)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="48" y="326" width="170" height="170" transform="rotate(24 133 411)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="187" y="322" width="184" height="184" transform="rotate(-8 279 414)"/>
+                  <image href="assets/daisy-garden/daisy-04-rose.png" x="287" y="333" width="110" height="110" transform="rotate(29 342 388)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="110" y="426" width="142" height="142" transform="rotate(-18 181 497)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="225" y="440" width="150" height="150" transform="rotate(10 300 515)"/>
+                  <image href="assets/daisy-garden/daisy-05-lilac.png" x="52" y="469" width="106" height="106" transform="rotate(28 105 522)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="70" y="527" width="130" height="130" transform="rotate(-9 135 592)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="178" y="530" width="134" height="134" transform="rotate(22 245 597)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="286" y="503" width="124" height="124" transform="rotate(-12 348 565)"/>
+                  <image href="assets/daisy-garden/daisy-06-cornflower.png" x="200" y="581" width="88" height="88" transform="rotate(30 244 625)"/>
+                  <image href="assets/daisy-garden/daisy-01-ivory.png" x="122" y="590" width="96" height="96" transform="rotate(10 170 638)"/>
+                </g>
+                <rect x="45" y="58" width="370" height="582" fill="url(#wish-inside)"/>
+              </g>
+              <path d="M166 166C166 150 171 132 162 112C153 93 167 72 195 68L265 68C293 72 307 93 298 112C289 132 294 150 294 166C350 198 391 258 401 338C410 418 407 499 398 536C386 592 336 621 280 627L180 627C124 621 74 592 62 536C53 499 50 418 59 338C69 258 110 198 166 166Z" fill="url(#wish-glass)" stroke="#78947d" stroke-width="4"/>
+              <path d="M103 326C84 402 88 485 112 532" fill="none" stroke="#fffdf5" stroke-width="11" stroke-linecap="round" opacity=".62"/>
+              <path d="M126 235C112 255 102 277 96 298" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+              <ellipse cx="230" cy="68" rx="67" ry="15" fill="#eff3df" fill-opacity=".58" stroke="#78947d" stroke-width="4"/>
+              <rect x="181" y="23" width="98" height="56" rx="18" fill="#d4aa72" stroke="#a47e53" stroke-width="3"/>
+              <path d="M188 40C210 29 250 29 272 40" fill="none" stroke="#f0d4a6" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+            </g>
+          </svg>
+          <figcaption><span>Wish bottle</span><span>把想发生的好事，都装进来。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

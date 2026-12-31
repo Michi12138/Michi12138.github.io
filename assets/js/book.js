@@ -1,0 +1,375 @@
+/* The book opens into four chapters. No dependencies. */
+(() => {
+  "use strict";
+
+  const doc = document;
+  const body = doc.body;
+  const root = doc.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const viewNodes = [...doc.querySelectorAll("[data-view]")];
+  const views = new Map(viewNodes.map((node) => [node.dataset.view, node]));
+  const tabs = [...doc.querySelectorAll(".chapter-tab")];
+  const book = doc.getElementById("book");
+  const mascot = doc.querySelector(".book-mascot");
+  const viewStatus = doc.getElementById("view-status");
+  const scrollMemory = Object.create(null);
+  const titles = {
+    cover: "李淼 · 一本关于我的小书",
+    about: "01 个人介绍 · 李淼的小书",
+    work: "02 项目和实习经历 · 李淼的小书",
+    skills: "03 个人技能和优势 · 李淼的小书",
+    contact: "Contact me · 李淼的小书",
+  };
+  const statuses = {
+    cover: "已回到书的目录。",
+    about: "已翻到 01 个人介绍。",
+    work: "已翻到 02 项目和实习经历。",
+    skills: "已翻到 03 个人技能和优势。",
+    contact: "已翻到最后一页 Contact me。",
+  };
+
+  if (history.scrollRestoration) history.scrollRestoration = "manual";
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const hashView = () => {
+    const name = decodeURIComponent(location.hash.slice(1));
+    return views.has(name) ? name : "cover";
+  };
+
+  let current = hashView();
+  let busy = false;
+  let queued = null;
+  let mascotTab = tabs[0] || null;
+
+  function applyVisibility(name) {
+    for (const [key, node] of views) {
+      const active = key === name;
+      node.hidden = !active;
+      node.setAttribute("aria-hidden", String(!active));
+      node.inert = !active;
+    }
+    body.dataset.view = name;
+    doc.title = titles[name] || doc.title;
+  }
+
+  function updateTitleAndStatus(name) {
+    doc.title = titles[name] || doc.title;
+    if (viewStatus) viewStatus.textContent = statuses[name] || "";
+  }
+
+  function setProgress(name) {
+    const node = views.get(name);
+    if (!node) return;
+    const bar = node.querySelector(".chapter-bar__progress");
+    if (!bar) return;
+    const max = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+    const value = clamp(window.scrollY / max, 0, 1);
+    node.style.setProperty("--progress", value.toFixed(3));
+  }
+
+  function focusHeading(name) {
+    const node = views.get(name);
+    if (!node) return;
+    if (name === "cover") {
+      const tab = tabs.find((item) => item.dataset.go === "about") || tabs[0];
+      tab?.focus({ preventScroll: true });
+      return;
+    }
+    const heading = node.querySelector("h1, h2");
+    if (!heading) return;
+    if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }
+
+  function storeScroll() {
+    scrollMemory[current] = window.scrollY;
+  }
+
+  function afterShown(name, { focus = true } = {}) {
+    current = name;
+    body.dataset.view = name;
+    updateTitleAndStatus(name);
+    window.scrollTo({ top: scrollMemory[name] || 0, left: 0, behavior: "instant" });
+    setProgress(name);
+    if (name === "cover") requestAnimationFrame(() => placeMascot(mascotTab));
+    if (focus) focusHeading(name);
+  }
+
+  function show(name, { historyMode = "push", animate = true, focus = true } = {}) {
+    if (!views.has(name)) return;
+    if (name === current) {
+      if (historyMode === "replace") {
+        history.replaceState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
+      }
+      return;
+    }
+    if (busy) {
+      queued = { name, historyMode, animate, focus };
+      return;
+    }
+
+    busy = true;
+    body.classList.add("is-turning");
+    storeScroll();
+    const previousName = current;
+    const previous = views.get(previousName);
+    const next = views.get(name);
+
+    if (historyMode === "push") {
+      history.pushState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
+    } else if (historyMode === "replace") {
+      history.replaceState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
+    }
+
+    const done = () => {
+      busy = false;
+      body.classList.remove("is-turning");
+      afterShown(name, { focus });
+      if (queued) {
+        const job = queued;
+        queued = null;
+        show(job.name, { historyMode: job.historyMode, animate: job.animate, focus: job.focus });
+      }
+    };
+
+    if (!animate || reduceMotion.matches || !previous || !next) {
+      applyVisibility(name);
+      done();
+      return;
+    }
+
+    const out = previous.animate([
+      { opacity: 1, transform: "perspective(1600px) translateZ(0) scale(1)", filter: "blur(0px)" },
+      { opacity: 0, transform: "perspective(1600px) translateZ(360px) scale(1.06)", filter: "blur(8px)" },
+    ], {
+      duration: 390,
+      easing: "cubic-bezier(.4, 0, .2, 1)",
+      fill: "both",
+    });
+
+    // Animations can be throttled in a background tab. Both transitions also
+    // have a timer fallback so navigation can never get stuck waiting for
+    // Animation.finished.
+    let outHandled = false;
+    let outTimer = 0;
+    const enter = () => {
+      if (outHandled) return;
+      outHandled = true;
+      window.clearTimeout(outTimer);
+      try { out.cancel(); } catch (error) { /* already cancelled */ }
+      applyVisibility(name);
+      window.scrollTo({ top: scrollMemory[name] || 0, left: 0, behavior: "instant" });
+      const incomingDuration = name === "cover" ? 620 : 780;
+      const incoming = next.animate([
+        { opacity: 0, transform: "perspective(1600px) translateZ(-860px) scale(.68)", filter: "blur(9px)" },
+        { opacity: 1, transform: "perspective(1600px) translateZ(0) scale(1)", filter: "blur(0px)" },
+      ], {
+        duration: incomingDuration,
+        easing: "cubic-bezier(.16, 1, .3, 1)",
+        fill: "both",
+      });
+      let inHandled = false;
+      let inTimer = 0;
+      const settle = () => {
+        if (inHandled) return;
+        inHandled = true;
+        window.clearTimeout(inTimer);
+        try { incoming.cancel(); } catch (error) { /* already cancelled */ }
+        done();
+      };
+      incoming.finished.then(settle).catch(settle);
+      inTimer = window.setTimeout(settle, incomingDuration + 140);
+    };
+    out.finished.then(enter).catch(enter);
+    outTimer = window.setTimeout(enter, 520);
+  }
+
+  // ----- Click / keyboard / history navigation ------------------------------
+  doc.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[data-go]");
+    if (!link) return;
+    event.preventDefault();
+    if (link.classList.contains("skip-link") && current === "cover") {
+      tabs[0]?.focus();
+      return;
+    }
+    show(link.dataset.go, { historyMode: "push" });
+  });
+
+  window.addEventListener("popstate", () => {
+    show(hashView(), { historyMode: "none", animate: true });
+  });
+
+  doc.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || current === "cover" || busy) return;
+    event.preventDefault();
+    show("cover", { historyMode: "push" });
+  });
+
+  // ----- Real daisy fields (instead of Daria's stars) -----------------------
+  const daisyFiles = [
+    "01-ivory", "02-butter", "03-apricot", "04-rose",
+    "05-lilac", "06-cornflower", "07-iris", "08-blush",
+  ].map((name) => `assets/daisy-garden/daisy-${name}.png`);
+
+  function seededRandom(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a += 0x6d2b79f5;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function fillDaisyField(field, seed) {
+    const random = seededRandom(seed);
+    const small = window.matchMedia("(max-width: 700px)").matches;
+    const count = small ? 7 : 13;
+    const fragment = doc.createDocumentFragment();
+    for (let i = 0; i < count; i += 1) {
+      const image = doc.createElement("img");
+      const roll = random();
+      const index = roll < 0.68 ? 0 : 1 + Math.floor(random() * 7);
+      image.alt = "";
+      image.decoding = "async";
+      image.loading = "lazy";
+      image.draggable = false;
+      image.src = daisyFiles[index];
+      image.style.setProperty("--x", `${(-8 + random() * 116).toFixed(2)}%`);
+      image.style.setProperty("--y", `${(-8 + random() * 112).toFixed(2)}%`);
+      image.style.setProperty("--size", `${Math.round((small ? 38 : 55) + random() * (small ? 52 : 86))}px`);
+      image.style.setProperty("--o", (0.1 + random() * 0.16).toFixed(2));
+      image.style.setProperty("--r", `${Math.round(-30 + random() * 60)}deg`);
+      image.style.setProperty("--dr", `${Math.round(-20 + random() * 40)}deg`);
+      image.style.setProperty("--dx", `${Math.round(-20 + random() * 40)}px`);
+      image.style.setProperty("--dy", `${Math.round(-28 + random() * 26)}px`);
+      image.style.setProperty("--dur", `${(7 + random() * 8).toFixed(1)}s`);
+      image.style.setProperty("--delay", `${(-random() * 9).toFixed(1)}s`);
+      fragment.appendChild(image);
+    }
+    field.replaceChildren(fragment);
+  }
+
+  doc.querySelectorAll("[data-daisy-field]").forEach((field, i) => {
+    fillDaisyField(field, 20270101 + i * 79);
+  });
+
+  // ----- Scroll: reveal + chapter progress -----------------------------------
+  const reveals = [...doc.querySelectorAll("[data-reveal]")];
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+    : null;
+
+  if (observer) reveals.forEach((element) => observer.observe(element));
+  else reveals.forEach((element) => element.classList.add("is-visible"));
+
+  let scrollQueued = false;
+  window.addEventListener("scroll", () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      setProgress(current);
+    });
+  }, { passive: true });
+
+  // ----- Place the saved V3 little Michi above the directory ----------------
+  function placeMascot(tab) {
+    if (!book || !mascot || book.hidden || !tab) return;
+    const label = tab.querySelector(".chapter-tab__label") || tab;
+    const labelRect = label.getBoundingClientRect();
+    const bookRect = book.getBoundingClientRect();
+    if (!labelRect.width || !bookRect.width) return;
+    const box = mascot.getBoundingClientRect();
+    const width = box.width || 36;
+    const height = box.height || 84;
+    const x = clamp(labelRect.left - bookRect.left + (labelRect.width - width) / 2, 4, bookRect.width - width - 4);
+    const y = clamp(labelRect.top - bookRect.top - height - 2, 0, bookRect.height - height - 4);
+    mascot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    mascot.classList.add("is-placed");
+    mascotTab = tab;
+  }
+
+  function positionMascotFor(tab) {
+    if (current !== "cover") return;
+    /* `inert` + hidden covers the small window before the first frame; wait
+       until the cover has layout again before measuring. */
+    requestAnimationFrame(() => placeMascot(tab));
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("pointerenter", () => positionMascotFor(tab));
+    tab.addEventListener("focus", () => positionMascotFor(tab));
+  });
+
+  // ----- Contact: copy email --------------------------------------------------
+  const copyButton = doc.getElementById("copy-email");
+  const contactStatus = doc.getElementById("contact-status");
+  let copyTimer = 0;
+  copyButton?.addEventListener("click", async () => {
+    const email = "3395838377@qq.com";
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch (error) { /* fall through to the selection fallback */ }
+    if (!copied) {
+      const scratch = doc.createElement("textarea");
+      scratch.value = email;
+      scratch.setAttribute("aria-hidden", "true");
+      scratch.style.position = "fixed";
+      scratch.style.left = "-9999px";
+      scratch.style.opacity = "0";
+      doc.body.appendChild(scratch);
+      scratch.select();
+      try { copied = doc.execCommand("copy"); } catch (error) { copied = false; }
+      scratch.remove();
+      copyButton.focus();
+    }
+    if (copied) {
+      copyButton.textContent = "COPIED";
+      if (contactStatus) contactStatus.textContent = "邮箱地址已复制";
+      clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => { copyButton.textContent = "COPY"; }, 1800);
+    } else {
+      if (contactStatus) contactStatus.textContent = "复制未成功，请手动选择邮箱地址。";
+    }
+  });
+
+  // ----- First render ---------------------------------------------------------
+  applyVisibility(current);
+  if (location.hash && !views.has(decodeURIComponent(location.hash.slice(1)))) {
+    history.replaceState({ view: "cover" }, "", location.pathname);
+  } else {
+    history.replaceState({ view: current }, "", location.hash || location.pathname);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  updateTitleAndStatus(current);
+  if (current === "cover") {
+    const startTab = tabs[0] || null;
+    requestAnimationFrame(() => placeMascot(startTab));
+    Promise.resolve(doc.fonts?.ready).then(() => positionMascotFor(startTab));
+  }
+  setProgress(current);
+
+  window.addEventListener("resize", () => {
+    if (current === "cover") positionMascotFor(mascotTab);
+    setProgress(current);
+  }, { passive: true });
+
+  window.__bookJourney = {
+    state: () => ({ current, busy, queued: queued ? queued.name : null }),
+    open: (name, options = {}) => show(name, { historyMode: "none", ...options }),
+  };
+
+  // Confirm the first cover reveal after fonts settle.
+  root.classList.add("book-ready");
+})();
