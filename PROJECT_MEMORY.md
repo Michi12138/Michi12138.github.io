@@ -72,6 +72,7 @@
   - 动效：`book.js` 用 WAAPI 做「旧页放大淡出、新页从 -860px 深处放大进入」（390/780ms，覆盖 1600px），并加 520/920ms 的 timer fallback（避免 background throttling 卡住）；`data-view` 四章 + cover；目录/下一章/返回链接统一 `data-go`；`history.pushState` + `popstate`；Esc 回目录。章节有 13 张真实雏菊 PNG（68% 是 ivory，尺寸/位置/透明度/漂移随机）、`data-reveal` 滚动显现、sticky 章节条与滚动进度线。Contact 的玻璃瓶用 clipPath 内嵌 14 张真实雏菊图（含白/黄/粉/紫/蓝），有玻璃高光与轻微浮动。
   - 验证：端到端（Edge headless）首页点击 → cover → about → work → skills → contact，`window.__bookJourney.state().current`/hash 都正确；各章 reveal 出现（about 4/4）；1440×900 无横向溢出，about 内容高 1183、work 1515、skills 1392、contact 900；390×844 无横向溢出（work 2180、skills 1989、contact 1122）；返回技能页、Esc 回封面、深链 `book.html#work` 都正确；`prefers-reduced-motion` 时雏菊动画 none、内容直接显示、返回即时；真实鼠标点 COPY 变 COPIED 并 announcer 说“邮箱地址已复制”；console 0 异常。hover 仅把 v3 小人移到对应目录项。
   - 已知待用户确认：Contact 页目前是先用简历的邮箱＋GitHub 的轻量版，电话/微信等没有放；书页标题用“李淼”还是“Michi”、小书的字体/背景等都需要再看。**不要擅自把他们的站点资产当自有设计**。
+- **首页分享二维码（2027-01-01）**：`assets/book/michi-home-qr.png`（1440×1440，232KB）——奶油纸卡 + 深绿圆角 QR（H 级容错、4模块静区）+ 中心真实奶油雏菊徽章 + 四角真实雏菊（ivory / butter / rose / lilac）；文案「扫一扫，翻开我的小书」+ `michi12138.github.io`。用 Python qrcode + Pillow 本地生成；Edge BarcodeDetector 在 1440/720/512 三种尺寸都解出同一个 `https://michi12138.github.io/`。
 - **下一步**：等用户看已上线的这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。线上验证：首页含「你好，我是李淼。」与 `scroll to step inside` 字图；`book.html`、`book.css`、`book.js`、肖像、按钮 SVG、v3 cutout 均 HTTP 200；线上首页 HTML 已不含旧 `欢迎进入李淼的秘密花园` / `hero__hi` / `DotGothic16`。
 - **小书互动增强（2027-01-01，commit `27ae98e`，待验收）**：
   - 用户反馈：「把3d小人放在你好我是李淼的下面，拿着眼镜并且可以打招呼那种。鼠标点击那三行文字就变成小雏菊图标吧。然后所有页面的好奇心吧啦吧啦的删除掉。还有我希望它每一页的切换都是动态一直延伸延伸的状态，而且缺少动态交互后面那几页，排版没问题可以考虑像我给你的参考网站一样加一些动态特效，或者是我之前让你下载的skill可以用得上的。一些不必要的小字也不用加了。」
@@ -368,3 +369,8 @@
 - 文案：全站「好奇」0；删去 homepage eyebrow/tagline、book-lead、chapter-panels 总结、leaf__foot、portrait-side、footer 第一句、三章的 kicker/长 slogan/lead、chapter-tags、contact kicker/lead/note、瓶 caption 第二句；三章 h2 变为「个人介绍／项目和实习经历／个人技能和优势」；advantages 改成有简历证据的「落地力／拆解力／表达力」。
 - 动态：`book-flight` 转场雏菊层（真实 daisy 图，13/7 张，从镜头深处飞过）；章节 daisy 有 `data-speed` 并在 scroll 时用 `style.translate` 做视差；work-card pointer 跟随高光（`--mx/--my`）与 hover 上浮；skill-card hover；wish-bottle pointer 倾斜；滚轮/触摸在页尾/页首继续延伸到下一/上一章（95 累加阈值、900ms cooldown）；click 进入前 bloom；focus heading 无黑 outline。
 - 验证：1440 cover `little-michi` 紧接 h1 下（gap 11）；点后 `is-blooming=true`、`book-flight`13、动画期间正确进入 about；wheel about→work→skills→contact；card glow / parallax / bottle tilt 均读到值；回 cover bloom 清零；console 0。390 时书页高1141、无横向溢出（`scrollWidth=390`）。气泡是可见的（rect 821,424,62,33、opacity1），headless 真实时间截图会错过1.35s 动画，用 seek 400ms 验证。
+
+### 2027-01-01 · 首页分享二维码 — 资产 `assets/book/michi-home-qr.png`
+
+- 用户接着上一条“想生成二维码”选择生成带小雏菊风格的二维码图。用 `qrcode`（H 容错）+ Pillow 生成 1440×1440 海报：奶油纸纹、深绿圆角模块、中央真实奶油黄雏菊徽章、四角 real daisy、Michi 字标、底部「扫一扫，翻开我的小书」和网址。
+- 验证：Edge BarcodeDetector 对 1440 原图、720、512 缩小图都解析为 `https://michi12138.github.io/`。单文件 232KB；不用外网二维码 API。
