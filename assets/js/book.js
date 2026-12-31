@@ -395,29 +395,43 @@
   // ----- Wish-bottle surprise: clicking the cork spills real daisies --------
   const wishBottle = doc.querySelector(".wish-bottle");
   const bottleCork = doc.getElementById("bottle-cork");
+  const bottleCorkCue = doc.getElementById("bottle-cork-cue");
   const wishBloom = doc.getElementById("wish-bloom");
   const wishStatus = doc.getElementById("wish-status");
+  const wishFlow = doc.querySelector(".bottle-flow");
+  const hobbyLabels = [...doc.querySelectorAll(".bottle-hobby")];
+  hobbyLabels.forEach((label, index) => label.style.setProperty("--i", String(index)));
   const wishCounter = (min, max) => min + Math.random() * (max - min);
   const wishDaisySources = [...doc.querySelectorAll(".bottle-flow image")]
     .map((image) => image.getAttribute("href"))
     .filter(Boolean);
   let wishBloomTimer = 0;
   let bottleCorkTimer = 0;
+  let hobbyTimer = 0;
 
   function clearWishBloom() {
     window.clearTimeout(wishBloomTimer);
     window.clearTimeout(bottleCorkTimer);
+    window.clearTimeout(hobbyTimer);
     if (wishBloom) wishBloom.replaceChildren();
     if (wishStatus) wishStatus.textContent = "";
     if (bottleCork) bottleCork.classList.remove("is-popped");
+    if (wishBottle) wishBottle.classList.remove("is-spilling");
+    if (wishFlow) wishFlow.classList.remove("is-written");
   }
 
   function spillWishBloom() {
     if (!wishBottle || !wishBloom || !wishDaisySources.length) return;
     clearWishBloom();
+    if (wishBottle) {
+      wishBottle.classList.add("is-spilling");
+    }
     if (bottleCork) {
       bottleCork.classList.add("is-popped");
-      bottleCorkTimer = window.setTimeout(() => bottleCork.classList.remove("is-popped"), 1000);
+      bottleCorkTimer = window.setTimeout(() => {
+        bottleCork.classList.remove("is-popped");
+        wishBottle.classList.remove("is-spilling");
+      }, 1100);
     }
 
     const layerRect = wishBloom.getBoundingClientRect();
@@ -430,7 +444,7 @@
     const upLimit = Math.max(30, Math.min(svgRect.height * 0.55, mouthViewportY - 56));
     const downLimit = Math.max(24, Math.min(svgRect.height * 0.35, window.innerHeight - mouthViewportY - 56));
     const reduced = reduceMotion.matches;
-    const count = reduced ? 8 : (window.innerWidth < 600 ? 18 : 26);
+    const count = reduced ? 10 : (window.innerWidth < 600 ? 22 : 32);
     const sizeScale = Math.min(1, svgRect.width / 420);
     const fragment = doc.createDocumentFragment();
 
@@ -477,17 +491,24 @@
       image.style.setProperty("--dy", dy.toFixed(1) + "px");
       image.style.setProperty("--rot", wishCounter(-140, 140).toFixed(0) + "deg");
       image.style.setProperty("--end-scale", wishCounter(0.86, 1.07).toFixed(2));
-      image.style.setProperty("--dur", (reduced ? 0 : wishCounter(1.85, 2.65)).toFixed(2) + "s");
+      image.style.setProperty("--dur", (reduced ? 0 : wishCounter(2.35, 3.25)).toFixed(2) + "s");
       image.style.setProperty("--delay", (reduced ? 0 : wishCounter(0, 0.14)).toFixed(2) + "s");
       fragment.appendChild(image);
     }
 
     wishBloom.replaceChildren(fragment);
     if (wishStatus) wishStatus.textContent = "瓶塞打开了，雏菊满溢出来。";
+    // Hobbies arrive only after the spill has begun. If the bottle is not
+    // full yet, wait for its remaining daisies before writing the words.
+    const unfilled = bottleFlowers.reduce((count, flower) => count + (flower.classList.contains("is-filled") ? 0 : 1), 0);
+    const hobbyDelay = reduced ? 350 : Math.max(900, 500 + unfilled * 280);
+    hobbyTimer = window.setTimeout(() => {
+      if (wishFlow) wishFlow.classList.add("is-written");
+    }, hobbyDelay);
     wishBloomTimer = window.setTimeout(() => {
       wishBloom.replaceChildren();
       if (wishStatus) wishStatus.textContent = "";
-    }, reduced ? 1700 : 2900);
+    }, reduced ? 1900 : 3700);
   }
 
   if (bottleCork) {
@@ -495,6 +516,14 @@
     bottleCork.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
+      spillWishBloom();
+    });
+  }
+  if (bottleCorkCue) bottleCorkCue.addEventListener("click", spillWishBloom);
+  const bottleSvg = wishBottle?.querySelector(".bottle-svg");
+  if (bottleSvg) {
+    bottleSvg.addEventListener("click", (event) => {
+      if (event.target.closest?.("#bottle-cork, #bottle-cork-cue")) return;
       spillWishBloom();
     });
   }

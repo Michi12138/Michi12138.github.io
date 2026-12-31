@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/images/michi-portrait.jpg" fetchpriority="high">
   <link rel="preload" as="font" href="assets/fonts/HostGrotesk-Latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/book.css">
+  <link rel="stylesheet" href="assets/css/book.css?v=20270101b">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="assets/js/book.js" defer></script>
+  <script src="assets/js/book.js?v=20270101b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#cover" data-go="cover">回到书的目录</a>
@@ -459,6 +459,20 @@
                   <image href="assets/daisy-garden/daisy-01-ivory.png" x="286" y="503" width="124" height="124" transform="rotate(-12 348 565)"/>
                   <image href="assets/daisy-garden/daisy-06-cornflower.png" x="200" y="581" width="88" height="88" transform="rotate(30 244 625)"/>
                   <image href="assets/daisy-garden/daisy-01-ivory.png" x="122" y="590" width="96" height="96" transform="rotate(10 170 638)"/>
+                  <g class="bottle-hobbies" aria-hidden="true">
+                    <text class="bottle-hobby" x="230" y="223">游泳</text>
+                    <text class="bottle-hobby" x="285" y="292">听音乐</text>
+                    <text class="bottle-hobby" x="166" y="301">打球</text>
+                    <text class="bottle-hobby" x="342" y="388">跳舞</text>
+                    <text class="bottle-hobby" x="279" y="414">摄影</text>
+                    <text class="bottle-hobby" x="133" y="411">旅行</text>
+                    <text class="bottle-hobby" x="300" y="515">画画</text>
+                    <text class="bottle-hobby" x="181" y="497">阅读</text>
+                    <text class="bottle-hobby" x="245" y="597">看电影</text>
+                    <text class="bottle-hobby" x="135" y="592">散步</text>
+                    <text class="bottle-hobby" x="105" y="522">美食</text>
+                    <text class="bottle-hobby" x="348" y="565">手作</text>
+                  </g>
                 </g>
                 <rect x="45" y="58" width="370" height="582" fill="url(#wish-inside)"/>
               </g>
@@ -471,6 +485,11 @@
                 <path d="M188 40C210 29 250 29 272 40" fill="none" stroke="#f0d4a6" stroke-width="8" stroke-linecap="round" opacity=".65"/>
                 <rect class="bottle-cork__hit" x="160" y="12" width="140" height="85" fill="transparent" aria-hidden="true"/>
               </g>
+            </g>
+            <g class="bottle-cork-cue" id="bottle-cork-cue" aria-hidden="true">
+              <path d="M326 45C317 43 308 43 297 44"/>
+              <path d="M297 44L308 35M297 44L308 53"/>
+              <rect x="267" y="15" width="68" height="62" fill="transparent"/>
             </g>
           </svg>
           <div class="wish-bloom" id="wish-bloom" aria-hidden="true"></div>

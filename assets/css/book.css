@@ -2063,3 +2063,59 @@ body[data-view="contact"] * {
 @media (prefers-reduced-motion: reduce) {
   .bottle-cork.is-popped { animation: none; }
 }
+
+/* Hobbies are written on the real bottle daisies only after the cork spill. */
+.bottle-hobby {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  fill: var(--ink);
+  stroke: rgba(255, 252, 240, .96);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .55s ease;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.bottle-flow.is-written .bottle-hobby { opacity: 1; }
+
+/* A small hand-drawn arrow points the way to the cork; it is clickable too. */
+.bottle-cork-cue {
+  cursor: pointer;
+  pointer-events: all;
+  animation: bottle-cue-bob 1.55s ease-in-out infinite alternate;
+}
+.bottle-cork-cue path {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bottle-cork-cue rect { pointer-events: all; }
+.bottle-cork-cue:hover path { stroke-width: 4.4; }
+@keyframes bottle-cue-bob {
+  from { transform: translate(0, 0); }
+  to { transform: translate(4px, 2px); }
+}
+.bottle-cork,
+.bottle-cork *,
+.bottle-cork__hit { pointer-events: all; }
+
+@keyframes bottle-cheer {
+  0% { scale: 1; }
+  28% { scale: 1.028; }
+  55% { scale: .995; }
+  100% { scale: 1; }
+}
+.wish-bottle.is-spilling { animation: bottle-cheer .9s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-cork-cue { animation: none; }
+  .wish-bottle.is-spilling { animation: none; }
+}
