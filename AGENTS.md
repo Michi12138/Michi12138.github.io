@@ -15,14 +15,15 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 当前实现：静态 HTML / CSS / JS，无构建步骤（AI 选择，技术选型用户未确认）；角色试演页 `character-lab.html` 用原生 JS 做 2.5D 动效
 - 已下载两个参考方向：内嵌悬停显现、空间深度滚动。两者都还不是已确认的产品需求。
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
-- 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`，待验收动效）
+- 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
+- 当前先做：小雏菊背景效果（满页飘动、点花瓣停住、底部暖色调铺满雏菊），见 `PROJECT_MEMORY.md` 最新快照
 
 ## 关键目录
 
 | 路径 | 用途 |
 | --- | --- |
 | `index.html` | 首页；线上仍是 `4373bd7` 的占位页；本地有未提交的雏菊书页 WIP，**不要误推** |
-| `character-lab.html` | 已上线的可动小人试演页（`95690df`，待用户验收动效） |
+| `character-lab.html` | 已上线的 2.5D 小人试演页（`95690df`）；用户反馈像纸片，跑动已暂停，不再迭代 |
 | `assets/character/` | v3 已确认角色设定稿、透明抠图、网页 WebP；v1/v2 为非最终试稿 |
 | `README.md` | 项目简介与网站地址 |
 | `AGENTS.md` | 本文件，agent 入口 |
