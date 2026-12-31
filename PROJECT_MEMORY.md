@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，小书证书弹层版）
-最新首页提交：`142e761`（已上线，待验收；`b03ed0f` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，证书弹层动效版）
+最新首页提交：`8f444b2`（已上线，待验收；`142e761` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书证书弹层版（commit `142e761`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书证书弹层动效版（commit `8f444b2`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（最新 `142e761`，已上线）
+  - 首页：<https://michi12138.github.io/>（最新 `8f444b2`，已上线）
   - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
@@ -73,6 +73,11 @@
   - 验证：端到端（Edge headless）首页点击 → cover → about → work → skills → contact，`window.__bookJourney.state().current`/hash 都正确；各章 reveal 出现（about 4/4）；1440×900 无横向溢出，about 内容高 1183、work 1515、skills 1392、contact 900；390×844 无横向溢出（work 2180、skills 1989、contact 1122）；返回技能页、Esc 回封面、深链 `book.html#work` 都正确；`prefers-reduced-motion` 时雏菊动画 none、内容直接显示、返回即时；真实鼠标点 COPY 变 COPIED 并 announcer 说“邮箱地址已复制”；console 0 异常。hover 仅把 v3 小人移到对应目录项。
   - 已知待用户确认：Contact 页目前是先用简历的邮箱＋GitHub 的轻量版，电话/微信等没有放；书页标题用“李淼”还是“Michi”、小书的字体/背景等都需要再看。**不要擅自把他们的站点资产当自有设计**。
 - **首页分享二维码（2027-01-01）**：`assets/book/michi-home-qr.png`（1440×1440，232KB）——奶油纸卡 + 深绿圆角 QR（H 级容错、4模块静区）+ 中心真实奶油雏菊徽章 + 四角真实雏菊（ivory / butter / rose / lilac）；文案「扫一扫，翻开我的小书」+ `michi12138.github.io`。用 Python qrcode + Pillow 本地生成；Edge BarcodeDetector 在 1440/720/512 三种尺寸都解出同一个 `https://michi12138.github.io/`。
+- **证书文字逐字弹跳 + 后面四页雏菊鼠标（2027-01-01，commit `8f444b2`，已上线待验收）**：
+  - 用户最后要：三个能点开图片的文字和别的稍微不一样（下划线），或每个字随鼠标弹一下；后面几页鼠标也要小雏菊。
+  - 改动：JS 把三个 `.evidence-trigger` 的文本节点拆成 `.evidence-char` span（保留 `<br>`，共 30 字：11+8+11，`--i` 递增）；CSS 下划线改实线 1.5px 米色→hover 砖红，hover/focus-visible 下 `.evidence-char` 用 `evidence-char-pop .48s` 逐字延迟 22ms 弹跳（0s 到 .22s），reduced-motion 时 animation none；hover 文字颜色仍是 --terracotta。弹层点击逻辑不变。
+  - Cursor：`body[data-view="about|work|skills|contact"]` 以及这些 view 的 `*` 使用 `url("../book/daisy-cursor.png") 15 15, auto`；cover body 仍 auto，仅三行 `.chapter-tab[href]` 原有雏菊 cursor（未动）。
+  - 验证：本地+线上 headless；ALL3 实际鼠标 hover 后 color rgb(196,106,78)、animationName evidence-char-pop，真实 click 分别 open=true（modeling/logistics/project） placement=above；线上 30 字、solid、1.5px、daisy URL、delay .22；390 无横向溢出，四页 cursor 生效；console 0。注意 headless 里先 finish 入场 transition 再量坐标（否则 reveal 带动坐标偏移导致测试误判，不是产品问题）。
 - **下一步**：等用户看已上线的这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。线上验证：首页含「你好，我是李淼。」与 `scroll to step inside` 字图；`book.html`、`book.css`、`book.js`、肖像、按钮 SVG、v3 cutout 均 HTTP 200；线上首页 HTML 已不含旧 `欢迎进入李淼的秘密花园` / `hero__hi` / `DotGothic16`。
 - **小书互动增强（2027-01-01，commit `27ae98e`，已被 `b03ed0f` 接续）**：
   - 用户反馈：「把3d小人放在你好我是李淼的下面，拿着眼镜并且可以打招呼那种。鼠标点击那三行文字就变成小雏菊图标吧。然后所有页面的好奇心吧啦吧啦的删除掉。还有我希望它每一页的切换都是动态一直延伸延伸的状态，而且缺少动态交互后面那几页，排版没问题可以考虑像我给你的参考网站一样加一些动态特效，或者是我之前让你下载的skill可以用得上的。一些不必要的小字也不用加了。」
@@ -405,3 +410,9 @@
 - 交互：`.evidence-trigger` button（继承原文字，点状下划线+↗）、`data-evidence` key；全局 `#evidence-popover` fixed 奶油卡（`role=dialog` `aria-modal=false`，caption 为 labelledby，close×，最大宽410，图 max-height min(31vh,300)，手机22vh），local anchor，无 backdrop。默认放上字上方14px居中、clamp视口；空间不够才下方。点击同词关闭，点不同词换图，Esc/点外/滚动/resize/换页关闭，Esc回焦 trigger；同时只有一张。
 - JS：`evidenceData`（src/w/h/alt/caption）、`placeEvidence` 用 offsetWidth/offsetHeight 与 clamp；ResizeObserver、image load 后重定位；rAF + 50ms 兜底 reveal；pointerenter/focus 预载；`show` 开首 close。
 - 验证：1440 三处 click→`open=true` / `placement=above` / naturalWidth 1000、1200、992；手机390 modeling pop279×221、project pop322×221均 above 且在屏内，无横向溢出；Esc 后 focus logistics；同词 toggle、点外、换页均关；旧滚轮换页/视差/瓶子/复制回归通过，console 0。线上 book.html 有3 trigger+popover，book.js/CSS 含 evidence，3 图200（物流首次 curl timeout，重抓完整 254618 字节且 sha 与本地同），live headless About modeling+Work project 实地点击通过。
+
+### 2027-01-01 · 证书文字逐字弹跳与四页雏菊鼠标 — commit `8f444b2`
+
+- 用户最后的要求：三个能点开图片的文字和别的稍微不一样（加下划线），或每个字随鼠标弹一下；后面几页鼠标也要小雏菊。
+- `.evidence-trigger` 文本拆成 `.evidence-char` span、`--i`；下划线 solid 1.5px；hover/focus-visible 逐字 `evidence-char-pop` 弹跳（delay 22ms×i）；reduced-motion 关闭动画。About/Work/Skills/Contact 整页 cursor 改为 `assets/book/daisy-cursor.png` 15 15；cover 三行原有 cursor 保留。
+- 验证：1440 本地+线上 headless：30 个 evidence-char（11+8+11）、underline solid 1.5px、daisy URL；hover color rgb(196,106,78)、anim evidence-char-pop、最后字延迟 .22s；三处真实点击仍 `open=true/above`；390 无溢出且四页 cursor；console 0。已 push `ea0913e..8f444b2`。
