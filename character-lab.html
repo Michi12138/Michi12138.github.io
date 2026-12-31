@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michi · 可动小人试演</title>
+  <meta name="description" content="Michi 的 3D 皮克斯风格透明小人：待机、跳跃、奔跑的可动预览。">
+  <meta name="theme-color" content="#f5f0e2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/character/michi-pixar-v3-cutout.webp">
+  <style>
+    @font-face {
+      font-family: "Host Grotesk";
+      src: url("assets/fonts/HostGrotesk-Latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f4eedf;
+      --ink: #1f3e34;
+      --ink-soft: rgba(31, 62, 52, 0.68);
+      --ink-faint: rgba(31, 62, 52, 0.46);
+      --line: rgba(31, 62, 52, 0.18);
+      --forest: #1c4438;
+      --cream: #f9f3e4;
+      --terracotta: #c46a4e;
+      --gold: #e5b14f;
+      --sans: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 680px at 88% -5%, #fffbf0 0%, transparent 58%),
+        radial-gradient(700px 500px at 0% 105%, #e9ecdc 0%, transparent 60%),
+        var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; }
+    ::selection { color: var(--cream); background: var(--forest); }
+
+    .skip-link {
+      position: fixed; z-index: 100; top: 10px; left: 50%; padding: 0.6rem 1rem;
+      border-radius: 999px; background: var(--forest); color: var(--cream);
+      font-size: 0.82rem; text-decoration: none; transform: translate(-50%, -180%);
+      transition: transform 0.2s ease;
+    }
+    .skip-link:focus { transform: translate(-50%, 0); }
+
+    .lab {
+      display: grid;
+      grid-template-columns: minmax(250px, 350px) minmax(0, 1fr);
+      gap: clamp(28px, 4.5vw, 72px);
+      align-items: center;
+      width: min(1380px, 100%);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 52px);
+    }
+
+    .sidebar { min-width: 0; }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.62rem;
+      color: var(--ink); font-size: 0.76rem; letter-spacing: 0.08em; text-decoration: none;
+    }
+    .brand__seal {
+      display: grid; width: 1.8rem; height: 1.8rem; place-items: center;
+      border: 1px solid rgba(31, 62, 52, 0.38); border-radius: 50%;
+      font-family: var(--serif); font-size: 1rem; font-style: italic;
+    }
+    .brand__slash { color: var(--ink-faint); }
+
+    .kicker {
+      display: flex; align-items: center; gap: 0.55rem;
+      margin: clamp(30px, 5vh, 58px) 0 0;
+      color: var(--ink-faint); font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .kicker::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+
+    h1 {
+      margin: clamp(14px, 2.2vh, 24px) 0 0;
+      font-family: var(--serif); font-size: clamp(2.8rem, 4.4vw, 4.6rem);
+      font-weight: 600; line-height: 1.04; letter-spacing: -0.05em;
+    }
+    h1 em {
+      color: var(--terracotta); font-family: var(--sans); font-style: italic;
+      font-weight: 500; letter-spacing: -0.06em;
+    }
+    .lede {
+      max-width: 23em; margin: clamp(16px, 2.2vh, 24px) 0 0;
+      color: var(--ink-soft); font-size: 0.97rem; line-height: 1.75;
+    }
+
+    .actions { display: grid; gap: 9px; margin-top: clamp(22px, 3.2vh, 36px); max-width: 270px; }
+    .action {
+      display: flex; align-items: center; gap: 0.9rem;
+      width: 100%; padding: 0.7rem 1.05rem;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer; text-align: left; color: var(--ink-soft);
+      transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .action:hover { color: var(--ink); border-color: rgba(31, 62, 52, 0.4); transform: translateX(3px); }
+    .action__num { color: var(--ink-faint); font-size: 0.58rem; letter-spacing: 0.12em; }
+    .action__name { font-family: var(--serif); font-size: 1.22rem; letter-spacing: -0.02em; }
+    .action__icon { margin-left: auto; color: var(--ink-faint); font-size: 0.76rem; }
+    .action.is-current { color: var(--cream); background: var(--forest); border-color: var(--forest); }
+    .action.is-current .action__num, .action.is-current .action__icon { color: rgba(250, 245, 233, 0.62); }
+    .action:focus-visible, .ghost-button:focus-visible, .character-button:focus-visible, .download-link:focus-visible {
+      outline: 2px solid var(--terracotta); outline-offset: 4px;
+    }
+
+    .utility {
+      display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+      margin-top: 20px; color: var(--ink-faint); font-size: 0.7rem;
+    }
+    #status { min-width: 3.5em; letter-spacing: 0.08em; }
+    .ghost-button {
+      padding: 0.42rem 0.8rem; border: 1px solid var(--line); border-radius: 999px;
+      background: transparent; cursor: pointer; color: var(--ink-soft); font-size: 0.68rem;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .ghost-button:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .hint { margin: 18px 0 0; color: var(--ink-faint); font-size: 0.67rem; line-height: 1.8; }
+    kbd {
+      display: inline-block; padding: 0.08em 0.36em; border: 1px solid var(--line);
+      border-radius: 4px; background: rgba(255, 255, 255, 0.4); font-family: inherit; font-size: 0.79em;
+    }
+    .download-link { display: inline-block; margin-top: 18px; color: var(--ink-faint); font-size: 0.66rem; text-underline-offset: 0.25em; }
+    .download-link:hover { color: var(--terracotta); }
+
+    /* ---------- Stage ---------- */
+
+    .stage {
+      --st-ink: #f7f2e5;
+      --st-dim: rgba(247, 242, 229, 0.58);
+      --st-line: rgba(247, 242, 229, 0.2);
+      --st-base: #173e35;
+      --st-glow: rgba(90, 144, 122, 0.38);
+      --st-shadow: rgba(0, 0, 0, 0.42);
+      --character-h: clamp(360px, 59vh, 565px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 860px;
+      height: min(78vh, 760px);
+      min-height: 520px;
+      margin-left: auto;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: clamp(24px, 2.4vw, 38px);
+      color: var(--st-ink);
+      background:
+        radial-gradient(56% 57% at 50% 40%, var(--st-glow), transparent 72%),
+        var(--st-base);
+      box-shadow: 0 30px 80px rgba(32, 51, 37, 0.2);
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+    .stage[data-bg="cream"] {
+      --st-ink: #1f3e34; --st-dim: rgba(31, 62, 52, 0.62); --st-line: rgba(31, 62, 52, 0.19);
+      --st-base: #f6efde; --st-glow: rgba(255, 251, 238, 0.86); --st-shadow: rgba(44, 60, 44, 0.24);
+    }
+    .stage[data-bg="rose"] {
+      --st-ink: #3f2821; --st-dim: rgba(63, 40, 33, 0.63); --st-line: rgba(63, 40, 33, 0.18);
+      --st-base: #e8c8bd; --st-glow: rgba(255, 237, 222, 0.6); --st-shadow: rgba(80, 45, 35, 0.27);
+    }
+    .stage[data-bg="checker"] {
+      --st-ink: #1f3e34; --st-dim: rgba(31, 62, 52, 0.67); --st-line: rgba(31, 62, 52, 0.24);
+      --st-shadow: rgba(44, 60, 44, 0.23);
+      background-color: #f2eddf;
+      background-image:
+        conic-gradient(#f9f5e9 25%, #e4dfd1 0 50%, #f9f5e9 0 75%, #e4dfd1 0);
+      background-size: 36px 36px;
+    }
+
+    .stage__top, .stage__bottom {
+      position: relative; z-index: 3; display: flex; justify-content: space-between;
+      gap: 1rem; flex: none; padding: 0 26px;
+      color: var(--st-dim); font-size: 0.57rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .stage__top { padding-top: 22px; }
+    .stage__bottom { padding-bottom: 19px; }
+
+    .stage__floor {
+      position: absolute; z-index: 0; right: 7%; bottom: 86px; left: 7%;
+      height: 1px; opacity: 0.8;
+      background: linear-gradient(90deg, transparent, var(--st-line) 16%, var(--st-line) 84%, transparent);
+    }
+
+    .stage__viewport {
+      position: relative; z-index: 1; display: flex; flex: 1; min-height: 0;
+      align-items: flex-end; justify-content: center;
+      padding: 12px 20px 22px;
+    }
+
+    .character-root {
+      position: relative;
+      height: var(--character-h);
+      max-height: calc(100% - 4px);
+      aspect-ratio: 758 / 2213;
+      will-change: transform;
+    }
+
+    .character-shadow {
+      position: absolute; z-index: 0; bottom: -7px; left: 50%;
+      width: 80%; height: 5.5%; min-height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--st-shadow) 0%, transparent 70%);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .character-tilt {
+      position: relative; z-index: 1; height: 100%;
+      transform-origin: 50% 70%; will-change: transform;
+    }
+
+    .character-hop {
+      height: 100%; transform-origin: 50% 100%; will-change: transform;
+    }
+
+    .character-button {
+      display: block; height: 100%; margin: 0; padding: 0;
+      border: 0; background: transparent; cursor: pointer; line-height: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .character-button:hover { filter: brightness(1.02); }
+
+    .character-img {
+      display: block; width: auto; height: 100%;
+      pointer-events: none; user-select: none;
+      filter: drop-shadow(0 12px 12px rgba(19, 44, 35, 0.16));
+    }
+
+    @media (max-width: 980px) {
+      .lab { display: block; padding: 24px 20px 32px; min-height: 0; }
+      .kicker { margin-top: 28px; }
+      .lab h1 { font-size: clamp(2.8rem, 9vw, 4.6rem); }
+      .lede { max-width: 34em; }
+      .actions { display: grid; grid-template-columns: repeat(3, 1fr); max-width: none; margin-top: 22px; gap: 8px; }
+      .action { justify-content: center; padding: 0.65rem 0.5rem; gap: 0.5rem; }
+      .action__num { display: none; }
+      .action__name { font-size: clamp(0.95rem, 2.8vw, 1.15rem); white-space: nowrap; }
+      .action__icon { display: none; }
+      .utility { margin-top: 15px; }
+      .stage { max-width: none; margin: 20px 0 0; height: min(66svh, 620px); min-height: 480px; --character-h: clamp(320px, 47svh, 470px); }
+    }
+
+    @media (max-width: 520px) {
+      .lab { padding: 19px 14px 26px; }
+      .brand { font-size: 0.7rem; }
+      .kicker { margin-top: 24px; font-size: 0.56rem; }
+      .lede { font-size: 0.88rem; margin-top: 13px; }
+      .actions { margin-top: 18px; }
+      .action { padding: 0.58rem 0.35rem; }
+      .action__name { font-size: 0.93rem; }
+      .hint { font-size: 0.61rem; }
+      .stage { height: min(64svh, 520px); min-height: 445px; border-radius: 25px; --character-h: clamp(290px, 42svh, 400px); }
+      .stage__top, .stage__bottom { padding-right: 16px; padding-left: 16px; font-size: 0.49rem; letter-spacing: 0.09em; }
+      .stage__top { padding-top: 16px; }
+      .stage__bottom { padding-bottom: 14px; }
+      .stage__floor { bottom: 63px; }
+      .stage__viewport { padding: 8px 12px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#character-controls">跳到角色控制</a>
+
+  <main class="lab">
+    <section class="sidebar" aria-labelledby="lab-title">
+      <p class="brand"><span class="brand__seal" aria-hidden="true">M</span> Michi <span class="brand__slash">/</span> character lab</p>
+
+      <p class="kicker">Motion study · 01</p>
+      <h1 id="lab-title">小小 Michi，<br><em>动起来。</em></h1>
+      <p class="lede">用你确认的 v3 角色设计稿切出的透明小人。点一下她，或者选一个动作看看。</p>
+
+      <div class="actions" id="character-controls" role="group" aria-label="小 Michi 的动作">
+        <button class="action is-current" type="button" data-action="idle" aria-pressed="true">
+          <span class="action__num">01</span><span class="action__name">待机</span><span class="action__icon" aria-hidden="true">✦</span>
+        </button>
+        <button class="action" type="button" data-action="jump" aria-pressed="false">
+          <span class="action__num">02</span><span class="action__name">跳一下</span><span class="action__icon" aria-hidden="true">✦</span>
+        </button>
+        <button class="action" type="button" data-action="run" aria-pressed="false">
+          <span class="action__num">03</span><span class="action__name">跑一圈</span><span class="action__icon" aria-hidden="true">✦</span>
+        </button>
+      </div>
+
+      <div class="utility">
+        <span id="status" role="status" aria-live="polite">待机中</span>
+        <button class="ghost-button" id="bg-button" type="button">换底色</button>
+      </div>
+      <p class="hint">点她一下就会跳 · <kbd>空格</kbd> / <kbd>J</kbd> 跳跃 · <kbd>R</kbd> 奔跑</p>
+      <a class="download-link" href="assets/character/michi-pixar-v3-cutout.png" download>下载透明底 PNG ↗</a>
+    </section>
+
+    <section class="stage" id="stage" data-bg="forest" aria-label="小 Michi 的可动预览">
+      <div class="stage__top" aria-hidden="true">
+        <span>Little Michi · v3</span>
+        <span>透明小人 · 可动预览</span>
+      </div>
+
+      <div class="stage__floor" aria-hidden="true"></div>
+
+      <div class="stage__viewport">
+        <div class="character-root" id="character-root">
+          <span class="character-shadow" id="character-shadow" aria-hidden="true"></span>
+          <div class="character-tilt" id="character-tilt">
+            <div class="character-hop" id="character-hop">
+              <button class="character-button" id="character-button" type="button" aria-label="让小 Michi 跳一下">
+                <img class="character-img" id="character-img" src="assets/character/michi-pixar-v3-cutout.webp"
+                     width="617" height="1800" alt="透明背景的小 Michi：深栗色长发、白色碎花上衣、深色短裤和黑色皮鞋，手里拿着黑框眼镜。">
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__bottom" aria-hidden="true">
+        <span>待机 · 跳跃 · 奔跑</span>
+        <span>01 / 03</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("stage");
+      const root = document.getElementById("character-root");
+      const tiltEl = document.getElementById("character-tilt");
+      const hopEl = document.getElementById("character-hop");
+      const shadowEl = document.getElementById("character-shadow");
+      const imgEl = document.getElementById("character-img");
+      const characterButton = document.getElementById("character-button");
+      const actionButtons = [...document.querySelectorAll(".action")];
+      const bgButton = document.getElementById("bg-button");
+      const statusEl = document.getElementById("status");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const backgrounds = ["forest", "cream", "rose", "checker"];
+      let backgroundIndex = 0;
+      let animationToken = 0;
+      let activeAnimations = [];
+      let pointerTargetX = 0;
+      let pointerTargetY = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      function setStatus(text) {
+        statusEl.textContent = text;
+      }
+
+      function markAction(name) {
+        actionButtons.forEach((button) => {
+          const selected = button.dataset.action === name;
+          button.classList.toggle("is-current", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+      }
+
+      function clearAnimations() {
+        animationToken += 1;
+        activeAnimations.forEach((animation) => {
+          try { animation.cancel(); } catch {}
+        });
+        activeAnimations = [];
+      }
+
+      function isReduced() {
+        return reduceMotion.matches;
+      }
+
+      function startIdle() {
+        markAction("idle");
+        setStatus("待机中");
+        if (isReduced()) return;
+
+        activeAnimations.push(
+          hopEl.animate(
+            [
+              { transform: "translateY(0) scale(1, 1)" },
+              { transform: "translateY(-2.5px) scale(1.003, 1.007)", offset: 0.5 },
+              { transform: "translateY(0) scale(1, 1)" },
+            ],
+            { duration: 3300, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }
+          ),
+          imgEl.animate(
+            [
+              { transform: "rotate(-0.28deg)" },
+              { transform: "rotate(0.28deg)" },
+            ],
+            { duration: 4200, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }
+          )
+        );
+      }
+
+      function jump() {
+        clearAnimations();
+        markAction("jump");
+        setStatus("跳！");
+        if (isReduced()) return;
+
+        const token = animationToken;
+        const distance = Math.round(Math.max(66, Math.min(142, stage.clientHeight * 0.18)));
+
+        activeAnimations = [
+          hopEl.animate(
+            [
+              { transform: "translateY(0) scale(1, 1) rotate(0deg)" },
+              { transform: "translateY(0) scale(1.045, 0.935)", offset: 0.14 },
+              { transform: `translateY(${-distance * 0.78}px) scale(0.985, 1.04) rotate(-1.2deg)`, offset: 0.35 },
+              { transform: `translateY(${-distance}px) scale(0.997, 1.005) rotate(0.4deg)`, offset: 0.5 },
+              { transform: `translateY(${-distance * 0.8}px) scale(1.004, 1.0) rotate(0.8deg)`, offset: 0.63 },
+              { transform: "translateY(0) scale(0.985, 1.025)", offset: 0.82 },
+              { transform: "translateY(0) scale(1.03, 0.955)", offset: 0.86 },
+              { transform: "translateY(0) scale(0.997, 1.004)", offset: 0.92 },
+              { transform: "translateY(0) scale(1, 1)", offset: 1 },
+            ],
+            { duration: 1120, easing: "linear" }
+          ),
+          shadowEl.animate(
+            [
+              { transform: "translateX(-50%) scale(1)", opacity: 1 },
+              { transform: "translateX(-50%) scale(1.06)", opacity: 1, offset: 0.14 },
+              { transform: "translateX(-50%) scale(0.56)", opacity: 0.35, offset: 0.5 },
+              { transform: "translateX(-50%) scale(0.98)", opacity: 0.95, offset: 0.82 },
+              { transform: "translateX(-50%) scale(1.04)", opacity: 1, offset: 0.86 },
+              { transform: "translateX(-50%) scale(1)", opacity: 1 },
+            ],
+            { duration: 1120, easing: "linear" }
+          ),
+        ];
+
+        activeAnimations[0].finished
+          .then(() => { if (token === animationToken) play("idle"); })
+          .catch(() => {});
+      }
+
+      function run() {
+        clearAnimations();
+        markAction("run");
+        setStatus("跑一圈中…");
+        if (isReduced()) return;
+
+        const token = animationToken;
+        const edge = stage.clientWidth < 500 ? 22 : 40;
+        const room = stage.clientWidth / 2 - root.offsetWidth / 2 - edge;
+        const distance = Math.round(Math.max(36, Math.min(room, stage.clientWidth * 0.22)));
+        const bounceDuration = 300;
+        const iterations = 7;
+
+        const move = root.animate(
+          [
+            { transform: "translateX(0px)" },
+            { transform: `translateX(${distance}px)`, offset: 0.28 },
+            { transform: `translateX(${-distance}px)`, offset: 0.72 },
+            { transform: "translateX(0px)", offset: 1 },
+          ],
+          { duration: bounceDuration * iterations, easing: "ease-in-out" }
+        );
+
+        const bounce = hopEl.animate(
+          [
+            { transform: "translateY(0) scale(1.012, 0.985) rotate(0deg)" },
+            { transform: "translateY(-22px) scale(1, 1.005) rotate(1deg)", offset: 0.5 },
+            { transform: "translateY(0) scale(1.012, 0.985) rotate(0deg)" },
+          ],
+          { duration: bounceDuration, iterations, easing: "ease-in-out" }
+        );
+
+        const shadow = shadowEl.animate(
+          [
+            { transform: "translateX(-50%) scale(1)", opacity: 1 },
+            { transform: "translateX(-50%) scale(0.76)", opacity: 0.58, offset: 0.5 },
+            { transform: "translateX(-50%) scale(1)", opacity: 1 },
+          ],
+          { duration: bounceDuration, iterations, easing: "ease-in-out" }
+        );
+
+        activeAnimations = [move, bounce, shadow];
+        Promise.all([move.finished, bounce.finished, shadow.finished])
+          .then(() => { if (token === animationToken) play("idle"); })
+          .catch(() => {});
+      }
+
+      function play(name) {
+        if (name === "jump") return jump();
+        if (name === "run") return run();
+        clearAnimations();
+        startIdle();
+      }
+
+      actionButtons.forEach((button) => {
+        button.addEventListener("click", () => play(button.dataset.action));
+      });
+
+      characterButton.addEventListener("click", () => play("jump"));
+
+      bgButton.addEventListener("click", () => {
+        backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
+        stage.dataset.bg = backgrounds[backgroundIndex];
+      });
+
+      window.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (event.code === "Space") {
+          if (tag === "BUTTON" || tag === "A") return;
+          event.preventDefault();
+          play("jump");
+        } else if (event.key.toLowerCase() === "j" || event.key === "ArrowUp") {
+          event.preventDefault();
+          play("jump");
+        } else if (event.key.toLowerCase() === "r") {
+          play("run");
+        } else if (event.key === "1") {
+          play("idle");
+        } else if (event.key === "2") {
+          play("jump");
+        } else if (event.key === "3") {
+          play("run");
+        }
+      });
+
+      stage.addEventListener(
+        "pointermove",
+        (event) => {
+          if (isReduced() || event.pointerType === "touch") return;
+          const rect = stage.getBoundingClientRect();
+          pointerTargetX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerTargetY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener("pointerleave", () => {
+        pointerTargetX = 0;
+        pointerTargetY = 0;
+      });
+
+      function tiltFrame() {
+        pointerX += (pointerTargetX - pointerX) * 0.08;
+        pointerY += (pointerTargetY - pointerY) * 0.08;
+        tiltEl.style.transform = `perspective(1100px) rotateY(${(pointerX * 5).toFixed(3)}deg) rotateX(${(-pointerY * 4).toFixed(3)}deg)`;
+        window.requestAnimationFrame(tiltFrame);
+      }
+
+      if (!isReduced()) window.requestAnimationFrame(tiltFrame);
+      play("idle");
+    })();
+  </script>
+</body>
+</html>
