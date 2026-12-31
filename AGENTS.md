@@ -6,7 +6,7 @@
 
 ## 项目背景
 
-Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHub（账号 `Michi12138`）。线上首页仍是临时占位页；角色可动试演页已上线；首页视觉和真实内容尚未定稿。
+Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHub（账号 `Michi12138`）。首页已有新首屏（小雏菊花园 + 欢迎标题 + 点击进入按钮，待验收）；角色可动试演页已上线；旧「雏菊书页」WIP 安全存在 git stash。
 
 - 线上：<https://michi12138.github.io/>
 - 仓库：<https://github.com/Michi12138/Michi12138.github.io>
@@ -17,12 +17,13 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
 - 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
+- 当前首页：<https://michi12138.github.io/>（commit `2b23fa9`：写实小雏菊背景 + 卡通字「Hi／我是李淼。」+ 1 秒全开/220 花腾空 + Daria 式「点击，走进花园」按钮）
 
 ## 关键目录
 
 | 路径 | 用途 |
 | --- | --- |
-| `index.html` | 首页；线上仍是 `4373bd7` 的占位页；本地有未提交的雏菊书页 WIP，**不要误推** |
+| `index.html` | 首页最新版（`2b23fa9`）：写实小雏菊 + 卡通字「Hi／我是李淼。」+ 1 秒爆发 + 按钮；无胶囊框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
 | `character-lab.html` | 已上线的 2.5D 小人试演页（`95690df`）；用户反馈像纸片，跑动已暂停，不再迭代 |
 | `daisy-background.html` | 小雏菊背景最新版（`2039920`）：暖光束、写实彩色雏菊慢开满、整朵花上浮、点小花停住；无可见文字；未并入首页 |
 | `assets/daisy-garden/` | 8 张 512×512 写实透明雏菊花头 + 原始素材表/README（qwen-image-3.0 生成） |
