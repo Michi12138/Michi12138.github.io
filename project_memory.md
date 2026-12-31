@@ -9,8 +9,9 @@
 - **阶段**：基础链路已完成；真实内容与视觉设计尚未开始。
 - **线上页面**：GitHub Pages 已构建成功，<https://michi12138.github.io/> 可访问（HTTP 200），标题为「Michi · 个人网站」。
 - **当前页面**：临时占位首页，浅色纸感渐变背景 + 大标题「你好，我是 Michi。」+ GitHub 链接。
-- **最近代码提交**：`6bc4844` `feat: add initial personal homepage`
-- **下一步**：等用户提供真实内容（称呼、个人介绍、栏目、风格）。之后优先尝试「内嵌悬停显现」交互。
+- **当前页面代码提交**：`6bc4844` `feat: add initial personal homepage`
+- **最近参考**：`references/InlineHoverReveals/`（内嵌悬停）与 `references/DepthScrollEffects/`（空间深度滚动）
+- **下一步**：等用户提供真实内容（称呼、个人介绍、栏目、风格），并从两个参考方向里选定先做哪一类效果。
 
 ## 固定信息
 
@@ -46,6 +47,26 @@
 - 与本项目最相关：`gsap-core`、`gsap-timeline`、`gsap-scrolltrigger`、`gsap-plugins`、`gsap-utils`、`gsap-performance`
 - 备注：GSAP skills 是官方 AI 编程代理技能，不是仓库里自带的 SKILL.md（InlineHoverReveals 仓库里没有 `.claude` / `SKILL.md`，只有 `AGENTS.md`）
 
+### Codrops DepthScrollEffects（空间深度滚动，代码参考）
+
+- 来源：<https://github.com/codrops/DepthScrollEffects>
+- 许可：MIT（Copyright Codrops）
+- 参考版本：commit `e785467b`（2026-12-07）
+- 本地位置：`references/DepthScrollEffects/`（已 gitignore，不会发布到网站）
+- 内容：12 种随滚动穿越图片空间的深度滚动效果
+  01 双圆走廊、02 Flythrough Gallery、03 Picture Field Depth of Field、04 Warp Speed Picture Tunnel、05 Draining Picture Grid、06 Folding Picture Walls、07 Riffling Prints、08 Spiral Museum Ramp、09 Enfilade Gallery Rooms、10 Glass Easels Gallery、11 Rolling Hills Gallery、12 Turning Corridors Gallery
+- 技术：three.js r186 WebGPU build（TSL 着色器 + NodeMaterial + 离轴相机）、GSAP 3.15.1 ticker、Lenis 1.3.30、自写弹簧 / 指针 / 倾斜
+- 重点文件：`js/scene.js`（renderer 与相机）、`js/demo.js`（滚动 → 进度）、`js/spring.js`、`js/corridor.js`、`js/view.js`、各效果的 `js/index*.js` 与 stage 文件；`AGENTS.md` 有完整架构说明
+- 另存：`references/threejs-docs-llms.txt`（three.js 官方 `docs/llms.txt` 的本地副本）
+- 状态：仅下载作参考，还没用到页面上
+
+### 深度滚动相关 skills（2026-12-31 新装）
+
+- **Lenis（官方）**：`lenis` → `~/.dsh/skills/lenis/`；来自 <https://github.com/darkroomengineering/lenis>（skills/lenis，PR #545 合入，commit `a115fba9`）。覆盖平滑滚动、GSAP ticker 集成、WebGL 滚动同步等。
+- **WebGPU / TSL 专精**：`webgpu-threejs-tsl` → `~/.dsh/skills/webgpu-threejs-tsl/`；来自 <https://github.com/dgreenheck/webgpu-claude-skill>（commit `af2319bd`），含 REFERENCE.md、docs、examples、templates。仓库没有显式 LICENSE 文件。
+- **three.js 社区技能包**：来自 <https://github.com/CloudAI-X/threejs-skills>（MIT，commit `9dd1234d`，目标 r188；本项目 r186，注意版本差）。已装 10 个相关主题：`threejs-fundamentals`、`threejs-geometry`、`threejs-materials`、`threejs-lighting`、`threejs-textures`、`threejs-shaders`、`threejs-postprocessing`、`threejs-performance`、`threejs-interaction`、`threejs-animation`
+- three.js 官方没有 Agent Skill；官方给 LLM 的指南是 <https://threejs.org/docs/llms.txt>，本地副本在 `references/threejs-docs-llms.txt`
+
 ## 进度日志
 
 ### 2026-12-31 · 第 1 部分 — GitHub 连接与网站上线
@@ -66,9 +87,18 @@
 - 新建 `AGENTS.md`（给后续 agent 的工作约定，要求先读本文件）和本文件（进度记忆）。
 - 决定：以后按「一部分 = 一次可验证的小改动」记录；每部分记录日期、改动、验证、决定、下一步和 commit。
 
+### 2026-12-31 · 第 3 部分 — 空间深度滚动参考与 skills
+
+- 研究 <https://github.com/codrops/DepthScrollEffects>（commit `e785467b`，MIT）：仓库没有 `SKILL.md`，`AGENTS.md` 是 5.8 万字的实现说明。
+- 下载整份参考代码到 `references/DepthScrollEffects/`（约 6.5 MB，12 种深度滚动效果），`.gitignore` 的 `references/` 规则已排除发布。
+- 安装 12 个新 skills：Lenis 官方 `lenis`、社区 WebGPU/TSL 专精 `webgpu-threejs-tsl`，以及 10 个 three.js 相关主题 skill（见上）。
+- 另存 three.js 官方 LLM 指南到 `references/threejs-docs-llms.txt`；旧的 GSAP skills 继续保留并同样相关（GSAP ticker 负责主循环）。
+- 决定：深度滚动参考的技术组合 = three.js r186 WebGPU/TSL + GSAP ticker + Lenis + 自写弹簧；等用户选定要做哪种效果后再开始实现，当前页面不动。
+
 ## 下一步
 
 - [ ] 从用户那里收集个人网站的真实内容：称呼、简介、栏目（关于、作品、文章、联系方式等）。
 - [ ] 确认视觉方向（极简 / 杂志感 / 复古 / 科技感等，或参考图）。
 - [ ] 选定要做的内嵌悬停效果（从参考的 16 种里选，或按用户想法原创）。
+- [ ] 选定要做的深度滚动效果（从 DepthScrollEffects 的 12 种里选，或按用户想法原创）。
 - [ ] 做第一版正式首页，接入所选悬停交互，并验证键盘、触屏与 reduced-motion。
