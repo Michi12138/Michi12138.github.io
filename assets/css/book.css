@@ -1828,3 +1828,134 @@ html.js .bottle-flow image.is-filled {
   scale: 1;
   translate: 0 0;
 }
+
+/* ==================================================================
+   Inline evidence cards, after the InlineHoverReveals reference
+   (click the words, not a full-screen overlay)
+   ================================================================== */
+.evidence-trigger {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: underline dotted rgba(31, 62, 52, .45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.evidence-trigger::after {
+  display: inline-block;
+  margin-left: .28em;
+  color: var(--terracotta);
+  content: "↗";
+  font-family: var(--font-mono);
+  font-size: .62em;
+  line-height: 1;
+  transform: translateY(-.12em);
+}
+.evidence-trigger:hover,
+.evidence-trigger[aria-expanded="true"] {
+  color: var(--terracotta);
+  text-decoration-color: var(--terracotta);
+}
+.evidence-trigger:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
+.evidence-trigger--title { display: inline; text-align: left; }
+
+.evidence-popover {
+  position: fixed;
+  z-index: 120;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(410px, calc(100vw - 24px));
+  padding: 8px 8px 6px;
+  border: 1px solid rgba(31, 62, 52, .26);
+  border-radius: 10px;
+  background: #fffaf0;
+  box-shadow: 0 22px 46px -22px rgba(31, 62, 52, .52), 0 2px 0 rgba(31, 62, 52, .25);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px) scale(.96);
+  transform-origin: 50% var(--evidence-origin, 100%);
+  transition: opacity .2s ease, transform .26s var(--ease-out);
+  pointer-events: auto;
+}
+.evidence-popover.is-open { opacity: 1; transform: none; }
+.evidence-popover::after {
+  position: absolute;
+  bottom: -8px;
+  left: var(--arrow-x, 50%);
+  width: 13px;
+  height: 13px;
+  border-right: 1px solid rgba(31, 62, 52, .26);
+  border-bottom: 1px solid rgba(31, 62, 52, .26);
+  background: #fffaf0;
+  content: "";
+  transform: translateX(-50%) rotate(45deg);
+}
+.evidence-popover[data-placement="below"] { transform: translateY(-8px) scale(.96); }
+.evidence-popover[data-placement="below"].is-open { transform: none; }
+.evidence-popover[data-placement="below"]::after {
+  top: -8px;
+  bottom: auto;
+  border: 0;
+  border-top: 1px solid rgba(31, 62, 52, .26);
+  border-left: 1px solid rgba(31, 62, 52, .26);
+  transform: translateX(-50%) rotate(45deg);
+}
+.evidence-popover__figure { margin: 0; }
+.evidence-popover__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(392px, calc(100vw - 42px));
+  max-height: min(31vh, 300px);
+  border-radius: 5px;
+  background: #ece6d6;
+  object-fit: contain;
+}
+.evidence-popover__close {
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  padding: 0 0 2px;
+  border: 1px solid rgba(31, 62, 52, .28);
+  border-radius: 50%;
+  background: #fffaf0;
+  color: var(--ink);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  place-items: center;
+  cursor: pointer;
+}
+.evidence-popover__close:hover { background: var(--ink); color: var(--cream); }
+.evidence-popover__close:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+.evidence-popover figcaption {
+  padding: 8px 5px 3px;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.evidence-popover:focus { outline: none; }
+
+.evidence-popover__figure { display: flex; flex-direction: column; align-items: center; }
+.evidence-popover__image { margin-inline: auto; }
+@media (max-width: 560px) {
+  .evidence-popover__image { max-height: min(22vh, 220px); }
+}

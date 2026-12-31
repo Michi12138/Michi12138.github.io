@@ -226,9 +226,9 @@
             <p class="label">A little more</p>
             <h3>奖项与语言</h3>
             <ul class="award-list">
-              <li><span>全国大学生数学建模竞赛</span><strong>省级一等奖 · 2025.12</strong></li>
+              <li><button class="evidence-trigger" type="button" data-evidence="modeling" aria-expanded="false" aria-controls="evidence-popover" aria-haspopup="dialog">全国大学生数学建模竞赛</button><strong>省级一等奖 · 2025.12</strong></li>
               <li><span>优秀学生校级奖学金</span><strong>2024.10</strong></li>
-              <li><span>全国物流设计大赛</span><strong>国赛二等奖 · 2025.09</strong></li>
+              <li><button class="evidence-trigger" type="button" data-evidence="logistics" aria-expanded="false" aria-controls="evidence-popover" aria-haspopup="dialog">全国物流设计大赛</button><strong>国赛二等奖 · 2025.09</strong></li>
               <li><span>CET-6</span><strong>普通话二级甲等</strong></li>
             </ul>
           </article>
@@ -259,7 +259,7 @@
         <div class="work-grid">
           <article class="work-card work-card--mint" data-reveal>
             <div class="work-card__top"><span class="work-no">01</span><span>大创科研 · AI × 教育</span><time>2024.11—2026.05</time></div>
-            <h3>课堂多模态<br>质量评价系统</h3>
+            <h3><button class="evidence-trigger evidence-trigger--title" type="button" data-evidence="project" aria-expanded="false" aria-controls="evidence-popover" aria-haspopup="dialog">课堂多模态<br>质量评价系统</button></h3>
             <p class="work-card__summary">把主观评课，转成可观测的指标体系。</p>
             <ul class="work-points">
               <li>融合视频视觉与自然语言，结合姿态识别、语义情感分析设计评估能力。</li>
@@ -474,6 +474,14 @@
         </figure>
       </div>
     </section>
+  </div>
+
+  <div class="evidence-popover" id="evidence-popover" role="dialog" aria-modal="false" aria-labelledby="evidence-caption" tabindex="-1" hidden>
+    <button class="evidence-popover__close" type="button" aria-label="关闭证书图片">×</button>
+    <figure class="evidence-popover__figure">
+      <img class="evidence-popover__image" id="evidence-image" alt="" width="1000" height="792" decoding="async">
+      <figcaption id="evidence-caption"></figcaption>
+    </figure>
   </div>
 </body>
 </html>

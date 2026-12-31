@@ -101,6 +101,7 @@
 
   function show(name, { historyMode = "push", animate = true, focus = true } = {}) {
     if (!views.has(name)) return;
+    if (evidenceTriggerEl) closeEvidence({ restoreFocus: false });
     if (name === current) {
       if (historyMode === "replace") {
         history.replaceState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
@@ -209,6 +210,11 @@
   });
 
   doc.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && evidenceTriggerEl) {
+      event.preventDefault();
+      closeEvidence();
+      return;
+    }
     if (event.key !== "Escape" || current === "cover" || busy) return;
     event.preventDefault();
     show("cover", { historyMode: "push" });
@@ -282,6 +288,7 @@
 
   let scrollQueued = false;
   window.addEventListener("scroll", () => {
+    if (evidenceTriggerEl) closeEvidence({ restoreFocus: false });
     if (scrollQueued) return;
     scrollQueued = true;
     requestAnimationFrame(() => {
@@ -383,6 +390,134 @@
     }
   }
   setupPointerMotion();
+
+  // ----- Inline evidence cards (a local popover above the clicked words) -----
+  const evidenceData = {
+    modeling: {
+      src: "assets/awards/modeling.jpg",
+      width: 1000,
+      height: 792,
+      alt: "全国大学生数学建模竞赛获奖证书，东北林业大学，黑龙江赛区一等奖",
+      caption: "全国大学生数学建模竞赛 · 黑龙江赛区一等奖",
+    },
+    logistics: {
+      src: "assets/awards/logistics.jpg",
+      width: 1200,
+      height: 899,
+      alt: "全国大学生物流设计大赛获奖证书，东北林业大学织里创想队，国赛二等奖",
+      caption: "全国大学生物流设计大赛 · 国赛二等奖",
+    },
+    project: {
+      src: "assets/awards/project.jpg",
+      width: 992,
+      height: 1618,
+      alt: "大学生科研新训练项目结题证书：基于多模态下的课堂质量评价系统构建",
+      caption: "大创科研项目 · 课堂多模态质量评价系统 · 结题证书",
+    },
+  };
+  const evidencePopup = doc.getElementById("evidence-popover");
+  const evidenceImage = doc.getElementById("evidence-image");
+  const evidenceCaption = doc.getElementById("evidence-caption");
+  const evidenceCloseButton = evidencePopup?.querySelector(".evidence-popover__close");
+  let evidenceTriggerEl = null;
+  let evidenceCloseTimer = 0;
+  const evidencePreloaded = new Set();
+
+  function preloadEvidence(key) {
+    const item = evidenceData[key];
+    if (!item || evidencePreloaded.has(key)) return;
+    evidencePreloaded.add(key);
+    const image = new Image();
+    image.src = item.src;
+  }
+
+  function placeEvidence(trigger) {
+    if (!evidencePopup || !trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const popupWidth = evidencePopup.offsetWidth;
+    const popupHeight = evidencePopup.offsetHeight;
+    const viewportWidth = doc.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight;
+    const margin = 12;
+    const gap = 14;
+    let left = rect.left + rect.width / 2 - popupWidth / 2;
+    left = clamp(left, margin, Math.max(margin, viewportWidth - popupWidth - margin));
+    let top = rect.top - popupHeight - gap;
+    let placement = "above";
+    if (top < margin) {
+      top = rect.bottom + gap;
+      placement = "below";
+    }
+    top = clamp(top, margin, Math.max(margin, viewportHeight - popupHeight - margin));
+    evidencePopup.dataset.placement = placement;
+    evidencePopup.style.left = `${Math.round(left)}px`;
+    evidencePopup.style.top = `${Math.round(top)}px`;
+    evidencePopup.style.setProperty("--arrow-x", `${Math.round(clamp(rect.left + rect.width / 2 - left, 20, popupWidth - 20))}px`);
+    evidencePopup.style.setProperty("--evidence-origin", placement === "above" ? "100%" : "0%");
+  }
+
+  function closeEvidence({ restoreFocus = true } = {}) {
+    if (!evidenceTriggerEl) return;
+    const trigger = evidenceTriggerEl;
+    evidenceTriggerEl = null;
+    trigger.setAttribute("aria-expanded", "false");
+    evidencePopup.classList.remove("is-open");
+    window.clearTimeout(evidenceCloseTimer);
+    evidenceCloseTimer = window.setTimeout(() => {
+      if (!evidenceTriggerEl) evidencePopup.hidden = true;
+    }, 220);
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+
+  function openEvidence(trigger) {
+    const item = evidenceData[trigger.dataset.evidence];
+    if (!item || !evidencePopup) return;
+    if (evidenceTriggerEl === trigger) {
+      closeEvidence();
+      return;
+    }
+    if (evidenceTriggerEl) closeEvidence({ restoreFocus: false });
+    window.clearTimeout(evidenceCloseTimer);
+    evidenceTriggerEl = trigger;
+    trigger.setAttribute("aria-expanded", "true");
+    evidenceImage.src = item.src;
+    evidenceImage.alt = item.alt;
+    evidenceImage.width = item.width;
+    evidenceImage.height = item.height;
+    evidenceCaption.textContent = item.caption;
+    evidencePopup.hidden = false;
+    evidencePopup.classList.remove("is-open");
+    placeEvidence(trigger);
+    evidencePopup.focus({ preventScroll: true });
+    const reveal = () => {
+      if (evidenceTriggerEl !== trigger) return;
+      placeEvidence(trigger);
+      evidencePopup.classList.add("is-open");
+    };
+    requestAnimationFrame(reveal);
+    window.setTimeout(reveal, 50);
+  }
+
+  evidencePopup?.addEventListener("pointerdown", (event) => event.stopPropagation());
+  evidenceCloseButton?.addEventListener("click", () => closeEvidence());
+  evidenceImage?.addEventListener("load", () => {
+    if (evidenceTriggerEl) placeEvidence(evidenceTriggerEl);
+  });
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      if (evidenceTriggerEl) placeEvidence(evidenceTriggerEl);
+    }).observe(evidencePopup);
+  }
+  doc.querySelectorAll(".evidence-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => openEvidence(trigger));
+    trigger.addEventListener("pointerenter", () => preloadEvidence(trigger.dataset.evidence));
+    trigger.addEventListener("focus", () => preloadEvidence(trigger.dataset.evidence));
+  });
+  doc.addEventListener("pointerdown", (event) => {
+    if (!evidenceTriggerEl) return;
+    if (event.target.closest?.(".evidence-trigger, .evidence-popover")) return;
+    closeEvidence({ restoreFocus: false });
+  });
 
   // ----- Keep extending: wheel/touch at an edge reaches the next chapter -----
   let wheelTotal = 0;
@@ -509,6 +644,7 @@
   updateScrollDepth(current);
 
   window.addEventListener("resize", () => {
+    if (evidenceTriggerEl) closeEvidence({ restoreFocus: false });
     setProgress(current);
     updateScrollDepth(current);
   }, { passive: true });
