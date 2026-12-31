@@ -11,3 +11,4 @@
 
 - 可动小人试演：<https://michi12138.github.io/character-lab.html>
 - 已确认的 v3 角色设定稿：`assets/character/michi-pixar-v3.png`
+- 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>
