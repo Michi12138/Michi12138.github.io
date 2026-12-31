@@ -3,75 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>小雏菊背景 · Michi</title>
-  <meta name="description" content="Michi 的首页背景预览：满页飘动的小雏菊，点一片花瓣让它停住。">
-  <meta name="theme-color" content="#f7f1e1">
+  <title>小雏菊小花园 · Michi</title>
+  <meta name="description" content="一束暖光照亮夜色里的彩色雏菊小花园：花一朵朵开满，整朵小花向上飘，点击小花可以停住。">
+  <meta name="theme-color" content="#041310">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/fonts/HostGrotesk-Latin.woff2">
   <style>
-    @font-face {
-      font-family: "Host Grotesk";
-      src: url("assets/fonts/HostGrotesk-Latin.woff2") format("woff2");
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
-    :root {
-      --ink: #29483b;
-      --ink-soft: rgba(41, 72, 59, 0.66);
-      --ink-faint: rgba(41, 72, 59, 0.45);
-      --line: rgba(41, 72, 59, 0.2);
-      --cream: #fbf5e8;
-      --gold: #d9a24d;
-      --terracotta: #b96145;
-      --sans: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-      --pad-x: clamp(18px, 2.7vw, 46px);
-    }
-
+    :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; }
-    html { background: #f7f1e1; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    html { background: #020d0b; }
     body {
       position: relative;
-      margin: 0;
-      min-height: 100svh;
-      overflow: hidden;
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
       background:
-        radial-gradient(80% 55% at 50% 110%, rgba(255, 231, 169, 0.98) 0%, rgba(255, 224, 158, 0.14) 66%, transparent 92%),
-        radial-gradient(55% 55% at 3% 4%, rgba(211, 222, 200, 0.48) 0%, transparent 65%),
-        linear-gradient(180deg, #f8f3e5 0%, #f8f1df 28%, #f7e9cb 58%, #f5d9a6 74%, #f1c27f 86%, #e9a963 100%);
+        radial-gradient(58% 54% at 8% 0%, rgba(25, 72, 70, 0.3) 0%, transparent 76%),
+        linear-gradient(180deg, #020e0c 0%, #051713 26%, #071d18 48%, #0a241b 70%, #0e2a1d 100%);
+      background-color: #020e0c;
     }
 
-    /* A veil of light from the field. */
+    /* Dark edge vignette. */
     body::before {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 2;
       pointer-events: none;
       content: "";
-      background:
-        radial-gradient(45% 28% at 50% 100%, rgba(255, 245, 206, 0.58), transparent 78%),
-        linear-gradient(180deg, transparent 62%, rgba(250, 205, 130, 0.2) 100%);
+      background: radial-gradient(92% 88% at 50% 53%, transparent 48%, rgba(0, 7, 5, 0.36) 86%, rgba(0, 6, 5, 0.64) 100%);
     }
 
-    /* Paper grain. */
+    /* Subtle photographic grain. */
     body::after {
       position: fixed;
       inset: 0;
       z-index: 3;
       pointer-events: none;
       content: "";
-      opacity: 0.22;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
+      opacity: 0.15;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E");
+      background-size: 190px 190px;
     }
 
-    #daisy-field {
+    #garden-canvas {
       position: fixed;
       inset: 0;
       z-index: 1;
@@ -80,142 +52,8 @@
       height: 100%;
       touch-action: none;
       cursor: default;
+      outline: none;
     }
-
-    .topline {
-      position: fixed;
-      z-index: 5;
-      top: clamp(18px, 2.4vw, 34px);
-      right: var(--pad-x);
-      left: var(--pad-x);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      pointer-events: none;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      color: var(--ink);
-      font-size: 0.7rem;
-      letter-spacing: 0.09em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-    .brand__seal {
-      display: grid;
-      width: 2rem;
-      height: 2rem;
-      place-items: center;
-      border: 1px solid rgba(41, 72, 59, 0.4);
-      border-radius: 50%;
-      background: rgba(252, 247, 234, 0.45);
-      font-family: var(--serif);
-      font-size: 1.07rem;
-      font-style: italic;
-    }
-    .brand__slash { opacity: 0.42; }
-    .study-no {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      color: var(--ink-soft);
-      font-size: 0.57rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-    .study-no::before { width: 30px; height: 1px; background: currentColor; content: ""; opacity: 0.6; }
-
-    .dock {
-      position: fixed;
-      z-index: 6;
-      right: var(--pad-x);
-      bottom: max(18px, env(safe-area-inset-bottom));
-      left: var(--pad-x);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      pointer-events: none;
-    }
-    .gesture {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.25rem 0.55rem;
-      max-width: 48ch;
-      margin: 0;
-      padding: 0.55rem 0.9rem;
-      border: 1px solid rgba(41, 72, 59, 0.18);
-      border-radius: 999px;
-      background: rgba(253, 248, 235, 0.86);
-      color: var(--ink-soft);
-      font-size: clamp(0.69rem, 0.82vw, 0.76rem);
-      line-height: 1.5;
-      box-shadow: 0 5px 20px rgba(116, 79, 23, 0.06);
-    }
-    .gesture__wind { display: inline-flex; align-items: center; gap: 0.25rem; }
-    .gesture strong { color: var(--ink); font-weight: 500; }
-    .gesture__dot { opacity: 0.32; }
-
-    .controls {
-      display: flex;
-      flex: none;
-      align-items: center;
-      gap: 11px;
-      pointer-events: auto;
-    }
-    .count {
-      min-width: 0;
-      margin: 0;
-      padding: 0.36rem 0.66rem;
-      border-radius: 999px;
-      background: rgba(253, 248, 235, 0.7);
-      color: var(--ink-soft);
-      font-size: 0.64rem;
-      letter-spacing: 0.06em;
-      text-align: right;
-      white-space: nowrap;
-    }
-    .pause-button {
-      padding: 0.55rem 0.92rem;
-      border: 1px solid rgba(41, 72, 59, 0.36);
-      border-radius: 999px;
-      background: rgba(252, 246, 232, 0.84);
-      color: var(--ink);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.67rem;
-      letter-spacing: 0.03em;
-      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-    .pause-button:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
-    .pause-button:active { transform: translateY(1px); }
-    .pause-button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
-    .pause-button:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
-
-    .toast {
-      position: fixed;
-      z-index: 7;
-      top: 50%;
-      left: 50%;
-      margin: 0;
-      padding: 0.48rem 0.8rem;
-      border: 1px solid rgba(41, 72, 59, 0.17);
-      border-radius: 999px;
-      background: rgba(255, 250, 237, 0.92);
-      color: var(--ink-soft);
-      font-size: 0.66rem;
-      letter-spacing: 0.03em;
-      opacity: 0;
-      pointer-events: none;
-      transform: translate(-50%, -42%);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-      white-space: nowrap;
-    }
-    .toast.is-visible { opacity: 1; transform: translate(-50%, -50%); }
 
     .sr-only {
       position: absolute;
@@ -227,314 +65,227 @@
       white-space: nowrap;
       border: 0;
     }
-
-    @media (max-width: 700px) {
-      .study-no { font-size: 0.5rem; }
-      .brand { font-size: 0.59rem; }
-      .brand__seal { width: 1.75rem; height: 1.75rem; font-size: 0.96rem; }
-      .dock { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .gesture { max-width: 100%; border-radius: 16px; padding: 0.5rem 0.75rem; font-size: 0.65rem; line-height: 1.55; }
-      .gesture__wind { display: none; }
-      .controls { width: 100%; justify-content: space-between; }
-      .count { text-align: left; }
-      .pause-button { padding: 0.58rem 0.86rem; font-size: 0.64rem; }
-    }
-
-    @media (max-height: 560px) and (orientation: landscape) {
-      .gesture { display: none; }
-      .dock { justify-content: flex-end; }
-      .toast { top: 22%; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-    }
   </style>
 </head>
 <body>
-  <a class="skip-link sr-only" href="#pause-all">跳到背景控制</a>
-  <canvas id="daisy-field" aria-hidden="true"></canvas>
-
-  <header class="topline">
-    <a class="brand" href="./index.html" aria-label="Michi 首页">
-      <span class="brand__seal" aria-hidden="true">M</span>
-      <span>Michi <span class="brand__slash">/</span> background study</span>
-    </a>
-    <span class="study-no" aria-hidden="true">02 — Daisy field</span>
-  </header>
-
-  <footer class="dock">
-    <p class="gesture" id="gesture">
-      <span>点花瓣停住，再点继续飘</span>
-      <span class="gesture__wind"><span class="gesture__dot" aria-hidden="true">/</span><strong>移动鼠标</strong> 起风</span>
-    </p>
-    <div class="controls" role="group" aria-label="小雏菊背景控制">
-      <p class="count" id="stopped-count" aria-live="polite">停住 0 片</p>
-      <button class="pause-button" id="pause-all" type="button" aria-pressed="false">全部停住</button>
-    </div>
-  </footer>
-
-  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <main>
+    <canvas id="garden-canvas" role="img" tabindex="0"
+            aria-describedby="garden-description"
+            title="点击一朵飘起的小花，让它停在半空；再点一下，继续飘。"></canvas>
+    <p class="sr-only" id="garden-description">夜色里的彩色雏菊小花园。一束暖光照亮花园，雏菊一朵朵开满整页，随后整朵小花向上飘。点击一朵小花可以让它停在半空，再点一下继续飘；空格键或 P 键可以停住或继续整个花园。</p>
+  </main>
 
   <script>
-    (() => {
+    (async () => {
       "use strict";
 
+      const bootTime = performance.now();
       const TAU = Math.PI * 2;
-      const canvas = document.getElementById("daisy-field");
+      const canvas = document.getElementById("garden-canvas");
       const ctx = canvas.getContext("2d", { alpha: true });
-      const countEl = document.getElementById("stopped-count");
-      const pauseButton = document.getElementById("pause-all");
-      const toastEl = document.getElementById("toast");
-      const gestureEl = document.getElementById("gesture");
       const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const FLOWER_SRCS = [
+        "assets/daisy-garden/daisy-01-ivory.png",
+        "assets/daisy-garden/daisy-02-butter.png",
+        "assets/daisy-garden/daisy-03-apricot.png",
+        "assets/daisy-garden/daisy-04-rose.png",
+        "assets/daisy-garden/daisy-05-lilac.png",
+        "assets/daisy-garden/daisy-06-cornflower.png",
+        "assets/daisy-garden/daisy-07-iris.png",
+        "assets/daisy-garden/daisy-08-blush.png",
+      ];
+
+      // 8 real daisy heads. Weights shift from cool on the left to warm on the right.
+      const PALETTE_WEIGHTS = [
+        [0.06, 0.07, 0.07, 0.10, 0.20, 0.26, 0.17, 0.07],
+        [0.15, 0.17, 0.14, 0.16, 0.13, 0.13, 0.07, 0.05],
+        [0.18, 0.22, 0.23, 0.19, 0.07, 0.05, 0.02, 0.04],
+      ];
 
       let W = 0;
       let H = 0;
       let DPR = 1;
-      let field = [];
-      let floats = [];
-      let allPaused = reduceQuery.matches;
+      let elapsed = 0;
+      let readyElapsed = 14;
+      let lastFrame = 0;
+      let firstFrameTime = 0;
+      let frameCount = 0;
+      let flowerCount = 0;
+
+      let flowers = [];
+      let floaters = [];
+      let floaterSpawnClock = 0;
+      let flowerImages = [];
+      let beamLayer = null;
+
       let hovered = null;
       let pointerX = -9999;
       let pointerY = -9999;
-      let pointerSeen = false;
-      let pointerVX = 0;
-      let pointerVY = 0;
-      let pointerTime = 0;
-      let ambientTime = 0;
-      let toastTimer = 0;
+      let pointerInside = false;
+      let allStill = false;
+      let reduced = reduceQuery.matches;
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      function smoothstep(a, b, x) {
+        const t = clamp((x - a) / (b - a), 0, 1);
+        return t * t * (3 - 2 * t);
+      }
 
       function mulberry32(seed) {
         let a = seed >>> 0;
         return () => {
-          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
           let t = Math.imul(a ^ (a >>> 15), 1 | a);
           t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       }
-      const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
-      const lerp = (a, b, t) => a + (b - a) * t;
 
-      // ----------------------------------------------------------------
-      // Sprites
-      // ----------------------------------------------------------------
-
-      function makeDaisySprite(variant) {
-        const S = 640;
-        const c = document.createElement("canvas");
-        c.width = c.height = S;
-        const g = c.getContext("2d");
-        g.translate(S / 2, S / 2);
-        const R = S * 0.465;
-        const random = mulberry32(4401 + variant * 77);
-        const count = variant ? 15 : 13;
-
-        for (let i = 0; i < count; i++) {
-          const angle = (i / count) * TAU + (random() - 0.5) * 0.045;
-          const length = R * (0.925 + random() * 0.1 - (i % 2) * 0.018);
-          const width = R * (0.142 + random() * 0.024);
-
-          g.save();
-          g.rotate(angle);
-          g.beginPath();
-          g.moveTo(0, -R * 0.14);
-          g.bezierCurveTo(-width * 1.3, -R * 0.29, -width * 1.22, -length * 0.77, 0, -length);
-          g.bezierCurveTo(width * 1.22, -length * 0.77, width * 1.3, -R * 0.29, 0, -R * 0.14);
-          g.closePath();
-
-          const pg = g.createLinearGradient(0, -R * 0.14, 0, -length);
-          pg.addColorStop(0, variant ? "#eadfc7" : "#eee4ce");
-          pg.addColorStop(0.42, "#faf5e7");
-          pg.addColorStop(1, "#fffdf6");
-          g.fillStyle = pg;
-          g.fill();
-
-          g.strokeStyle = "rgba(116, 91, 60, 0.18)";
-          g.lineWidth = 1.6;
-          g.stroke();
-
-          // A very light central crease on each petal.
-          g.beginPath();
-          g.moveTo(0, -R * 0.33);
-          g.quadraticCurveTo(width * 0.12, -length * 0.63, 0, -length * 0.82);
-          g.strokeStyle = "rgba(183, 153, 104, 0.18)";
-          g.lineWidth = 1.25;
-          g.stroke();
-          g.restore();
-        }
-
-        // Golden center, a little off-round like a real daisy.
-        g.save();
-        g.beginPath();
-        g.ellipse(0, 0, R * 0.305, R * 0.295, -0.06, 0, TAU);
-        g.fillStyle = "#d69d38";
-        g.fill();
-        const cg = g.createRadialGradient(-R * 0.055, -R * 0.075, R * 0.02, 0, 0, R * 0.31);
-        cg.addColorStop(0, "#ffef99");
-        cg.addColorStop(0.48, "#efc952");
-        cg.addColorStop(0.86, "#dba33b");
-        cg.addColorStop(1, "#b97a29");
-        g.fillStyle = cg;
-        g.fill();
-        g.strokeStyle = "rgba(135, 86, 23, 0.35)";
-        g.lineWidth = 2;
-        g.stroke();
-
-        // Florets.
-        for (let i = 0; i < 72; i++) {
-          const rad = R * 0.255 * Math.sqrt((i + 0.5) / 72);
-          const a = i * 2.399963229728653;
-          const x = Math.cos(a) * rad;
-          const y = Math.sin(a) * rad;
-          g.beginPath();
-          g.arc(x, y, R * (0.008 + 0.006 * (1 - rad / (R * 0.255))), 0, TAU);
-          g.fillStyle = i % 3 === 0 ? "rgba(255, 233, 140, 0.82)" : "rgba(132, 82, 20, 0.52)";
-          g.fill();
-        }
-
-        // A tiny highlight makes the center feel curved instead of flat.
-        g.beginPath();
-        g.ellipse(-R * 0.09, -R * 0.1, R * 0.075, R * 0.035, -0.55, 0, TAU);
-        g.fillStyle = "rgba(255, 252, 223, 0.28)";
-        g.fill();
-        g.restore();
-
-        return c;
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Could not load " + src));
+          img.src = src;
+        });
       }
 
-      function makePetalSprite(variant) {
-        const S = 256;
-        const c = document.createElement("canvas");
-        c.width = c.height = S;
-        const g = c.getContext("2d");
-        g.translate(S / 2, S / 2);
-        const L = S * 0.43;
-        const w = S * (variant ? 0.165 : 0.145);
-
-        g.beginPath();
-        g.moveTo(0, -L);
-        g.bezierCurveTo(w * 0.94, -L * 0.66, w * 1.12, L * 0.25, S * 0.025, L);
-        g.bezierCurveTo(-w * 1.12, L * 0.25, -w * 0.94, -L * 0.66, 0, -L);
-        g.closePath();
-
-        const pg = g.createLinearGradient(-w, -L, w * 0.45, L);
-        pg.addColorStop(0, "#fffdf6");
-        pg.addColorStop(0.5, variant ? "#f7ecd5" : "#fbf3df");
-        pg.addColorStop(1, "#eadfca");
-        g.fillStyle = pg;
-        g.fill();
-        g.strokeStyle = "rgba(129, 104, 69, 0.17)";
-        g.lineWidth = 2.2;
-        g.stroke();
-
-        g.beginPath();
-        g.moveTo(-S * 0.003, -L * 0.66);
-        g.quadraticCurveTo(S * 0.015, 0, 0, L * 0.72);
-        g.strokeStyle = "rgba(185, 157, 114, 0.25)";
-        g.lineWidth = 2.4;
-        g.stroke();
-
-        return c;
+      try {
+        flowerImages = await Promise.all(FLOWER_SRCS.map(loadImage));
+      } catch (error) {
+        console.error(error);
+        return;
       }
 
-      const sprites = {
-        daisy: [makeDaisySprite(0), makeDaisySprite(1)],
-        petal: [makePetalSprite(0), makePetalSprite(1)],
-      };
+      function pickPalette(random, x) {
+        const row = PALETTE_WEIGHTS[clamp(Math.floor((x / W) * 3), 0, 2)];
+        let r = random();
+        for (let i = 0; i < row.length; i++) {
+          r -= row[i];
+          if (r <= 0) return i;
+        }
+        return row.length - 1;
+      }
 
       // ----------------------------------------------------------------
-      // Scene construction
+      // Garden picture
       // ----------------------------------------------------------------
 
-      function buildField() {
-        field = [];
-        const random = mulberry32(20270101);
-        const count = clamp(Math.round((W * H) / 2600), 220, 620);
-        const maxR = clamp(Math.min(W, H) * 0.058, 22, 50);
-
-        for (let i = 0; i < count; i++) {
-          const t = Math.pow(random(), 0.62);
-          const y = H * (0.62 + 0.405 * t);
-          const radius = 4.2 + (maxR - 4.2) * Math.pow(t, 2.15);
-          const x = random() * W;
-          field.push({
-            x,
-            y,
-            radius,
-            rot: random() * TAU,
-            phase: random() * TAU,
-            sprite: sprites.daisy[random() < 0.5 ? 0 : 1],
-            alpha: 0.62 + 0.38 * Math.pow(t, 0.55),
-          });
-        }
-
-        // A few stray small flowers lift the top edge of the field.
-        for (let i = 0; i < 16; i++) {
-          field.push({
-            x: random() * W,
-            y: H * (0.545 + random() * 0.12),
-            radius: 3.2 + random() * 6.5,
-            rot: random() * TAU,
-            phase: random() * TAU,
-            sprite: sprites.daisy[random() < 0.5 ? 0 : 1],
-            alpha: 0.46 + random() * 0.3,
-          });
-        }
-
-        field.sort((a, b) => a.y - b.y);
-      }
-
-      function makeFloat(kind, random) {
-        const areaFactor = Math.sqrt((W * H) / (1440 * 900));
-        const z = Math.pow(random(), 1.45);
-        const isDaisy = kind === "daisy";
-        const radius = isDaisy
-          ? lerp(6.4, clamp(Math.min(W, H) * 0.047, 25, 43), Math.pow(z, 1.1))
-          : 0;
-        const size = isDaisy ? radius * 2 : lerp(15, 58, Math.pow(z, 1.15)) * clamp(areaFactor, 0.68, 1.1);
-
-        return {
-          kind,
-          z,
-          x: random() * W,
-          y: random() * H,
-          radius,
-          size,
-          sprite: isDaisy ? sprites.daisy[random() < 0.52 ? 0 : 1] : sprites.petal[random() < 0.5 ? 0 : 1],
-          rot: random() * TAU,
-          spin: (random() - 0.5) * (isDaisy ? 0.28 : 0.55) + (isDaisy ? 0.04 : 0.16),
-          phase: random() * TAU,
-          frequency: 0.3 + random() * 0.3,
-          sway: 4 + random() * 15 * (0.5 + z * 0.7),
-          vx: (random() - 0.5) * 5.5 + 1.4,
-          vy: -(4.7 + z * 10.5),
-          alpha: (isDaisy ? 0.68 : 0.56) + z * 0.34,
-          hitR: isDaisy ? radius * 1.22 + 5 : size * 0.43 + 4,
-          stopped: false,
-          stoppedAt: 0,
-        };
-      }
-
-      function buildFloats() {
-        floats = [];
-        const random = mulberry32(881026);
+      function buildFlowers() {
+        const random = mulberry32(117701);
         const factor = Math.sqrt((W * H) / (1440 * 900));
-        const daisyCount = Math.max(15, Math.round(43 * factor));
-        const petalCount = Math.max(40, Math.round(126 * factor));
+        const count = clamp(Math.round(305 * factor), 120, 380);
+        const maxR = clamp(Math.min(W, H) * 0.06, 22, 54);
+        flowers = [];
 
-        for (let i = 0; i < daisyCount; i++) floats.push(makeFloat("daisy", random));
-        for (let i = 0; i < petalCount; i++) floats.push(makeFloat("petal", random));
+        for (let i = 0; i < count; i++) {
+          const yNorm = 1 - Math.pow(random(), 1.46);
+          const y = H * (0.025 + 0.96 * yNorm);
+          const x = random() * W;
+          const radius = 4.8 + (maxR - 4.8) * Math.pow(yNorm, 1.75);
+          const palette = pickPalette(random, x);
+          const d = Math.hypot((x - W * 0.5) / (W * 0.57), (1 - y / H) / 0.95);
 
-        floats.sort((a, b) => a.z - b.z);
-        hovered = null;
+          flowers.push({
+            x, y, radius, palette,
+            sprite: flowerImages[palette],
+            flip: random() < 0.5 ? -1 : 1,
+            rot: random() * TAU,
+            phase: random() * TAU,
+            sway: 0.006 + random() * 0.018,
+            swaySpeed: 0.45 + random() * 0.55,
+            start: 0.78 + d * 8.8 + random() * 1.2,
+            duration: 1.3 + random() * 1.25,
+          });
+        }
+
+        // A handful of larger accents in the upper garden keep it colourful
+        // while the bloom wave travels upward.
+        const extra = Math.round(18 * factor);
+        for (let i = 0; i < extra; i++) {
+          const x = random() * W;
+          const y = H * (0.09 + random() * 0.45);
+          const radius = 10 + random() * 17;
+          const palette = pickPalette(random, x);
+          const d = Math.hypot((x - W * 0.5) / (W * 0.57), (1 - y / H) / 0.95);
+
+          flowers.push({
+            x, y, radius, palette,
+            sprite: flowerImages[palette],
+            flip: random() < 0.5 ? -1 : 1,
+            rot: random() * TAU,
+            phase: random() * TAU,
+            sway: 0.009 + random() * 0.018,
+            swaySpeed: 0.55 + random() * 0.5,
+            start: 0.78 + d * 8.8 + random() * 1.2,
+            duration: 1.3 + random() * 1.25,
+          });
+        }
+
+        flowers.sort((a, b) => a.y - b.y);
+        flowerCount = flowers.length;
+        readyElapsed = flowers.reduce((m, f) => Math.max(m, f.start + f.duration), 0);
       }
 
-      function rebuildScene() {
-        buildField();
-        buildFloats();
-        refreshUi();
+      // A soft cone of evening light, pre-rendered once per size. Several
+      // nested wedges make the shaft brighter in the middle and feathered at
+      // its edges instead of a hard polygon.
+      function buildBeam() {
+        const apexX = W * 0.56;
+        const apexY = -H * 0.18;
+        const bottomX = W * 0.5;
+        const halfBottom = Math.min(W * 0.29, 530);
+
+        // Draw the light shape once at full size, then soften it with a
+        // single large blur. This gives a feathered cone without the moiré
+        // banding of stacking dozens of translucent polygons.
+        const raw = document.createElement("canvas");
+        raw.width = Math.round(W * DPR);
+        raw.height = Math.round(H * DPR);
+        const g = raw.getContext("2d");
+        g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        const lg = g.createLinearGradient(apexX, apexY, bottomX, H);
+        lg.addColorStop(0, "rgba(255, 239, 190, 0.4)");
+        lg.addColorStop(0.26, "rgba(255, 224, 165, 0.27)");
+        lg.addColorStop(0.65, "rgba(255, 204, 128, 0.12)");
+        lg.addColorStop(1, "rgba(255, 186, 100, 0)");
+        g.fillStyle = lg;
+        g.beginPath();
+        g.moveTo(apexX, apexY);
+        g.lineTo(bottomX - halfBottom, H);
+        g.lineTo(bottomX + halfBottom, H);
+        g.closePath();
+        g.fill();
+
+        // A warmer, slightly narrower core gives the shaft a bright heart.
+        const core = g.createLinearGradient(apexX, apexY, bottomX, H);
+        core.addColorStop(0, "rgba(255, 243, 200, 0.24)");
+        core.addColorStop(0.45, "rgba(255, 225, 165, 0.12)");
+        core.addColorStop(1, "rgba(255, 194, 112, 0)");
+        g.fillStyle = core;
+        g.beginPath();
+        g.moveTo(apexX, apexY);
+        g.lineTo(bottomX - halfBottom * 0.36, H);
+        g.lineTo(bottomX + halfBottom * 0.36, H);
+        g.closePath();
+        g.fill();
+
+        beamLayer = document.createElement("canvas");
+        beamLayer.width = raw.width;
+        beamLayer.height = raw.height;
+        const b = beamLayer.getContext("2d");
+        b.setTransform(DPR, 0, 0, DPR, 0, 0);
+        if (typeof b.filter === "string") {
+          const radius = clamp(Math.min(W, H) * 0.036, 16, 38);
+          b.filter = `blur(${radius.toFixed(1)}px)`;
+        }
+        b.drawImage(raw, 0, 0, W, H);
+        b.filter = "none";
       }
 
       function resize() {
@@ -546,248 +297,297 @@
         canvas.style.width = W + "px";
         canvas.style.height = H + "px";
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        rebuildScene();
+        buildFlowers();
+        buildBeam();
+        floaters = [];
+        floaterSpawnClock = 0;
+        hovered = null;
       }
 
       // ----------------------------------------------------------------
-      // Pointer interaction
+      // Whole little daisies floating upward
+      // ----------------------------------------------------------------
+
+      const FLOATER_MAX = 150;
+      const motionRandom = mulberry32(60421);
+
+      function spawnFloater() {
+        let flower = null;
+        for (let tries = 0; tries < 32; tries++) {
+          const candidate = flowers[Math.floor(motionRandom() * flowers.length)];
+          if (candidate && elapsed >= candidate.start + candidate.duration * 0.92) {
+            flower = candidate;
+            break;
+          }
+        }
+        if (!flower) return false;
+
+        let slot = floaters.find((p) => !p.active);
+        if (!slot) {
+          if (floaters.length >= FLOATER_MAX) return false;
+          slot = {};
+          floaters.push(slot);
+        }
+
+        const r = motionRandom;
+        const size = clamp(flower.radius * (0.62 + r() * 0.42), 22, 58);
+
+        Object.assign(slot, {
+          active: true,
+          stopped: false,
+          stoppedAt: 0,
+          x: flower.x + (r() - 0.5) * flower.radius * 0.38,
+          y: flower.y - flower.radius * 0.14,
+          size,
+          palette: flower.palette,
+          sprite: flowerImages[flower.palette],
+          flip: r() < 0.5 ? -1 : 1,
+          rot: r() * TAU,
+          spin: (r() - 0.5) * 0.34 + 0.08,
+          phase: r() * TAU,
+          frequency: 0.28 + r() * 0.36,
+          sway: 6 + r() * 14,
+          vx: (r() - 0.5) * 9 + 1.5,
+          speed: 25 + r() * 26 + flower.radius * 0.22,
+          alpha: 0.82 + r() * 0.18,
+          hitR: size * 0.43 + 4,
+        });
+        return true;
+      }
+
+      function prepopulateReducedFloaters() {
+        floaters = [];
+        for (let i = 0; i < 58; i++) {
+          if (!spawnFloater()) break;
+          const p = floaters[floaters.length - 1];
+          p.x = motionRandom() * W;
+          p.y = motionRandom() * H * 0.88;
+          p.stopped = true;
+          p.stoppedAt = 0;
+          p.rot = motionRandom() * TAU;
+        }
+      }
+
+      function updateFloaters(dt) {
+        if (elapsed < 1) return;
+
+        const ready = flowers.reduce((n, f) => n + (elapsed >= f.start + f.duration * 0.92 ? 1 : 0), 0);
+        const readyFraction = ready / flowers.length;
+
+        if (readyFraction > 0) {
+          floaterSpawnClock += dt * (0.4 + readyFraction * 5.4);
+          let safe = 0;
+          while (floaterSpawnClock >= 1 && safe < 12) {
+            if (!spawnFloater()) {
+              floaterSpawnClock = 0;
+              break;
+            }
+            floaterSpawnClock -= 1;
+            safe += 1;
+          }
+        }
+
+        for (const p of floaters) {
+          if (!p.active || p.stopped) continue;
+          p.phase += p.frequency * dt;
+          p.rot += p.spin * dt;
+          p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
+          p.y -= p.speed * dt;
+
+          if (p.x < -70) p.x = W + 70;
+          if (p.x > W + 70) p.x = -70;
+          if (p.y < -p.size * 2) {
+            p.active = false;
+            p.stopped = false;
+          }
+        }
+      }
+
+      // ----------------------------------------------------------------
+      // Pointer / keyboard
       // ----------------------------------------------------------------
 
       function hitTest(x, y) {
         let best = null;
         let bestScore = Infinity;
-        for (let i = floats.length - 1; i >= 0; i--) {
-          const p = floats[i];
+        for (let i = floaters.length - 1; i >= 0; i--) {
+          const p = floaters[i];
+          if (!p.active) continue;
           const dx = x - p.x;
           const dy = y - p.y;
-          const d = Math.hypot(dx, dy);
-          if (d <= p.hitR) {
-            const score = d / p.hitR - p.z * 0.18;
+          const dist = Math.hypot(dx, dy);
+          if (dist <= p.hitR) {
+            const score = dist / p.hitR;
             if (score < bestScore) { bestScore = score; best = p; }
           }
         }
         return best;
       }
 
-      function setCursor() {
-        canvas.style.cursor = hovered ? "pointer" : "default";
-      }
-
-      function showToast(message) {
-        window.clearTimeout(toastTimer);
-        toastEl.textContent = message;
-        toastEl.classList.add("is-visible");
-        toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 1700);
-      }
-
-      function refreshUi() {
-        const n = floats.reduce((sum, p) => sum + (p.stopped ? 1 : 0), 0);
-        countEl.textContent = allPaused ? `全部静止 · 停住 ${n} 片` : `停住 ${n} 片`;
-        pauseButton.textContent = allPaused ? "继续飘动" : "全部停住";
-        pauseButton.setAttribute("aria-pressed", String(allPaused));
-      }
-
-      function toggleParticle(p) {
-        p.stopped = !p.stopped;
-        p.stoppedAt = p.stopped ? performance.now() : 0;
-        refreshUi();
-        if (p.stopped) {
-          showToast("停住了。再点一下，继续飘。");
-        } else {
-          showToast("继续飘。");
+      function updateHover() {
+        if (!pointerInside) return;
+        const next = hitTest(pointerX, pointerY);
+        if (next !== hovered) {
+          hovered = next;
+          canvas.style.cursor = next ? "pointer" : "default";
         }
       }
 
-      function setPaused(value) {
-        allPaused = value;
-        refreshUi();
+      function toggleFloater(p) {
+        p.stopped = !p.stopped;
+        p.stoppedAt = p.stopped ? elapsed : 0;
+      }
+
+      function clearPointer() {
+        pointerInside = false;
+        pointerX = -9999;
+        pointerY = -9999;
+        if (hovered) { hovered = null; canvas.style.cursor = "default"; }
       }
 
       canvas.addEventListener("pointermove", (event) => {
         const rect = canvas.getBoundingClientRect();
-        const nextX = event.clientX - rect.left;
-        const nextY = event.clientY - rect.top;
-        const now = performance.now();
-        if (pointerSeen && event.pointerType !== "touch") {
-          const elapsed = Math.max(0.008, (now - pointerTime) / 1000);
-          pointerVX = clamp(((nextX - pointerX) / elapsed) * 0.14, -120, 120);
-          pointerVY = clamp(((nextY - pointerY) / elapsed) * 0.14, -120, 120);
-        }
-        pointerX = nextX;
-        pointerY = nextY;
-        pointerTime = now;
-        pointerSeen = true;
-        const next = hitTest(pointerX, pointerY);
-        if (next !== hovered) {
-          hovered = next;
-          setCursor();
-        }
+        pointerX = event.clientX - rect.left;
+        pointerY = event.clientY - rect.top;
+        pointerInside = true;
+        updateHover();
       });
 
-      canvas.addEventListener("pointerleave", () => {
-        pointerSeen = false;
-        pointerVX = 0;
-        pointerVY = 0;
-        pointerX = -9999;
-        pointerY = -9999;
-        if (hovered) { hovered = null; setCursor(); }
-      });
+      canvas.addEventListener("pointerleave", clearPointer);
+      canvas.addEventListener("pointercancel", clearPointer);
 
       canvas.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
         const rect = canvas.getBoundingClientRect();
         const p = hitTest(event.clientX - rect.left, event.clientY - rect.top);
-        if (p) {
-          event.preventDefault();
-          toggleParticle(p);
-          hovered = p;
-          setCursor();
-        } else {
-          showToast("点点白色花瓣，让它停住。");
-        }
-      });
-
-      pauseButton.addEventListener("click", () => {
-        setPaused(!allPaused);
-        if (allPaused) showToast("全部停在半空。");
-        else showToast("风又起来了。");
+        if (!p) return;
+        event.preventDefault();
+        toggleFloater(p);
+        hovered = p;
+        canvas.style.cursor = "pointer";
+        updateHover();
       });
 
       window.addEventListener("keydown", (event) => {
-        if (event.key.toLowerCase() === "p") {
-          setPaused(!allPaused);
+        if (event.code === "Space" || event.key.toLowerCase() === "p") {
+          if (event.target instanceof HTMLElement && (event.target.tagName === "BUTTON" || event.target.tagName === "A")) return;
+          event.preventDefault();
+          allStill = !allStill;
+        } else if (event.key === "Escape") {
+          clearPointer();
         }
-      });
-
-      reduceQuery.addEventListener?.("change", (event) => {
-        if (event.matches && !allPaused) setPaused(true);
       });
 
       // ----------------------------------------------------------------
       // Rendering
       // ----------------------------------------------------------------
 
-      function updateFloats(dt) {
-        if (allPaused) return;
+      function lightAmount() {
+        const rise = easeOutCubic(clamp(elapsed / 1.8, 0, 1));
+        const after = lerp(1, 0.78, smoothstep(11, 18, elapsed));
+        const breathe = 0.94 + 0.06 * Math.sin(elapsed * 0.6);
+        return rise * after * breathe;
+      }
+      function lerp(a, b, t) { return a + (b - a) * t; }
 
-        for (const p of floats) {
-          if (p.stopped) continue;
-          p.phase += p.frequency * dt;
-          p.rot += p.spin * dt;
-          p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.42) * dt;
-          p.y += (p.vy + Math.cos(p.phase * 0.7) * p.sway * 0.08) * dt;
+      function drawLight(amount) {
+        if (amount <= 0.001) return;
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
 
-          if (pointerSeen && (pointerVX !== 0 || pointerVY !== 0)) {
-            const dx = p.x - pointerX;
-            const dy = p.y - pointerY;
-            const reach = p.kind === "daisy" ? 120 + p.radius : 110 + p.size;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < reach * reach) {
-              const d = Math.sqrt(d2) || 1;
-              const strength = 1 - d / reach;
-              const k = dt * strength;
-              p.x += pointerVX * k * 0.8 + (dx / d) * strength * 14 * k;
-              p.y += pointerVY * k * 0.8 + (dy / d) * strength * 14 * k;
-              p.rot += (pointerVX * dy - pointerVY * dx) * 0.000025 * k;
-            }
-          }
+        const glow = ctx.createRadialGradient(
+          W * 0.5, H * 1.03, H * 0.01,
+          W * 0.5, H * 1.03, Math.max(W, H) * 0.58
+        );
+        glow.addColorStop(0, `rgba(255, 218, 140, ${(0.46 * amount).toFixed(3)})`);
+        glow.addColorStop(0.33, `rgba(255, 190, 108, ${(0.24 * amount).toFixed(3)})`);
+        glow.addColorStop(0.7, `rgba(204, 127, 67, ${(0.09 * amount).toFixed(3)})`);
+        glow.addColorStop(1, "rgba(96, 65, 36, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
 
-          const margin = p.hitR * 2 + 20;
-          if (p.y < -margin) {
-            p.y = H + margin + Math.random() * Math.max(24, H * 0.05);
-            p.x = Math.random() * W;
-            p.rot = Math.random() * TAU;
-          }
-          if (p.x < -margin) p.x = W + margin;
-          if (p.x > W + margin) p.x = -margin;
+        if (beamLayer) {
+          ctx.globalAlpha = amount;
+          ctx.drawImage(beamLayer, 0, 0, W, H);
         }
+        ctx.restore();
       }
 
-      function drawField() {
-        for (const f of field) {
-          const rot = f.rot + Math.sin(ambientTime * 0.55 + f.phase) * 0.016;
-          const r = f.radius;
-          ctx.globalAlpha = f.alpha;
+      function drawFlowers() {
+        for (const f of flowers) {
+          const raw = (elapsed - f.start) / f.duration;
+          if (raw <= 0) continue;
+          const open = clamp(raw, 0, 1);
+          const e = easeOutCubic(open);
+          const scale = 0.1 + 0.9 * e;
+          const sway = Math.sin(elapsed * f.swaySpeed + f.phase) * f.sway * e;
+          const radius = f.radius * scale;
+
           ctx.save();
           ctx.translate(f.x, f.y);
-          ctx.rotate(rot);
-          ctx.drawImage(f.sprite, -r, -r, r * 2, r * 2);
+          ctx.rotate(f.rot + sway);
+          ctx.scale(f.flip, 1);
+          ctx.globalAlpha = 0.16 + 0.84 * Math.min(1, open * 1.25);
+          ctx.drawImage(f.sprite, -radius, -radius, radius * 2, radius * 2);
           ctx.restore();
         }
         ctx.globalAlpha = 1;
       }
 
-      function drawGlow() {
-        // A warm breath near the bottom edge; this is separate from the CSS glow
-        // so the field still feels lit when the browser is resized.
-        const g = ctx.createRadialGradient(W * 0.5, H * 1.04, H * 0.02, W * 0.5, H * 1.04, Math.max(W, H) * 0.66);
-        g.addColorStop(0, "rgba(255, 238, 185, 0.28)");
-        g.addColorStop(0.46, "rgba(255, 217, 144, 0.13)");
-        g.addColorStop(1, "rgba(255, 204, 117, 0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, H * 0.45, W, H * 0.55);
-      }
-
-      function drawFloats() {
-        for (const p of floats) {
-          ctx.globalAlpha = p.alpha;
+      function drawFloaters(now) {
+        for (const p of floaters) {
+          if (!p.active) continue;
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          const size = p.kind === "daisy" ? p.radius * 2 : p.size;
-          ctx.drawImage(p.sprite, -size / 2, -size / 2, size, size);
+          ctx.scale(p.flip, 1);
+          ctx.globalAlpha = p.alpha;
+          ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
           ctx.restore();
         }
         ctx.globalAlpha = 1;
-      }
 
-      function drawHoverAndRings(now) {
-        if (hovered) {
+        if (hovered && hovered.active) {
           ctx.beginPath();
-          ctx.arc(hovered.x, hovered.y, hovered.hitR + 2, 0, TAU);
-          ctx.strokeStyle = hovered.stopped ? "rgba(255, 250, 225, 0.78)" : "rgba(255, 250, 226, 0.66)";
-          ctx.lineWidth = 1.1;
+          ctx.arc(hovered.x, hovered.y, hovered.hitR + 3, 0, TAU);
+          ctx.strokeStyle = "rgba(255, 246, 214, 0.62)";
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         }
 
-        for (const p of floats) {
-          if (!p.stoppedAt) continue;
-          const age = now - p.stoppedAt;
-          if (age < 0 || age > 800) continue;
-          const t = age / 800;
-          const radius = p.hitR + 4 + t * 22;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, radius, 0, TAU);
-          ctx.strokeStyle = `rgba(255, 247, 207, ${(0.55 * (1 - t)).toFixed(3)})`;
-          ctx.lineWidth = 1.1;
-          ctx.stroke();
-        }
-      }
-
-      let lastFrame = 0;
-      function frame(now) {
-        const dt = Math.min(0.05, (now - lastFrame) / 1000 || 0);
-        lastFrame = now;
-        if (!allPaused) ambientTime += dt;
-        updateFloats(dt);
-        if (pointerSeen) {
-          const next = hitTest(pointerX, pointerY);
-          if (next !== hovered) {
-            hovered = next;
-            setCursor();
+        for (const p of floaters) {
+          if (!p.active || !p.stopped) continue;
+          const age = p.stoppedAt > 0 ? now - p.stoppedAt : 999;
+          if (age >= 0 && age < 700) {
+            const t = age / 700;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.hitR + 5 + t * 20, 0, TAU);
+            ctx.strokeStyle = `rgba(255, 247, 204, ${(0.5 * (1 - t)).toFixed(3)})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
           }
         }
-        if (pointerSeen) {
-          const damp = Math.exp(-5 * dt);
-          pointerVX *= damp;
-          pointerVY *= damp;
+      }
+
+      function frame(now) {
+        if (!lastFrame) lastFrame = now;
+        if (!firstFrameTime) firstFrameTime = now;
+        frameCount += 1;
+        const dt = Math.min(0.3, (now - lastFrame) / 1000);
+        lastFrame = now;
+
+        const canMove = !allStill && !reduced;
+        if (canMove) {
+          elapsed += dt;
+          updateFloaters(dt);
         }
 
+        updateHover();
+
         ctx.clearRect(0, 0, W, H);
-        drawGlow();
-        drawField();
-        drawFloats();
-        drawHoverAndRings(now);
+        drawLight(lightAmount());
+        drawFlowers();
+        drawFloaters(elapsed);
 
         window.requestAnimationFrame(frame);
       }
@@ -795,25 +595,94 @@
       let resizeTimer = 0;
       window.addEventListener("resize", () => {
         window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(resize, 120);
+        resizeTimer = window.setTimeout(() => {
+          resize();
+          if (reduced) {
+            elapsed = readyElapsed + 0.5;
+            prepopulateReducedFloaters();
+          }
+          lastFrame = 0;
+        }, 140);
+      });
+
+      reduceQuery.addEventListener?.("change", (event) => {
+        reduced = event.matches;
+        if (reduced) {
+          elapsed = readyElapsed + 0.5;
+          floaterSpawnClock = 0;
+          prepopulateReducedFloaters();
+        } else {
+          elapsed = 0;
+          floaters = [];
+          floaterSpawnClock = 0;
+        }
+        lastFrame = 0;
       });
 
       resize();
-      refreshUi();
+      if (reduced) {
+        elapsed = readyElapsed + 0.5;
+        prepopulateReducedFloaters();
+      }
+      const setupReadyTime = performance.now();
       window.requestAnimationFrame(frame);
 
-      // Small read-only hook for QA; it doesn't affect the interaction.
-      window.__daisyField = {
-        getState: () => ({
-          w: W, h: H, allPaused,
-          paused: floats.filter((p) => p.stopped).length,
-          floats: floats.length, field: field.length,
-        }),
-        getFloat: (index) => {
-          const p = floats[index];
-          return p ? { x: p.x, y: p.y, kind: p.kind, z: p.z, stopped: p.stopped, hitR: p.hitR } : null;
+      // Hidden QA hook — useful for validating the bloom timing and click state.
+      window.__daisyGarden = {
+        getState: () => {
+          const bloomed = flowers.filter((f) => elapsed >= f.start + f.duration).length;
+          const activeFloaters = floaters.reduce((n, p) => n + (p.active ? 1 : 0), 0);
+          const stopped = floaters.reduce((n, p) => n + (p.active && p.stopped ? 1 : 0), 0);
+          return {
+            w: W, h: H, elapsed: Number(elapsed.toFixed(2)), readyElapsed: Number(readyElapsed.toFixed(1)),
+            bloomed, flowers: flowerCount, floaters: floaters.length,
+            activeFloaters, stopped, allStill, reduced, light: Number(lightAmount().toFixed(2)),
+            timing: {
+              boot: Math.round(bootTime), setup: Math.round(setupReadyTime),
+              firstFrame: Math.round(firstFrameTime), frameCount,
+            },
+            visibleText: (() => {
+              const copy = document.body.cloneNode(true);
+              copy.querySelectorAll("script, style, noscript, .sr-only").forEach((el) => el.remove());
+              return (copy.textContent || "").trim();
+            })(),
+          };
         },
-        countStopped: () => floats.filter((p) => p.stopped).length,
+        getFloater: (i) => {
+          const p = floaters[i];
+          return p && p.active ? {
+            x: p.x, y: p.y, size: p.size, hitR: p.hitR, stopped: p.stopped,
+            palette: p.palette,
+          } : null;
+        },
+        findActiveFloater: (which) => {
+          for (let i = 0; i < floaters.length; i++) {
+            const p = floaters[i];
+            if (!p.active) continue;
+            if (which === "stopped" ? !p.stopped : p.stopped) continue;
+            return i;
+          }
+          return -1;
+        },
+        advance: (seconds) => {
+          let left = Math.max(0, seconds);
+          while (left > 0) {
+            const dt = Math.min(0.05, left);
+            elapsed += dt;
+            updateFloaters(dt);
+            left -= dt;
+          }
+          return elapsed;
+        },
+        reset: () => {
+          elapsed = 0;
+          floaters = [];
+          floaterSpawnClock = 0;
+          hovered = null;
+          allStill = false;
+          lastFrame = 0;
+        },
+        setStill: (value) => { allStill = Boolean(value); },
       };
     })();
   </script>
