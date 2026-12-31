@@ -9,6 +9,7 @@
   const viewNodes = [...doc.querySelectorAll("[data-view]")];
   const views = new Map(viewNodes.map((node) => [node.dataset.view, node]));
   const tabs = [...doc.querySelectorAll(".chapter-tab")];
+  const bottleFlowers = [...doc.querySelectorAll(".bottle-flow image")];
   const viewStatus = doc.getElementById("view-status");
   const scrollMemory = Object.create(null);
   const viewOrder = [...views.keys()];
@@ -94,6 +95,7 @@
       tabs.forEach((tab) => tab.classList.remove("is-blooming"));
       scheduleMichiGreeting(650);
     }
+    if (name === "contact") startBottleFill();
     if (focus) focusHeading(name);
   }
 
@@ -113,6 +115,7 @@
     busy = true;
     body.classList.add("is-turning");
     storeScroll();
+    if (current === "contact") resetBottleFill();
     const previousName = current;
     const previous = views.get(previousName);
     const next = views.get(name);
@@ -123,6 +126,7 @@
       history.replaceState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
     }
     if (animate && !reduceMotion.matches) launchDaisyFlight();
+    if (name === "contact") resetBottleFill();
 
     const done = () => {
       busy = false;
@@ -429,20 +433,42 @@
     if (target) show(target, { historyMode: "push" });
   }, { passive: true });
 
-  // ----- Contact: copy email --------------------------------------------------
-  const copyButton = doc.getElementById("copy-email");
+  // ----- Contact: the wish bottle fills one real daisy at a time -------------
+  let bottleTimers = [];
+  function resetBottleFill() {
+    bottleTimers.forEach((timer) => window.clearTimeout(timer));
+    bottleTimers = [];
+    bottleFlowers.forEach((flower) => flower.classList.remove("is-filled"));
+  }
+  function startBottleFill() {
+    resetBottleFill();
+    const byFlowerBottom = [...bottleFlowers].sort((a, b) => {
+      const ya = Number(a.getAttribute("y")) + Number(a.getAttribute("height"));
+      const yb = Number(b.getAttribute("y")) + Number(b.getAttribute("height"));
+      return yb - ya;
+    });
+    if (reduceMotion.matches) {
+      byFlowerBottom.forEach((flower) => flower.classList.add("is-filled"));
+      return;
+    }
+    byFlowerBottom.forEach((flower, index) => {
+      bottleTimers.push(window.setTimeout(() => flower.classList.add("is-filled"), 450 + index * 280));
+    });
+  }
+
+  // ----- Contact: copy phone / email ------------------------------------------
   const contactStatus = doc.getElementById("contact-status");
-  let copyTimer = 0;
-  copyButton?.addEventListener("click", async () => {
-    const email = "3395838377@qq.com";
+  async function copyContactValue(button) {
+    const value = button.dataset.copy || "";
+    const what = button.id === "copy-phone" ? "手机号" : "邮箱地址";
     let copied = false;
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(value);
       copied = true;
     } catch (error) { /* fall through to the selection fallback */ }
     if (!copied) {
       const scratch = doc.createElement("textarea");
-      scratch.value = email;
+      scratch.value = value;
       scratch.setAttribute("aria-hidden", "true");
       scratch.style.position = "fixed";
       scratch.style.left = "-9999px";
@@ -451,16 +477,19 @@
       scratch.select();
       try { copied = doc.execCommand("copy"); } catch (error) { copied = false; }
       scratch.remove();
-      copyButton.focus();
+      button.focus();
     }
     if (copied) {
-      copyButton.textContent = "COPIED";
-      if (contactStatus) contactStatus.textContent = "邮箱地址已复制";
-      clearTimeout(copyTimer);
-      copyTimer = window.setTimeout(() => { copyButton.textContent = "COPY"; }, 1800);
+      button.textContent = "COPIED";
+      if (contactStatus) contactStatus.textContent = what + "已复制";
+      window.clearTimeout(button._copyTimer);
+      button._copyTimer = window.setTimeout(() => { button.textContent = "COPY"; }, 1800);
     } else {
-      if (contactStatus) contactStatus.textContent = "复制未成功，请手动选择邮箱地址。";
+      if (contactStatus) contactStatus.textContent = "复制未成功，请手动选择" + what + "。";
     }
+  }
+  doc.querySelectorAll("button[data-copy]").forEach((button) => {
+    button.addEventListener("click", () => copyContactValue(button));
   });
 
   // ----- First render ---------------------------------------------------------
@@ -475,6 +504,7 @@
   if (current === "cover") {
     scheduleMichiGreeting(900);
   }
+  if (current === "contact") startBottleFill();
   setProgress(current);
   updateScrollDepth(current);
 

@@ -1796,3 +1796,35 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 .contact-title[tabindex="-1"]:focus,
 .chapter h1[tabindex="-1"]:focus,
 .chapter h2[tabindex="-1"]:focus { outline: none; }
+
+/* Small final copy/layout refinements (2027-01-01). */
+.award-list li:last-child {
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: .35em .9em;
+}
+.award-list li:last-child span,
+.award-list li:last-child strong {
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* The wish bottle fills with real daisies one little flower at a time. */
+html.js .bottle-flow image {
+  opacity: 0;
+  scale: .44;
+  translate: 0 16px;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity .55s ease,
+    scale .7s var(--ease-out),
+    translate .7s var(--ease-out);
+}
+html.js .bottle-flow image.is-filled {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
