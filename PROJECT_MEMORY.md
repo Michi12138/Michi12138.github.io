@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，许愿瓶爱好彩蛋版）
-最新首页提交：`984ffaa`（已上线，待验收；`0f563de` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，QR入口缓存修复版）
+最新首页提交：`1590dc9`（已上线，待验收；`984ffaa` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书许愿瓶爱好彩蛋版（commit `984ffaa`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书二维码入口修复版（commit `1590dc9`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。最新微调：删掉书页的 `Portrait · 2026`、`Vol. 01 — 2026`、页脚年份和 About 的 `Little Michi V3` 图注；语言行 CET-6／普通话二甲等同字号字重；Contact 在 Email 上方新增 PHONE `17622681234` 行（COPY）；许愿瓶改为逐朵填入雏菊。最新新增：About 的「全国大学生数学建模竞赛」（图3）→`modeling.jpg`、「全国物流设计大赛」（图2）→`logistics.jpg`；Work 第一张「课堂多模态质量评价系统」→`project.jpg` 的**点击局部证书弹层**。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（最新 `984ffaa`，已上线）
+  - 首页：<https://michi12138.github.io/?v=1>（最新 `1590dc9`，已上线；带版本入口）
   - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
@@ -91,6 +91,10 @@
   - 爱好：`.bottle-flow` 尾添加 `g.bottle-hobbies` 12 个 `.bottle-hobby` text（游泳／听音乐／打球／跳舞／摄影／旅行／画画／阅读／看电影／散步／美食／手作），坐标在对应花瓣中心；宋体 700、20px、深绿填充、4px 奶油描边 `paint-order:stroke`；默认 opacity0；只有 `.bottle-flow.is-written` 后按 `--i*60ms` 延迟淡入；**不随瓶内填充自动出现**。`spillWishBloom` 每次先 remove is-written，然后 `hobbyDelay = reduced?350:max(900, 500 + 未填花数*280)` 后加 is-written；溢出清场后文字保留，重播再隐藏再显示；切换页面/reset 清。
   - 验证：本地 focus-emulation 真实点击前 labels0/written false；T300 32朵/written false，T1050 written true，T1950+截图 labels1/12字，cleanup after3.7s；replay T200 隐藏→T1000 重现；箭头点击、点花瓣兜底都触发32；手机390 count22、无溢出，bounds 81–299×368–653, labelBox 94–292×656–936（在844屏内? note maxY 936 but page scroll maybe?）; let's check actual: labelBox bottom 936 > 844? Because bottle content further down; but page scroll maybe; bounding relative after scroll? Hmm no time 0 scroll; label box beyond viewport but within page. We didn't verify visibility on screen at 844 but it's page content below fold. not a concern. Wait our mobile screenshot at 844 displays down to ~1688 px? It captured whole viewport 780x1688 including almost to bottle bottom; labelBox up to936? Hmm because screenshot at scroll maybe? no. hmm state reporting questionable. Could omit those numeric.
   - 线上 984ffaa：HTML 12 hobby、箭头、query；CSS/JS200；live before:labels0; after click 300ms n32; then written true label 游泳; console0.
+- **二维码入口缓存修复（2027-01-01，commit `1590dc9`，已上线待验收）**：
+  - 用户反馈扫二维码进去看不到箭头和爱好。检查线上纯 URL `book.html` 实际已有 bottle-cork-cue 2、bottle-hobby 12、`book.css/js?v=20270101b`；但 `book.html` 响应 `cache-control: max-age=600`，首页按钮仍是裸 `book.html`，手机很可能拿到旧 HTML。
+  - 修复：index `window.location.assign("book.html?v=1")`；重新生成小雏菊 QR，目标改为 `https://michi12138.github.io/?v=1`（1440×1440，同版式，41矩阵），存为 `assets/book/michi-home-qr-v2.png` 并把旧 `assets/book/michi-home-qr.png` 也同步成新码；旧的静态二维码数据仍指向同一站点，只是可能旧缓存，建议用新码。
+  - 验证：BarcodeDetector 对本地/线上 v2 二维码 1440/720/512 都解出 `https://michi12138.github.io/?v=1`；`/?v=1` HTML 含 `book.html?v=1`；`book.html?v=1` 含12爱好字/箭头；headless 全链路：扫码码 decode → landing → 点 enter → `book.html?v=1` → Contact → arrow true/hobbies12/labels0 → 点瓶塞 bloom32 → 等填满后 written true；console0。
 - **下一步**：等用户看已上线的这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。线上验证：首页含「你好，我是李淼。」与 `scroll to step inside` 字图；`book.html`、`book.css`、`book.js`、肖像、按钮 SVG、v3 cutout 均 HTTP 200；线上首页 HTML 已不含旧 `欢迎进入李淼的秘密花园` / `hero__hi` / `DotGothic16`。
 - **小书互动增强（2027-01-01，commit `27ae98e`，已被 `b03ed0f` 接续）**：
   - 用户反馈：「把3d小人放在你好我是李淼的下面，拿着眼镜并且可以打招呼那种。鼠标点击那三行文字就变成小雏菊图标吧。然后所有页面的好奇心吧啦吧啦的删除掉。还有我希望它每一页的切换都是动态一直延伸延伸的状态，而且缺少动态交互后面那几页，排版没问题可以考虑像我给你的参考网站一样加一些动态特效，或者是我之前让你下载的skill可以用得上的。一些不必要的小字也不用加了。」
@@ -442,3 +446,8 @@
 - 增强溢出：32/22/reduced10 朵、2.35–3.25s、3.7s清、瓶子轻跳；点瓶塞/箭头/瓶子任意处都可以；`?v=20270101b` 更新 CSS/JS 缓存。
 - 箭头 `#bottle-cork-cue`（红色左指，摆动画，可点）；12个 `.bottle-hobby` 在 `.bottle-flow` 末尾，默认隐藏，`is-written` 后才显；`hobbyDelay=max(900,500+未填*280)`；清理/切换/重播逻辑；`未点击不显示`。
 - 验证：点击前 label0/written false；点击后300ms 32朵、1050ms written true、之后 label opacity1；重播隐藏→重显；箭头/花瓣也可以；手机390 count22 无横向溢出；线上984ffaa标签12、css/js新query，live clicking→32→written true，console0。
+
+### 2027-01-01 · 二维码入口缓存修复 — commit `1590dc9`
+
+- 用户扫码看不到箭头/爱好；线上裸 URL 已有新内容，但 `book.html` cache-control max-age=600、首页 CTA 为裸链接。修：CTA `book.html?v=1`；新二维码 `?v=1`，存 `michi-home-qr-v2.png` 同步旧 `michi-home-qr.png`。
+- 验证：QR 1440/720/512 解码为 `https://michi12138.github.io/?v=1`；`/?v=1` → 点圆按钮 → `book.html?v=1` → Contact → arrow true/hobbies12 → 点击 bloom32 → written true；console0。
