@@ -17,13 +17,13 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
 - 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
-- 当前首页：<https://michi12138.github.io/>（commit `22772b0`：暖浅橘色小雏菊背景 + DotGothic16 像素字「Hi／我是李淼。」+ 1 秒全开/220 花腾空 + Silkscreen 英文按钮 `scroll to step inside`）
+- 当前首页：<https://michi12138.github.io/>（本地最新 `94ddd49`：回归墨绿宋体欢迎版「欢迎进入／李淼的秘密花园」+ 1 秒全开/220 花腾空 + 中文「点击，走进花园」按钮；无像素字、无框、无 logo；线上仍旧版，待推送）
 
 ## 关键目录
 
 | 路径 | 用途 |
 | --- | --- |
-| `index.html` | 首页最新版（`22772b0`）：暖浅橘底 + 60% 白雏菊 + DotGothic16 像素字「Hi／我是李淼。」+ 1 秒爆发 + Silkscreen 按钮；无胶囊框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
+| `index.html` | 首页最新版（`94ddd49`）：墨绿暗夜 + 60% 白雏菊 + 宋体「欢迎进入／李淼的秘密花园」+ 1 秒爆发 + 中文按钮；无像素字、无框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
 | `character-lab.html` | 已上线的 2.5D 小人试演页（`95690df`）；用户反馈像纸片，跑动已暂停，不再迭代 |
 | `daisy-background.html` | 小雏菊背景最新版（`2039920`）：暖光束、写实彩色雏菊慢开满、整朵花上浮、点小花停住；无可见文字；未并入首页 |
 | `assets/daisy-garden/` | 8 张 512×512 写实透明雏菊花头 + 原始素材表/README（qwen-image-3.0 生成） |

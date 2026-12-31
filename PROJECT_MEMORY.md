@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，暖浅橘色调＋像素字首页）
-最新首页提交：`22772b0`（前版 `2b23fa9`/`e9167ef` 已被取代）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，回归墨绿宋体欢迎版）
+最新首页提交：`94ddd49`（本地，待推送；`22772b0`/`2b23fa9` 已被取代）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,9 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已经用户认可（「好的，记住这个网页现在」）。**首页首屏最新版已上线待验收**：暖浅橘色渐变底（奶白→杏桃→暖橘），白色雏菊约 60%；中心像素字「Hi」换行「我是李淼。」（两行同一 DotGothic16，透明无框），无左上 logo、无白色 title 提示；开场 1 秒内 323 朵全开并 220 朵整花腾空；底部是 Daria Studio 同款 Silkscreen 英文按钮「scroll to step inside」。旧「雏菊书页」WIP 在 `git stash@{0}`。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已经用户认可（「好的，记住这个网页现在」）。**首页首屏已按用户要求回到墨绿＋宋体欢迎版（commit `94ddd49`）**：暗夜墨绿花园、`WELCOME TO THE SECRET GARDEN` 眉题、疏排「欢迎进入」、宋体大字「李淼的秘密花园」、中文按钮「点击，走进花园」——没有像素字、没有暖橘底、没有框/logo。保留 1 秒内 323 朵全开 + 220 朵整花腾空、无白色 title 提示、白雏菊约 60%。旧「雏菊书页」WIP 在 `git stash@{0}`。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（新首屏最新版，commit `22772b0`；旧「雏菊书页」WIP 在 stash）
+  - 首页：<https://michi12138.github.io/>（线上仍是 `1829e81`；最新 `94ddd49` 待在用户允许后推送；旧「雏菊书页」WIP 在 stash）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
   - 原型是用户照片（`assets/images/michi-portrait.jpg`，2485×1687）：长棕发中分、白底黑碎花泡泡袖上衣、银项链、黑框眼镜。
@@ -48,14 +48,20 @@
   - 精确验证（`setStill(true)` 冻结后 advance）：0.2s：light .96，floaters 81；0.5s：21 朵全开，193 朵整花；0.8s：287 朵全开，219 朵；0.96s：323/323 + 220/220；1.0s：323/323 + 220/220。全部在 1 秒内。
   - 结构验证：Hi 与中文 computed font-family 都是 `ZCOOL KuaiLe`；`我是李淼。` computed border=none、background=transparent、padding=0；无 `.michi-mark`；canvas 无 title 属性；旧 `欢迎进入…` 文案不存在；1440×900 和 390×844 均无溢出；按钮点击 1.3s 后 `is-entered`、hero hidden；console 0 异常。
   - 用户对“欢迎进入李淼的秘密花园”＋邀请函宋体版的反馈已由本版覆盖；不要再恢复那套文字或胶囊框/logo。
-- **首页首屏最新版（2027-01-01，commit `22772b0`，待验收）**：
+- **上一版（2027-01-01，commit `22772b0`，已被 `94ddd49` 取代）**：
   - 用户先要求“参考 Daria 的字体”，并嫌深绿色丑、让参考网上换色；随后明确最终配色/按钮：「把深绿色换成暖浅橘色基调背景，小雏菊希望白色的多一点，底部点击按钮就按那个网站的英文就可以」。
   - 配色：暖浅橘渐变（`#fffaf0 → #ffefd7 → #ffdfb7 → #ffca95 → #f5b079 → #e99a64`），左上奶白、右上有浅杏光；描边/按钮硬阴影改深棕 `#4d2a18` / `#2d1c12`。参考了 Coolors “Violet Twilight” 与 “Hero Dusk” 的色盘讨论，最终按用户指定改为暖橘。
   - 字体：标题两行同为 **DotGothic16**（OFL 子集，含 `Hi我是李淼。`）；**按钮改回 Daria 的原文 `scroll to step inside`，使用其按钮同款 Silkscreen 像素字**（OFL 子集），大小 10px。ZCOOL KuaiLe 的字体文件/License 与 Fredoka 均已删除。
   - 白雏菊权重：`PALETTE_WEIGHTS` 三列 `ivory` 从 0.06–0.18 提到 0.60–0.62（约 60% 白色），其余 7 色保留少量。
   - 手机修复：`.hero__iam` 描边 min 2.5px→1.2px、Hi 描边 min5→3.5px（小屏的 DotGothic 像素笔画不被描边吞掉）；桌面仍 3.5 / 10px 左右。
   - 验证：1 秒时序数据不变（0.96s 323/323 + 220/220）；两行 font-family 均为 DotGothic16，border none / bg transparent / padding 0；无 `.michi-mark`、无 canvas title、旧欢迎文案不存在；1440×900 与 390×844 无滚动；按钮点击后 `is-entered`、hero hidden；console 0 异常。
-- **下一步**：等用户看最新首页并反馈；角色跑步不再继续，旧书页 WIP 继续 stash，未经明确指示不要恢复或提交它。
+- **首页首屏最新版（2027-01-01，commit `94ddd49`，待验收）**：
+  - 用户反馈：「我不要这种像素字体。你越改越丑了，还是之前那个墨绿色的吧。回归之前那个没用像素字体欢迎进入李淼秘密花园的那样吧。」
+  - 视觉从 `e9167ef` 原样取回：墨绿暗夜渐变、暖金锥光、`WELCOME TO THE SECRET GARDEN` 眉题（两侧细线）、疏排「欢迎进入」、宋体大字「李淼的<em>秘密花园</em>」、中文按钮「点击，走进花园」（Host Grotesk 小字 + Daria 胶囊）。
+  - 保留：1 秒爆发（`readyElapsed=.96`、220 朵整花）、白雏菊约 60%（用户之前明确要求更多白雏菊，未撤）、点击进入、无 canvas title、无 logo、无文字框。
+  - 撤掉：暖浅橘底色与棕色描边；DotGothic16 / Silkscreen 字体文件和 OFL；`Hi／我是李淼。` 标题；英文按钮；深棕/紫等新色。
+  - 验证：`.hero__title` 764×145、heading `欢迎进入 李淼的秘密花园`、aria-label `欢迎进入李淼的秘密花园`、eyebrow `WELCOME TO THE SECRET GARDEN`、button `点击，走进花园`；字族 Songti SC / Host Grotesk；`hero__hi` 不存在、无 michi-mark、canvas 无 title；1440×900 与 390×844 无溢出；点击后 `is-entered`、hero hidden；console 0 异常；1 秒时序同前。
+- **下一步（待用户允许）**：把本地 `94ddd49` 推到 `main`，并把线上从 `1829e81` 换回墨绿宋体欢迎版。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
 
@@ -317,3 +323,10 @@
 - 变更：背景换暖浅橘渐变；文字描边换深棕；`PALETTE_WEIGHTS` 奶白权重提到约60%；按钮 HTML 文案改 `scroll to step inside`、Silkscreen 10px；新增 `DotGothic16-subset.woff2`（1.7K）+ `OFL-dotgothic16.txt`、`Silkscreen-subset.woff2`（820B）+ `OFL-silkscreen.txt`；删除 ZCOOL 字体/许可；手机中文描边 min 1.2px、Hi min 3.5px。
 - 验证：1 秒时序不变（.96s 323/323 + 220/220；1s 同）；font-family 两行同为 DotGothic16；无框无 logo 无 canvas title；1440/390 无溢出；点击 enters；console 0 异常；手机放大确认「我是李淼。」填充可见。
 - 当前只是本地/待上线：提交后需 push + 核对 Pages。配色灵感来源：<https://coolors.co/454ade-1b1f3b-b14aed-c874d9-e1bbc9>（Violet Twilight）、<https://styles.refero.design/style/c25e8eb5-634d-4aca-b30b-d8ba5a50dc5a#2>（Hero Dusk 渐变）。
+
+### 2027-01-01 · 用户否定像素字体与暖橘配色，回归墨绿宋体欢迎版 — commit `94ddd49`
+
+- 用户：「而且我不要这种像素字体。你越改越丑了，还是之前那个墨绿色的吧。回归之前那个没用像素字体欢迎进入李淼秘密花园的那样吧。」
+- 处理：把 `index.html` 的 body/hero/按钮 CSS 和 hero HTML 从 `e9167ef` 原样取回——墨绿暗夜、暖金锥光、`WELCOME TO THE SECRET GARDEN` 眉题、疏排「欢迎进入」、宋体「李淼的<em>秘密花园</em>」、中文「点击，走进花园」按钮；删掉 DotGothic16 / Silkscreen 及其 OFL 文件。不动 JS 的 1 秒爆发与 220 朵整花，因此 `readyElapsed=.96`、FLOATER_MAX=220 保留；白雏菊 60% 权重按用户早先明确要求保留；canvas 的 `title` 属性仍保持删除，不再出现白色提示。
+- 验证：heading `欢迎进入 李淼的秘密花园`、aria-label、eyebrow、button 文案均回到旧版；宋体 / Host 字族正确；`.hero__hi` 不存在，无 `.michi-mark`，canvas 无 title；1440×900 与 390×844 无溢出；点击后 `is-entered`、hero hidden；计时 0.96s 323/323 + 220/220；console 0 异常。
+- 分支事实：到本次回复前，`origin/main` 仍为 `1829e81`（绿色 ZCOOL「Hi」版）；本地在它之上有 `22772b0`、`0124880`、`94ddd49`。前次推送因用户拒绝 escalation 未执行；最新 `94ddd49` 只在本地，待允许后推送。
