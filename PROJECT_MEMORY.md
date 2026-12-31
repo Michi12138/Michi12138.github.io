@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
 最后核对：2027-01-01（Asia/Shanghai，小书互动增强版）
-最新首页提交：`27ae98e`（本地，待推送/验收；`982e50d` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最新首页提交：`27ae98e`（已上线，待验收；`982e50d` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -13,7 +13,7 @@
 
 - **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**个人小书互动增强版（commit `27ae98e`，待验收）**：`index.html` 的宋体「你好，我是李淼。」＋ Daria 的 `scroll to step inside` 字图按钮进入 `book.html`；图1式书页、三章简历内容（个人介绍／项目和实习经历／个人技能和优势）→ Contact me 与真雏菊许愿瓶；v3 小人现在就在标题下方、拿着眼镜、自动/点击打招呼；目录三行是真雏菊图标，点击时文字变成雏菊再进入章节；继续向下滚/触屏上滑会在页尾接下一章，支持滚轮/触摸连续延伸。详见下一条。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（本地最新 `27ae98e`，待推送；现线上 `982e50d`）
+  - 首页：<https://michi12138.github.io/>（最新 `27ae98e`，已上线）
   - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`，已上线）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
@@ -80,7 +80,7 @@
   - 文案瘦身：全站 `好奇` = 0；首页去掉 eyebrow/tagline；书页移除 `.book-lead`、`.chapter-panels` 总结、`.leaf__foot`、`.portrait-side`、footer「点开一页…」；三章标题改为干净的「个人介绍」「项目和实习经历」「个人技能和优势」，删 kicker/lead、`.chapter-tags`；Contact 删 kicker/lead/note 与瓶 caption 第二句；advantages 改成有数据支撑的「落地力／拆解力／表达力」，不再用空泛句。
   - 连续动态：`book.js` 在 wheel 到页尾继续向下 / 页首向上时用累加阈值 95 与 900ms cooldown 转到下一/上一章（`show(...,{historyMode:'push'})`），touchend 有上/下越界延续；`book-flight` 转场层每次生成 13（手机7）张真实雏菊从镜头深处飞过（WAAPI/CSS 动画）；daisy field 的每张图有 `data-speed`，scroll 时 `image.style.translate` 做多层深度视差；首次进场后自动问候、点击目录 bloom、卡片 pointer 跟随高光 (`--mx/--my`)、工作卡 hover 上浮、skill-card hover、许愿瓶 pointer 倾斜 (`--tilt-x/y`)、focus heading 不再出现大 outline。
   - 验证（Edge headless, 1440×900）：cover 小人在标题下 gap 11，`.book-height` 508；greet class 触发时 `hi` 气泡 rect `[821,424,62,33]`、opacity1（截图需手动 seek 动画因为 headless 时间不动）；点 #tab-about 后 150ms is-blooming true、label color transparent、flight 13；状态等待正确进入 about，标题「个人介绍」；从 about 页尾 wheel 4×120 自动到 work，再 skills→contact；card glow mx=70.1% / my=54.8%，parallax translate 0px -18.4px，bottle tilt x=.72/y=1.28 deg；回 cover 后 is-blooming 全清除、label颜色恢复；console 0。320/390 布局待再查（上轮 390 无横向溢出，这次新增 little-michi 后 390 时书页高 1141）。
-  - 尚未推送：`27ae98e` 只在本地（origin 仍 `a373bc6`）。
+  - 已推送并线上验证：`origin/main` 到 `87c0a2f`（代码 `27ae98e`）；`book.html`/`book.js`/`book.css`/`daisy-cursor.png` 均 200，线上 book.js 含 `launchDaisyFlight`/`is-blooming`/`wheelTotal`；线上 headless 首页→book→about 状态正确，home 的旧 eyebrow/tagline 仅是残留 CSS、HTML 无节点。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
 
