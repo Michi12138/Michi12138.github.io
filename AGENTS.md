@@ -17,7 +17,7 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
 - 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
-- 当前首页：<https://michi12138.github.io/>（本地最新 `94ddd49`：回归墨绿宋体欢迎版「欢迎进入／李淼的秘密花园」+ 1 秒全开/220 花腾空 + 中文「点击，走进花园」按钮；无像素字、无框、无 logo；线上仍旧版，待推送）
+- 当前首页：<https://michi12138.github.io/>（最新 `94ddd49`，已上线：回归墨绿宋体欢迎版「欢迎进入／李淼的秘密花园」+ 1 秒全开/220 花腾空 + 中文「点击，走进花园」按钮；无像素字、无框、无 logo）
 
 ## 关键目录
 
