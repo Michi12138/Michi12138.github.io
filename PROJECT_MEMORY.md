@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2027-01-01（Asia/Shanghai，回归墨绿宋体欢迎版）
-最新首页提交：`94ddd49`（已上线；`22772b0`/`2b23fa9` 已被取代）；最新背景提交：`2039920`；最新角色提交：`95690df`。
+最后核对：2027-01-01（Asia/Shanghai，个人小书五章旅程）
+最新首页提交：`982e50d`（本地，待推送/验收；`94ddd49` 是上一版）；最新背景提交：`2039920`；最新角色提交：`95690df`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -11,9 +11,10 @@
 
 > 这一节取代下方 2026-12-31 第 5 部分的旧「当前快照」「下一步边界」「待确认」；旧内容保留作历史。
 
-- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已经用户认可（「好的，记住这个网页现在」）。**首页首屏已上线，按用户要求回到墨绿＋宋体欢迎版（commit `94ddd49`）**：暗夜墨绿花园、`WELCOME TO THE SECRET GARDEN` 眉题、疏排「欢迎进入」、宋体大字「李淼的秘密花园」、中文按钮「点击，走进花园」——没有像素字、没有暖橘底、没有框/logo。保留 1 秒内 323 朵全开 + 220 朵整花腾空、无白色 title 提示、白雏菊约 60%。旧「雏菊书页」WIP 在 `git stash@{0}`。
+- **当前阶段（2027-01-01 最新）**：角色造型 v3 已验收；2.5D 可动试演被用户说「像一个纸片」，图生视频方案被拒（「那我不要跑的了」），**不再推进角色跑步/视频生成**。写实小雏菊背景已认可。**新个人小书旅程（commit `982e50d`，待验收）**：`index.html` 的标题换成图1的宋体字「你好，我是李淼。」（砖红斜体名字）＋ tagline；底部是 Daria 的 `scroll to step inside` 字图按钮；点击进入 `book.html`。`book.html` 首先是一张图1式书页（左肖像／右书），点目录三项进入「个人介绍」「项目和实习经历」「个人技能和优势」，最后是 Contact me 与装满真雏菊的许愿瓶。参考 Daria 的深度转场与星星→结尾瓶子的叙事，但**全部星星换成真实雏菊**；3D 小人用已保存的 v3 透明图。详见下一条。
 - **线上入口**：
-  - 首页：<https://michi12138.github.io/>（最新 `94ddd49`，已上线；旧「雏菊书页」WIP 在 stash）
+  - 首页：<https://michi12138.github.io/>（本地最新 `982e50d`，待推送；现线上是 `94ddd49`）
+  - 小书入口：<https://michi12138.github.io/book.html>（同上；`#about` `#work` `#skills` `#contact`）
   - 角色试演：<https://michi12138.github.io/character-lab.html>（commit `95690df`，Pages built 后实测 HTTP 200）
 - **角色已确认**（用户 2027-01-01 对 v3 说「可以的。」）：
   - 原型是用户照片（`assets/images/michi-portrait.jpg`，2485×1687）：长棕发中分、白底黑碎花泡泡袖上衣、银项链、黑框眼镜。
@@ -55,13 +56,23 @@
   - 白雏菊权重：`PALETTE_WEIGHTS` 三列 `ivory` 从 0.06–0.18 提到 0.60–0.62（约 60% 白色），其余 7 色保留少量。
   - 手机修复：`.hero__iam` 描边 min 2.5px→1.2px、Hi 描边 min5→3.5px（小屏的 DotGothic 像素笔画不被描边吞掉）；桌面仍 3.5 / 10px 左右。
   - 验证：1 秒时序数据不变（0.96s 323/323 + 220/220）；两行 font-family 均为 DotGothic16，border none / bg transparent / padding 0；无 `.michi-mark`、无 canvas title、旧欢迎文案不存在；1440×900 与 390×844 无滚动；按钮点击后 `is-entered`、hero hidden；console 0 异常。
-- **首页首屏最新版（2027-01-01，commit `94ddd49`，已上线，待验收）**：
+- **上一版首页首屏（2027-01-01，commit `94ddd49`，已被 `982e50d` 顶替）**：
   - 用户反馈：「我不要这种像素字体。你越改越丑了，还是之前那个墨绿色的吧。回归之前那个没用像素字体欢迎进入李淼秘密花园的那样吧。」
   - 视觉从 `e9167ef` 原样取回：墨绿暗夜渐变、暖金锥光、`WELCOME TO THE SECRET GARDEN` 眉题（两侧细线）、疏排「欢迎进入」、宋体大字「李淼的<em>秘密花园</em>」、中文按钮「点击，走进花园」（Host Grotesk 小字 + Daria 胶囊）。
   - 保留：1 秒爆发（`readyElapsed=.96`、220 朵整花）、白雏菊约 60%（用户之前明确要求更多白雏菊，未撤）、点击进入、无 canvas title、无 logo、无文字框。
   - 撤掉：暖浅橘底色与棕色描边；DotGothic16 / Silkscreen 字体文件和 OFL；`Hi／我是李淼。` 标题；英文按钮；深棕/紫等新色。
   - 验证：`.hero__title` 764×145、heading `欢迎进入 李淼的秘密花园`、aria-label `欢迎进入李淼的秘密花园`、eyebrow `WELCOME TO THE SECRET GARDEN`、button `点击，走进花园`；字族 Songti SC / Host Grotesk；`hero__hi` 不存在、无 michi-mark、canvas 无 title；1440×900 与 390×844 无溢出；点击后 `is-entered`、hero hidden；console 0 异常；1 秒时序同前。
-- **下一步**：等用户看已上线的墨绿宋体欢迎版并反馈；角色跑步不再继续，旧书页 WIP 继续 stash。
+- **个人小书五章旅程（2027-01-01，commit `982e50d`，待验收）**：
+  - 用户一次给出两份视觉图＋简历：图1旧「书页」（肖像＋打开的小书、标题「你好，我是Michi。」）、图2「LITTLE MICHI · V3」；要求把首页标题用图1字体写「你好，我是李淼。」、按钮用 Daria 的英文、点击后进入图1；照片与书要自然衔接；v3 小人；读简历并分三章（个人介绍／项目和实习经历／个人技能和优势），最后一页 Contact me；「它网站是星星，用真实小雏菊」「许愿瓶里装的也是花」。
+  - 文件：`index.html`（首页）、`book.html`（书页＋四章）、`assets/css/book.css`（旧 stash 书页基础＋新章节样式）、`assets/js/book.js`（转场/进度/雏菊/小人/复制）、`assets/images/michi-portrait.jpg`（从 stash 取回）、`assets/book/scroll-to-step-inside-pixel.svg`（Daria 按钮字图，Silkscreen OFL 许可）、`DARIA_STUDIO_NOTES.md`（参考站详细记录）。
+  - 首页：标题宋体（`--font-serif`）`你好，／我是李淼。`＋砖红斜体 `李淼`；eyebrow `A little book about me`；tagline「把好奇心，做成看得见的东西。」；按钮 192×44 内 140px 的英文 SVG（alt `scroll to step inside`）；点击 760ms 淡出后进入 `book.html`（reduced-motion 120ms）。原 1 秒爆发、白雏菊约 60%、无 canvas title 仍保留。
+  - 书页：从 `stash@{0}` 的旧 WIP 取下排版（照片左栏、打开的书、目录 3 项、SVG 雏菊、纸纹、字标）。照片右侧用 `mask-image` 从实到透明过渡到纸面（移动端改为向下过渡）；旧自绘 3D 小人换成 `michi-pixar-v3-cutout.webp`，放在目录上方（`book.js` 定位，高 96px 左右，跟随 tab hover/focus）。标题 `你好，<br>我是<em>李淼</em>。`，目录项改成 `a[data-go]` 真导航。
+  - 章节内容忠实于简历（pypdf 读取，坐标确认归属）：01 教育（东北林业大学数据科学与大数据 2023.09–2027.07，双一流/211、主修）+ 校园（校团委青年媒体中心 2024.06–2026.03，18 场、50+、−25%、12,000+ 照片、112 短视频、216 图文、+40%）+ 奖项/语言；02 四段（大创课堂多模态 2024.11–2026.05 / 物流设计大赛 2025.04–09 / 海康实时数仓 2026.06–07 / RAG 2026.08–10，均带简历里的数字）；03 技能 4 组＋优势 3 条；04 Contact me：邮箱 `3395838377@qq.com` 与 GitHub `Michi12138`，COPY 可复制、OPEN 去 GitHub。**未公开电话等其它信息**，等用户之后说。
+  - Daria 参考：`DARIA_STUDIO_NOTES.md` 记下站点 HTML/CSS/JS 的结构、文案、`STOPS=[0,1.22,2.35,3.48,5.15]`、`sceneDepth` 缩放公式、星星许愿瓶、Silkscreen/Georgia/系统字体等；我们只借叙事和深度感，不复制其图片/签名。
+  - 动效：`book.js` 用 WAAPI 做「旧页放大淡出、新页从 -860px 深处放大进入」（390/780ms，覆盖 1600px），并加 520/920ms 的 timer fallback（避免 background throttling 卡住）；`data-view` 四章 + cover；目录/下一章/返回链接统一 `data-go`；`history.pushState` + `popstate`；Esc 回目录。章节有 13 张真实雏菊 PNG（68% 是 ivory，尺寸/位置/透明度/漂移随机）、`data-reveal` 滚动显现、sticky 章节条与滚动进度线。Contact 的玻璃瓶用 clipPath 内嵌 14 张真实雏菊图（含白/黄/粉/紫/蓝），有玻璃高光与轻微浮动。
+  - 验证：端到端（Edge headless）首页点击 → cover → about → work → skills → contact，`window.__bookJourney.state().current`/hash 都正确；各章 reveal 出现（about 4/4）；1440×900 无横向溢出，about 内容高 1183、work 1515、skills 1392、contact 900；390×844 无横向溢出（work 2180、skills 1989、contact 1122）；返回技能页、Esc 回封面、深链 `book.html#work` 都正确；`prefers-reduced-motion` 时雏菊动画 none、内容直接显示、返回即时；真实鼠标点 COPY 变 COPIED 并 announcer 说“邮箱地址已复制”；console 0 异常。hover 仅把 v3 小人移到对应目录项。
+  - 已知待用户确认：Contact 页目前是先用简历的邮箱＋GitHub 的轻量版，电话/微信等没有放；书页标题用“李淼”还是“Michi”、小书的字体/背景等都需要再看。**不要擅自把他们的站点资产当自有设计**。
+- **下一步**：把 `982e50d` 推到线上并核对 `book.html` 与资源；等用户看这一版（首页字／书页／三章／瓶子）再继续迭代 Contact。
 
 ## 2026-12-31 第 5 部分快照（旧，已失效）
 
@@ -330,3 +341,13 @@
 - 处理：把 `index.html` 的 body/hero/按钮 CSS 和 hero HTML 从 `e9167ef` 原样取回——墨绿暗夜、暖金锥光、`WELCOME TO THE SECRET GARDEN` 眉题、疏排「欢迎进入」、宋体「李淼的<em>秘密花园</em>」、中文「点击，走进花园」按钮；删掉 DotGothic16 / Silkscreen 及其 OFL 文件。不动 JS 的 1 秒爆发与 220 朵整花，因此 `readyElapsed=.96`、FLOATER_MAX=220 保留；白雏菊 60% 权重按用户早先明确要求保留；canvas 的 `title` 属性仍保持删除，不再出现白色提示。
 - 验证：heading `欢迎进入 李淼的秘密花园`、aria-label、eyebrow、button 文案均回到旧版；宋体 / Host 字族正确；`.hero__hi` 不存在，无 `.michi-mark`，canvas 无 title；1440×900 与 390×844 无溢出；点击后 `is-entered`、hero hidden；计时 0.96s 323/323 + 220/220；console 0 异常。
 - 分支事实：前次推送因用户拒绝 escalation 未执行；后续已成功 `git push`，`origin/main` 到 `831ee9e`，包含 `22772b0`、`0124880`、`94ddd49` 和本记录提交。线上 HTML 已确认 `hero__welcome` / `hero__name` / 欢迎文案 / 中文按钮存在，`hero__hi` / DotGothic16 / Silkscreen / 暖橘色值不存在。
+
+### 2027-01-01 · 个人小书五章旅程 — commit `982e50d`
+
+- 用户给图1（旧 WIP 书页：肖像＋打开的小书，标题「你好，我是Michi。」）、图2（LITTLE MICHI · V3）和 `~/Desktop/简历-李淼-AI产品.pdf`；要求：首页标题换图1字体写「你好，我是李淼。」、底部用 Daria 网站英文、点击进入图1；照片与书自然衔接；v3 小人；「牢牢记住」Daria；目录 → 个人介绍／项目和实习经历／个人技能和优势 → Contact me；星星换真实雏菊，许愿瓶里也装花。
+- 复用了 `stash@{0}` 旧书页 WIP：`index.html`（旧 WIP）→ 改成 `book.html`；`assets/css/main.css` → `assets/css/book.css`；`assets/images/michi-portrait.jpg` 从 stash 第三父取回；旧 three.js runner 不入新页，替换为 `assets/character/michi-pixar-v3-cutout.webp`。
+- 新文件：`book.html`（书页 + 4 章 section）、`assets/css/book.css`（旧书样式 + 新章节/雏菊/瓶/转场样式）、`assets/js/book.js`（view state、WAAPI 深度转场 + timer fallback、hash/history、Esc、滚动进度、IntersectionObserver reveal、真雏菊 field、v3 定位、复制邮箱）、`DARIA_STUDIO_NOTES.md`（Daria 参考站结构、文案、字体、深度函数、STOPS、许愿瓶记录）。
+- 书页改动：`你好，<br>我是 <em>李淼</em>。`；目录项变 `a[data-go]`；照片右缘渐变遮罩（手机改向下）；v3 在目录上方；标题字体仍是旧书的宋体＋斜体名字；布局沿用旧 WIP（图1）。
+- 章节内容：来自简历，pypdf 坐标确认 `项目与实习经历` 下 4 段（大创课堂多模态／物流设计大赛／海康实习／RAG），校园经历只有新媒体部长。三章分别含教育/校园/奖项、四张项目卡＋指标、技能 4 组＋优势 3 条。Contact 用邮箱、GitHub、COPY；电话等未公开，等用户再定。
+- 动效：Daria 式“旧页放大淡出 → 新页从 -860 深度放大进入”；WAAPI 390/780ms + 520/920ms fallback 以免 headless/后台 `.finished` 暂停；`data-view` 状态以 `window.__bookJourney.state()` 为准；章节有 13 张真实雏菊 (mostly ivory)、data-reveal 渐显、sticky 章节条进度线；Contact 瓶用 clipPath 装 14 张 daisy PNG，玻璃高光+轻浮动。
+- 验证：首页点击进 book、cover→about→work→skills→contact 的 `state().current`/hash 正确；about reveal 4/4；1440×900 与 390×844 无横向溢出；返回 skills、Esc 回 cover、深链 #work 正确；reduced-motion 无动画直接显示；真实鼠标 COPY → COPIED；console 0 异常。测试中遇到过 `view-status` 缺少 `.sr-only`、`.contact-copy` 同名冲突、headless `.finished` 慢，均已修/用状态等待验证。

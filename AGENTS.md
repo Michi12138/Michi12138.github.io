@@ -17,13 +17,15 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
 - 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
-- 当前首页：<https://michi12138.github.io/>（最新 `94ddd49`，已上线：回归墨绿宋体欢迎版「欢迎进入／李淼的秘密花园」+ 1 秒全开/220 花腾空 + 中文「点击，走进花园」按钮；无像素字、无框、无 logo）
+- 当前首页/个人小书：<https://michi12138.github.io/>（本地待推 `982e50d`：图1字体「你好，我是李淼。」＋ Daria 英文 `scroll to step inside` 按钮 → <https://michi12138.github.io/book.html>：书页目录 → 个人介绍／项目和实习经历／个人技能和优势 → Contact me＋雏菊许愿瓶；详见 PROJECT_MEMORY 与 DARIA_STUDIO_NOTES.md）
 
 ## 关键目录
 
 | 路径 | 用途 |
 | --- | --- |
-| `index.html` | 首页最新版（`94ddd49`）：墨绿暗夜 + 60% 白雏菊 + 宋体「欢迎进入／李淼的秘密花园」+ 1 秒爆发 + 中文按钮；无像素字、无框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
+| `index.html` | 首页最新版（`982e50d`）：墨绿暗夜 + 60% 白雏菊 + 图1字体「你好，我是李淼。」+ tagline + Daria 英文按钮；点击进 `book.html`；无像素字、无框、无左上 logo、无白提示；旧书页 WIP 在 `git stash@{0}` |
+| `book.html` | 新版个人小书（`982e50d`）：图1式书页（肖像＋打开的小书／目录）→ `#about` `#work` `#skills` `#contact`；`assets/js/book.js` + `assets/css/book.css` 做深度转场、真雏菊、v3 小人、许愿瓶 |
+| `DARIA_STUDIO_NOTES.md` | Daria Studio 参考站的结构/文案/星瓶/字体/滚动静止点笔记；只参考不复制资产 |
 | `character-lab.html` | 已上线的 2.5D 小人试演页（`95690df`）；用户反馈像纸片，跑动已暂停，不再迭代 |
 | `daisy-background.html` | 小雏菊背景最新版（`2039920`）：暖光束、写实彩色雏菊慢开满、整朵花上浮、点小花停住；无可见文字；未并入首页 |
 | `assets/daisy-garden/` | 8 张 512×512 写实透明雏菊花头 + 原始素材表/README（qwen-image-3.0 生成） |
