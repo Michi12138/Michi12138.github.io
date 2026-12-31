@@ -16,7 +16,7 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 - 已下载两个参考方向：内嵌悬停显现、空间深度滚动。两者都还不是已确认的产品需求。
 - 已安装两个用户指定的 skill：`oil-motion`（网页交互动画）、`ian-xiaohei-illustrations`（中文正文配图），尚未运行；细节见 `PROJECT_MEMORY.md`。
 - 角色试演：<https://michi12138.github.io/character-lab.html>（提交 `95690df`；用户说像纸片，已暂停角色跑步/视频生成，不再迭代）
-- 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（commit `9b6a4a5`，待验收，**尚未并入首页**）
+- 小雏菊背景预览：<https://michi12138.github.io/daisy-background.html>（最新 commit `2039920`，写实花＋光束＋整朵花上浮、无可见文字；待验收，**尚未并入首页**）
 
 ## 关键目录
 
@@ -24,7 +24,8 @@ Michi 的个人网站，使用 GitHub Pages 发布。用户已授权连接 GitHu
 | --- | --- |
 | `index.html` | 首页；线上仍是 `4373bd7` 的占位页；本地有未提交的雏菊书页 WIP，**不要误推** |
 | `character-lab.html` | 已上线的 2.5D 小人试演页（`95690df`）；用户反馈像纸片，跑动已暂停，不再迭代 |
-| `daisy-background.html` | 已上线的小雏菊背景预览（`9b6a4a5`）：满页飘动、点花瓣停住、底部暖色雏菊田；未并入首页 |
+| `daisy-background.html` | 小雏菊背景最新版（`2039920`）：暖光束、写实彩色雏菊慢开满、整朵花上浮、点小花停住；无可见文字；未并入首页 |
+| `assets/daisy-garden/` | 8 张 512×512 写实透明雏菊花头 + 原始素材表/README（qwen-image-3.0 生成） |
 | `assets/character/` | v3 已确认角色设定稿、透明抠图、网页 WebP；v1/v2 为非最终试稿 |
 | `README.md` | 项目简介与网站地址 |
 | `AGENTS.md` | 本文件，agent 入口 |
