@@ -423,7 +423,7 @@
         </div>
 
         <figure class="wish-bottle">
-          <svg viewBox="0 0 460 660" class="bottle-svg" role="img" aria-label="一只装满白色与浅色小雏菊的透明许愿瓶">
+          <svg viewBox="0 0 460 660" class="bottle-svg" role="group" aria-label="一只装满浅色小雏菊的透明许愿瓶。瓶塞可以点击，让雏菊满溢出来。">
 
             <defs>
               <clipPath id="wish-bottle-clip">
@@ -466,10 +466,15 @@
               <path d="M103 326C84 402 88 485 112 532" fill="none" stroke="#fffdf5" stroke-width="11" stroke-linecap="round" opacity=".62"/>
               <path d="M126 235C112 255 102 277 96 298" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="round" opacity=".72"/>
               <ellipse cx="230" cy="68" rx="67" ry="15" fill="#eff3df" fill-opacity=".58" stroke="#78947d" stroke-width="4"/>
-              <rect x="181" y="23" width="98" height="56" rx="18" fill="#d4aa72" stroke="#a47e53" stroke-width="3"/>
-              <path d="M188 40C210 29 250 29 272 40" fill="none" stroke="#f0d4a6" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+              <g class="bottle-cork" id="bottle-cork" role="button" tabindex="0" aria-label="点击瓶塞，让雏菊满溢出来">
+                <rect class="bottle-cork__cap" x="181" y="23" width="98" height="56" rx="18" fill="#d4aa72" stroke="#a47e53" stroke-width="3"/>
+                <path d="M188 40C210 29 250 29 272 40" fill="none" stroke="#f0d4a6" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+                <rect class="bottle-cork__hit" x="160" y="12" width="140" height="85" fill="transparent" aria-hidden="true"/>
+              </g>
             </g>
           </svg>
+          <div class="wish-bloom" id="wish-bloom" aria-hidden="true"></div>
+          <span class="sr-only" id="wish-status" role="status" aria-live="polite"></span>
           <figcaption><span>Wish bottle</span></figcaption>
         </figure>
       </div>

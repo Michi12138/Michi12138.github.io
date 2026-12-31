@@ -1996,3 +1996,70 @@ body[data-view="skills"] *,
 body[data-view="contact"] * {
   cursor: url("../book/daisy-cursor.png") 15 15, auto;
 }
+
+/* ==================================================================
+   Wish-bottle surprise: click the cork, let the daisies spill over.
+   ================================================================== */
+.wish-bottle { position: relative; }
+.bottle-cork {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.bottle-cork:hover .bottle-cork__cap {
+  filter: drop-shadow(0 0 5px rgba(244, 210, 154, .8)) brightness(1.04);
+}
+.bottle-cork:focus-visible .bottle-cork__cap { stroke: var(--terracotta); stroke-width: 5; }
+.bottle-cork.is-popped { animation: bottle-cork-pop .95s var(--ease-out) both; }
+@keyframes bottle-cork-pop {
+  0% { transform: translateY(0) rotate(0deg); }
+  16% { transform: translateY(-18px) rotate(-9deg); }
+  35% { transform: translateY(-24px) rotate(8deg); }
+  54% { transform: translateY(2px) rotate(-4deg); }
+  72% { transform: translateY(-5px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.wish-bloom {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.wish-bloom__daisy {
+  position: absolute;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 5px 5px rgba(35, 53, 39, .22));
+  will-change: transform, opacity;
+  animation: wish-bloom-spill var(--dur, 2.4s) cubic-bezier(.2, .78, .26, 1) var(--delay, 0s) both;
+}
+@keyframes wish-bloom-spill {
+  0% { opacity: 0; transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(.18); }
+  10% { opacity: 1; }
+  50% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx) * .62), calc(-50% + var(--dy) * .8)) rotate(calc(var(--rot) * .55)) scale(1);
+  }
+  80% {
+    opacity: .95;
+    transform: translate(calc(-50% + var(--dx) * .9), calc(-50% + var(--dy) * .98)) rotate(calc(var(--rot) * .85)) scale(var(--end-scale, 1));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(calc(var(--end-scale, 1) * .92));
+  }
+}
+.wish-bloom__daisy.is-still {
+  animation: none !important;
+  opacity: 1;
+  transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(var(--end-scale, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottle-cork.is-popped { animation: none; }
+}

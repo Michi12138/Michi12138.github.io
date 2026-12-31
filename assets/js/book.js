@@ -102,6 +102,7 @@
   function show(name, { historyMode = "push", animate = true, focus = true } = {}) {
     if (!views.has(name)) return;
     if (evidenceTriggerEl) closeEvidence({ restoreFocus: false });
+    clearWishBloom();
     if (name === current) {
       if (historyMode === "replace") {
         history.replaceState({ view: name }, "", name === "cover" ? location.pathname : "#" + name);
@@ -390,6 +391,113 @@
     }
   }
   setupPointerMotion();
+
+  // ----- Wish-bottle surprise: clicking the cork spills real daisies --------
+  const wishBottle = doc.querySelector(".wish-bottle");
+  const bottleCork = doc.getElementById("bottle-cork");
+  const wishBloom = doc.getElementById("wish-bloom");
+  const wishStatus = doc.getElementById("wish-status");
+  const wishCounter = (min, max) => min + Math.random() * (max - min);
+  const wishDaisySources = [...doc.querySelectorAll(".bottle-flow image")]
+    .map((image) => image.getAttribute("href"))
+    .filter(Boolean);
+  let wishBloomTimer = 0;
+  let bottleCorkTimer = 0;
+
+  function clearWishBloom() {
+    window.clearTimeout(wishBloomTimer);
+    window.clearTimeout(bottleCorkTimer);
+    if (wishBloom) wishBloom.replaceChildren();
+    if (wishStatus) wishStatus.textContent = "";
+    if (bottleCork) bottleCork.classList.remove("is-popped");
+  }
+
+  function spillWishBloom() {
+    if (!wishBottle || !wishBloom || !wishDaisySources.length) return;
+    clearWishBloom();
+    if (bottleCork) {
+      bottleCork.classList.add("is-popped");
+      bottleCorkTimer = window.setTimeout(() => bottleCork.classList.remove("is-popped"), 1000);
+    }
+
+    const layerRect = wishBloom.getBoundingClientRect();
+    const svgRect = wishBottle.querySelector(".bottle-svg").getBoundingClientRect();
+    const mouthViewportX = svgRect.left + svgRect.width * 0.5;
+    const mouthViewportY = svgRect.top + svgRect.height * (68 / 660);
+    const mouthX = mouthViewportX - layerRect.left;
+    const mouthY = mouthViewportY - layerRect.top;
+    const dxLimit = Math.max(70, Math.min(svgRect.width * 0.5, Math.min(mouthViewportX - 56, window.innerWidth - mouthViewportX - 56)));
+    const upLimit = Math.max(30, Math.min(svgRect.height * 0.55, mouthViewportY - 56));
+    const downLimit = Math.max(24, Math.min(svgRect.height * 0.35, window.innerHeight - mouthViewportY - 56));
+    const reduced = reduceMotion.matches;
+    const count = reduced ? 8 : (window.innerWidth < 600 ? 18 : 26);
+    const sizeScale = Math.min(1, svgRect.width / 420);
+    const fragment = doc.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
+      const image = doc.createElement("img");
+      image.className = "wish-bloom__daisy" + (reduced ? " is-still" : "");
+      image.alt = "";
+      image.setAttribute("aria-hidden", "true");
+      image.draggable = false;
+      image.src = wishDaisySources[Math.floor(Math.random() * wishDaisySources.length)];
+
+      const angle = ((i + 0.5) / count * 2 - 1) * Math.PI * 0.58;
+      const horizontal = Math.sin(angle);
+      const upward = Math.cos(angle);
+      let dx;
+      let dy;
+      let sizeFactor;
+      if (i % 5 === 4) {
+        // A few blossoms slip over the rim and spill down the bottle's shoulders.
+        dx = (horizontal >= 0 ? 1 : -1) * dxLimit * wishCounter(0.56, 1);
+        dy = downLimit * wishCounter(0.12, 0.72);
+        sizeFactor = wishCounter(0.72, 1.03);
+      } else if (i % 5 === 3) {
+        // Small flowers cling to the lip.
+        dx = horizontal * dxLimit * wishCounter(0.18, 0.42);
+        dy = -upLimit * wishCounter(0.1, 0.38);
+        sizeFactor = wishCounter(0.55, 0.78);
+      } else {
+        // The main fan spills upward from the mouth.
+        dx = horizontal * dxLimit * wishCounter(0.45, 0.98);
+        dy = -upward * upLimit * wishCounter(0.45, 0.98);
+        sizeFactor = wishCounter(0.72, 1);
+      }
+      if (reduced) {
+        dx *= 0.74;
+        dy = Math.min(dy, -upLimit * 0.24);
+      }
+
+      const size = Math.max(22, Math.round(wishCounter(36, 76) * sizeFactor * sizeScale));
+      image.style.width = size + "px";
+      image.style.left = mouthX + "px";
+      image.style.top = mouthY + "px";
+      image.style.setProperty("--dx", dx.toFixed(1) + "px");
+      image.style.setProperty("--dy", dy.toFixed(1) + "px");
+      image.style.setProperty("--rot", wishCounter(-140, 140).toFixed(0) + "deg");
+      image.style.setProperty("--end-scale", wishCounter(0.86, 1.07).toFixed(2));
+      image.style.setProperty("--dur", (reduced ? 0 : wishCounter(1.85, 2.65)).toFixed(2) + "s");
+      image.style.setProperty("--delay", (reduced ? 0 : wishCounter(0, 0.14)).toFixed(2) + "s");
+      fragment.appendChild(image);
+    }
+
+    wishBloom.replaceChildren(fragment);
+    if (wishStatus) wishStatus.textContent = "瓶塞打开了，雏菊满溢出来。";
+    wishBloomTimer = window.setTimeout(() => {
+      wishBloom.replaceChildren();
+      if (wishStatus) wishStatus.textContent = "";
+    }, reduced ? 1700 : 2900);
+  }
+
+  if (bottleCork) {
+    bottleCork.addEventListener("click", spillWishBloom);
+    bottleCork.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      spillWishBloom();
+    });
+  }
 
   // ----- Inline evidence cards (a local popover above the clicked words) -----
   const evidenceData = {
