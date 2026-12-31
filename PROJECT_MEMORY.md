@@ -1,7 +1,7 @@
 # PROJECT_MEMORY.md — Michi 的个人网站
 
-最后核对：2026-12-31（Asia/Shanghai）
-本次整理基于基线提交：`e9e3ba9`；本轮第一次整理提交为 `60da115`，其后的小修正见 `git log`。
+最后核对：2026-12-31（Asia/Shanghai，本轮 skill 安装）
+本轮（第 5 部分）更新前 HEAD：`30b5645`；上一轮记忆整理基线 `e9e3ba9`，整理提交 `60da115`、`30b5645`。
 
 状态用语：**用户已确认**（用户明确说过或实际执行）、**AI 建议（未确认）**、**已制作·待验收**、**待确认**、**已失效**、**已验证的事实**（有命令/API 证据的事实，不等于用户决定）。
 
@@ -20,20 +20,21 @@
   - `references/InlineHoverReveals/`：16 种内嵌悬停显现（3.1 MB）。
   - `references/DepthScrollEffects/`：12 种空间深度滚动（6.5 MB）。
   - `references/threejs-docs-llms.txt`：three.js 官方 LLM 指南。
-- **已安装 skills**：`~/.dsh/skills/` 下共 20 个相关 skill（8 个 GSAP + `lenis` + `webgpu-threejs-tsl` + 10 个 three.js 主题）。
+- **已安装 skills**：`~/.dsh/skills/` 下共 22 个相关 skill（8 个 GSAP + `lenis` + `webgpu-threejs-tsl` + 10 个 three.js 主题 + `oil-motion` + `ian-xiaohei-illustrations`）。
 - **当前未定**：真实内容、视觉方向、先做内嵌悬停还是空间深度滚动、做哪一种具体效果。
-- **本轮范围（用户已确认）**：只整理 `AGENTS.md` 和 `PROJECT_MEMORY.md`；**不修改产品代码、素材或部署配置**。
+- **本轮任务（用户已确认）**：下载并安装 `oil-motion`、`ian-xiaohei-illustrations` 两个 skill；不改网站代码、素材或部署配置。
 
-### 最近一次核对（2026-12-31，整理前）
+### 最近一次核对（2026-12-31，本轮更新前）
 
 | 核对项 | 结果 | 来源 |
 | --- | --- | --- |
-| 本地 Git | 分支 `main` 跟踪 `origin/main`，整理前 `git status` 干净；HEAD = `e9e3ba9` | `git status` / `git log` |
-| GitHub 远端 | `commits/main` 为 `e9e3ba9`，与本地一致 | GitHub API |
-| GitHub Pages | `status: built`；`build_type: legacy`；来源 `main` / `/`；最近构建提交 `e9e3ba9` | 已授权的 `gh api` |
+| 本地 Git | 本轮更新前 `main...origin/main`、`git status` 干净；HEAD = `30b5645` | `git status` / `git log` |
+| GitHub 远端 | `commits/main` 为 `30b5645`，与本地一致 | GitHub API |
+| GitHub Pages | `status: built`；`build_type: legacy`；来源 `main` / `/`；最近构建提交 `30b5645` | 已授权的 `gh api` |
 | 线上页面 | HTTP 200，2262 bytes，`<title>Michi · 个人网站</title>`，正文含占位文案「你好，我是 Michi」 | `curl` 实测 |
 | 参考目录 | 两个参考仓库都在本地；`git check-ignore` 命中 `.gitignore:2`，`git ls-files references` 为 0 | 本地命令 |
-| skills | `~/.dsh/skills/` 下 20 个相关目录存在；安装后已在 DSH 可用技能目录中看到 | 文件系统 / 会话技能目录 |
+| skills | 本轮安装后 `~/.dsh/skills/` 下相关目录 22 个；DSH 可用技能目录已出现 `oil-motion`、`ian-xiaohei-illustrations` | 文件系统 / 会话技能目录 |
+| 运行前提（未安装） | Python 3.14.10 可用；Node v22.14.0（`oil-motion` 凭据 UI 要求 22.18+）；Pillow、numpy、PyYAML 缺失；ffmpeg、ffprobe 缺失；会话工具目录无 `image_gen` | 2026-12-31 命令检查 |
 | GitHub 登录 | `gh auth status` 显示 `Michi12138`，凭据在 keyring，scopes: gist、read:org、repo、workflow | 已授权的 `gh` 查询 |
 
 ## 已确认决定及原因
@@ -43,9 +44,10 @@
 | D1 | 先接通 GitHub，开始做个人网站 | 用户最初请求「怎么连接上我的github，我要开始做个人网站」 | 用户消息，2026-12-31 | 用户已确认 |
 | D2 | GitHub 账号 `Michi12138` 已授权连接；用 `gh`（macOS keyring 存凭据）+ HTTPS 进行 Git 推送；本仓库提交身份为 `Michi12138 <374169052+Michi12138@users.noreply.github.com>` | 用户完成设备授权并回复「ok了」；随后 `gh auth status` 与 push 成功 | 用户回复 + 命令验证，2026-12-31 | 已验证 |
 | D3 | 网站仓库用 `Michi12138/Michi12138.github.io`（Public，`main`），由 GitHub Pages 发布 `main` 根目录 | `<username>.github.io` 是 AI 提议；用户随后实际创建了这个仓库（新建仓库页截图 + GitHub API 可见）；Pages 已上线 | 用户截图 + GitHub API，2026-12-31 | 用户执行并已验证 |
-| D4 | 建立两份跨对话记忆文件：短入口 `AGENTS.md` + `PROJECT_MEMORY.md`；每完成「一部分」建设就记录，避免后续对话混乱 | 用户两次明确要求；最新要求规定本轮结构、状态区分与审查方式 | 用户消息，2026-12-31 | 用户已确认；本轮执行 |
+| D4 | 建立两份跨对话记忆文件：短入口 `AGENTS.md` + `PROJECT_MEMORY.md`；每完成「一部分」建设就记录，避免后续对话混乱 | 用户两次明确要求；最新要求规定本轮结构、状态区分与审查方式 | 用户消息，2026-12-31 | 用户已确认；第 4 部分已执行 |
 | D5 | 下载 InlineHoverReveals、DepthScrollEffects 的参考代码与相关 skills，留待以后使用 | 用户分别提出「下载……skill 和代码」；只要求下载，尚未要求用到网站 | 用户消息，2026-12-31 | 用户已确认；已执行并核对 |
-| D6 | 本轮只整理两份记忆文档，不修改产品代码、素材或部署配置 | 用户本轮粘贴的明确要求 | 用户消息，2026-12-31 | 用户已确认；本轮遵守 |
+| D6 | 第 4 部分只整理两份记忆文档，不修改产品代码、素材或部署配置 | 用户当时粘贴的明确要求 | 用户消息，2026-12-31 | 用户已确认；已遵守（上一轮） |
+| D7 | 下载并安装 `oil-motion`、`ian-xiaohei-illustrations` 两个 skill，供以后用 | 用户给出两个仓库链接并说「帮我下载这两个里面的skill功能」 | 用户消息，2026-12-31 | 用户已确认；已安装并核对 |
 
 ## AI 建议 / 已制作待验收 / 待确认
 
@@ -55,7 +57,7 @@
 | 当前技术选型 | 单文件静态 HTML / CSS / JS，无构建步骤 | AI 的实现选择，尚未被用户确认为长期选型 | 待确认 |
 | 默认质量约定 | 响应式；键盘 focus / Escape / 触屏可用；`aria-describedby`；`prefers-reduced-motion`；动画用 transform / opacity | AI 起草并写入 `AGENTS.md` | AI 建议（未确认） |
 | 示例工作流 | 「本地验证 → commit → push → 追加记录」及具体 commit message 格式 | AI 起草，用户未逐条确认；用户已确认的是要按「部分」记录 | AI 建议（未确认） |
-| skills 具体选型 | 20 个相关 skill 的具体名单由 AI 按参考仓库技术栈挑选 | 用户要求下载，但未逐项审核名单 | 已安装，未逐项确认 |
+| skills 具体选型（原有） | 20 个参考技术 skill 的名单由 AI 按参考仓库技术栈挑选（不含本轮用户指定的两个） | 用户要求下载，但未逐项审核名单 | 已安装，未逐项确认 |
 | 未来效果选型 | 是否要做内嵌悬停 / 空间深度滚动，先做哪一种、选哪个 variation | 尚无用户选择 | 待确认 |
 | 真实网站内容 | 称呼、简介、栏目、联系方式、作品等 | 用户尚未提供 | 待确认 |
 | 视觉方向 | 极简 / 杂志感 / 复古 / 科技感等，或参考图 | 用户尚未提供 | 待确认 |
@@ -67,14 +69,17 @@
 | GitHub 连接 | 已验证 | `gh auth status` 成功；授权后实际 push 成功 |
 | 仓库与本地关联 | 已验证 | 日志式 clone；`origin` 指向仓库，分支跟踪 `origin/main` |
 | 占位首页 | 已制作·待验收 | `index.html`；提交 `6bc4844`；本地 HTTP 实测；用户未确认设计/文案 |
-| GitHub Pages | 已验证（2026-12-31） | 已认证 API：`built`、legacy、`main` / `/`；最近构建 `e9e3ba9`；线上 HTTP 200 |
+| GitHub Pages | 已验证（2026-12-31） | 已认证 API：`built`、legacy、`main` / `/`；最近构建 `30b5645`；线上 HTTP 200 |
 | `README.md` | 已制作 | 说明网站地址与入口；用户未明确审阅 |
 | InlineHoverReveals 参考 | 已下载，未使用、未验收 | 约 3.1 MB；16 种 variation；源码与 AGENTS 说明均在本地 |
 | DepthScrollEffects 参考 | 已下载，未使用、未验收 | 约 6.5 MB；12 种 variation；源码与 AGENTS 说明均在本地 |
-| 20 个相关 skills | 已安装，可被目录发现 | `~/.dsh/skills/`；安装后会话技能目录已刷新 |
+| 22 个相关 skills | 已安装，可被目录发现 | `~/.dsh/skills/`；本轮新增两个后会话技能目录已刷新 |
+| `oil-motion` | 已安装，未运行验证 | `~/.dsh/skills/oil-motion/`，86 files / 3.5 MB；依赖尚缺（见下） |
+| `ian-xiaohei-illustrations` | 已安装，未运行验证 | `~/.dsh/skills/ian-xiaohei-illustrations/`，23 files / 13 MB；需要可用的图像生成工具 |
 | 真实内容 / 视觉 / 交互 | 未开始 | 都待用户确认 |
 | 响应式、键盘、触屏、reduced-motion 验收 | 未进行 | 目前只有占位页，未做正式交互与可用性验收 |
-| 本轮记忆文档整理 | 已完成，待用户验收 | 重命名并重排 `AGENTS.md` / `PROJECT_MEMORY.md`（提交 `60da115`）；不改产品文件 |
+| 第 4 部分：记忆文档整理 | 已完成，待用户验收 | 重命名并重排 `AGENTS.md` / `PROJECT_MEMORY.md`（提交 `60da115`）；不改产品文件 |
+| 第 5 部分：本轮 skill 安装 | 已完成，待用户验收 | 安装两个用户指定的 skill；未改网站代码/素材/部署 |
 
 ## 参考资料与 skills 存档
 
@@ -95,6 +100,23 @@
 - 关键文件：`js/scene.js`、`js/demo.js`、`js/spring.js`、`js/corridor.js`、`js/view.js`、各效果的 `js/index*.js` 和 stage 文件；自带 `AGENTS.md` 有完整架构说明。
 - 另存：`references/threejs-docs-llms.txt`（three.js 官方 `docs/llms.txt` 的本地副本）。
 - 状态：仅存档，未用到本站。
+
+### 2026-12-31 新增：oil-motion（网页交互动画）
+
+- 来源：<https://github.com/oil-oil/oil-motion>；MIT；commit `e89f2344`（2026-12-05）。
+- 安装位置：`~/.dsh/skills/oil-motion/`（整个仓库，含 `SKILL.md`、`references/`、`scripts/`、`assets/` 等；86 个文件，3.5 MB）。
+- 用途：把 AI 生成或已有视频/序列帧做成随滚动、指针、拖动、触摸、设备方向、音频、数据或状态变化的网页动画。不用于纯 CSS / JS / SVG / Lottie / 实时 3D 能完成的界面过渡和微交互。
+- 运行前提：Python 3.10+、Pillow、numpy、PyYAML、ffmpeg、ffprobe；生成关键帧/视频默认通过 ZenMux（在本机 credential UI 配 Key，需 Node 22.18+）。
+- 2026-12-31 环境检查：Python 3.14.10；Node v22.14.0；Pillow / numpy / PyYAML 缺失；ffmpeg / ffprobe 缺失。**依赖本轮未安装，未运行验证。**
+- 状态：已安装，未用到网站。
+
+### 2026-12-31 新增：ian-xiaohei-illustrations（中文正文配图）
+
+- 来源：<https://github.com/helloianneo/ian-xiaohei-illustrations>；MIT；commit `0741fd1a`（2026-12-15）。
+- 安装位置：`~/.dsh/skills/ian-xiaohei-illustrations/`；按 README 只复制仓库里的同名 skill 子目录（含 references、assets/examples），另附根目录 LICENSE、NOTICE；23 个文件，13 MB。
+- 用途：为中文文章/帖子/博客/文档生成 16:9「小黑」风格正文配图；先给 shot list，再逐张生成；风格约束与 QA 在 references 中。
+- 依赖：SKILL.md 要求用内置 `image_gen` 逐张生成；当前 DSH 会话工具目录**没有名为 `image_gen` 的工具**，正式使用时需确认可用的图像生成工具映射。
+- 状态：已安装，未运行验证，未用到网站。
 
 ### 已安装的 skills（在 `~/.dsh/skills/`，不属于仓库）
 
@@ -118,9 +140,10 @@
 
 ## 下一步边界
 
-- **现在停在这里**：本轮仅整理两份文档。`index.html`、`README.md`、`references/`、`.gitignore`、依赖、GitHub 仓库设置、Pages 配置都不动。
+- **本轮停在这里**：已下载并安装两个 skill；不改网站代码、素材或部署，也未安装运行依赖。上一轮记忆文档整理已完成。
 - **需要用户先给方向**：真实内容（称呼、简介、栏目等）、视觉方向、先做内嵌悬停还是空间深度滚动，以及如果做，选哪种具体效果。
 - **不要把参考当已批准方案**：下载了 InlineHoverReveals / DepthScrollEffects 及 skills，只说明“以后可能用”，不代表用户已决定采用其技术栈、效果或设计。
+- **如果要用新 skill**：`oil-motion` 要先确认是否补齐依赖并做 smoke test；`ian-xiaohei-illustrations` 要先确认用哪个可用的生图工具，因为当前 DSH 没有 `image_gen`。
 - 用户确认方向后，再做小步原型：先选一个效果、明确范围、本地验证（含键盘 / 触屏 / reduced-motion），然后更新项目记忆并汇报。
 
 ### 仍需用户确认
@@ -130,6 +153,8 @@
 3. 先做哪个方向：内嵌悬停显现，还是空间深度滚动？具体想参考哪一种效果？
 4. 是否接受当前占位页的文案和样式（还是直接重做）？
 5. `AGENTS.md` 中「AI 起草 / 待确认」的默认质量约定与工作流是否认可、需要修改哪些？
+6. 是否现在补齐 `oil-motion` 的运行依赖（Pillow / numpy / PyYAML、ffmpeg / ffprobe、Node 22.18+）并做一次快速验证？若要用 AI 生成素材，是否已有 ZenMux API Key？
+7. `ian-xiaohei-illustrations` 原文用的 `image_gen` 在当前 DSH 中不存在；实际生图时是否改用现有图像生成能力（例如 bailian-gen）来适配？
 
 ## 制作历史（可追溯）
 
@@ -160,10 +185,20 @@
 - 状态：已执行；只作存档，未用到网站页面。
 - 来源：用户请求、Git log、GitHub API、本地文件系统。
 
-### 2026-12-31 · 第 4 部分 — 跨对话项目记忆整理（本轮）
+### 2026-12-31 · 第 4 部分 — 跨对话项目记忆整理
 
 - 做了什么：按用户粘贴的新要求，检查项目结构、文件状态、Git 与线上；把 `project_memory.md` 改名为 `PROJECT_MEMORY.md`；重写为「当前快照 → 已确认决定 → AI 建议/待确认 → 制作与验收状态 → 参考资料与 skills → 踩过的坑 → 下一步边界 → 制作历史」；把 `AGENTS.md` 收短为入口，明确授权边界与完成标准。
 - 明确没做：没有改 `index.html`、`README.md`、`references/`、`.gitignore`、依赖、GitHub 设置或 Pages 配置。
 - 验证已完成：章节齐全，内部链接与路径存在，`git diff --check` 通过；改动只涉及两份文档，未改产品文件；线上仍 HTTP 200。第一次整理提交 `60da115`，之后的小修正见 `git log`。
 - 状态：已整理，待用户验收。
 - 来源：用户本轮 RTFD 指令、`git status`、`git log`、GitHub API、`gh api`、`curl`。
+
+### 2026-12-31 · 第 5 部分 — 安装 oil-motion 与 ian-xiaohei-illustrations
+
+- 用户给出 <https://github.com/oil-oil/oil-motion> 和 <https://github.com/helloianneo/ian-xiaohei-illustrations>，要求下载其中的 skill 功能。
+- 通过 GitHub API 读取仓库树与 SKILL.md；下载 tarball 并解压：oil-motion commit `e89f2344`（约 2.95 MB 压缩包）、ian commit `0741fd1a`（约 21 MB 压缩包）。
+- 安装到 `~/.dsh/skills/oil-motion/`（86 个文件，3.5 MB）和 `~/.dsh/skills/ian-xiaohei-illustrations/`（23 个文件，13 MB）；两个名字已出现在 DSH 可用技能目录。
+- 环境检查：Python 3.14.10 可用；Node v22.14.0；Pillow / numpy / PyYAML 与 ffmpeg / ffprobe 缺失；当前 DSH 无 `image_gen` 工具。**本轮未安装依赖，未运行这两个 skill。**
+- 明确没做：没有改 `index.html`、`README.md`、`references/`、`.gitignore` 或部署配置；只更新了 `PROJECT_MEMORY.md` 和 `AGENTS.md` 的安装记录。
+- 状态：已安装，待用户验收/使用前还需要确认依赖与生图工具。
+- 来源：用户消息 2026-12-31、GitHub API（commits e89f2344 / 0741fd1a）、本地文件系统、技能目录、环境检查命令。
