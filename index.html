@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>欢迎进入李淼的秘密花园</title>
-  <meta name="description" content="欢迎进入李淼的秘密花园——一束暖光照亮夜色里的彩色雏菊小花园。">
+  <title>Hi，我是李淼。 · Michi</title>
+  <meta name="description" content="Hi，我是李淼。这里是 Michi 的彩色雏菊秘密花园。">
   <meta name="theme-color" content="#041310">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
@@ -74,6 +74,12 @@
       font-weight: 400 700;
       font-display: swap;
     }
+    @font-face {
+      font-family: "ZCOOL KuaiLe";
+      src: url("assets/fonts/ZCOOLKuaiLe-subset.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
 
     .hero {
       position: fixed;
@@ -82,7 +88,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: clamp(74px, 12.5vh, 128px) 20px 0;
+      justify-content: center;
+      padding: 0 20px 10vh;
       color: #fff5de;
       font-family: "Host Grotesk", "PingFang SC", "Hiragino Sans GB", sans-serif;
       text-align: center;
@@ -92,11 +99,8 @@
     .hero::before {
       position: absolute;
       z-index: -1;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: min(74vh, 670px);
-      background: radial-gradient(58% 68% at 50% 32%, rgba(1, 13, 10, 0.64) 0%, rgba(1, 14, 11, 0.28) 53%, transparent 80%);
+      inset: 0;
+      background: radial-gradient(55% 55% at 50% 48%, rgba(1, 13, 10, 0.66) 0%, rgba(1, 14, 11, 0.34) 48%, transparent 78%);
       content: "";
       pointer-events: none;
     }
@@ -104,61 +108,53 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: heroEnter 1.35s 0.12s both cubic-bezier(0.22, 0.8, 0.24, 1);
+      animation: heroEnter 0.58s 0.04s both cubic-bezier(0.22, 0.8, 0.24, 1);
     }
-    .hero__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: clamp(10px, 1.4vw, 20px);
-      margin: 0;
-      color: rgba(247, 226, 178, 0.7);
-      font-size: clamp(0.54rem, 0.7vw, 0.69rem);
-      font-weight: 500;
-      letter-spacing: 0.34em;
-      line-height: 1;
-      text-shadow: 0 1px 12px rgba(0, 12, 8, 0.6);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .hero__eyebrow::before,
-    .hero__eyebrow::after {
-      display: block;
-      width: clamp(24px, 4vw, 68px);
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(241, 201, 125, 0.7));
-      content: "";
-    }
-    .hero__eyebrow::after { transform: scaleX(-1); }
     .hero__title {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: clamp(20px, 3vh, 34px) 0 0;
-      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-      font-weight: 600;
-      line-height: 1;
+      gap: clamp(12px, 1.9vh, 22px);
+      margin: 0;
+      text-align: center;
     }
-    .hero__welcome {
-      color: #f7eacb;
-      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-      font-size: clamp(1rem, 1.68vw, 1.45rem);
-      font-weight: 500;
-      letter-spacing: 0.55em;
-      text-indent: 0.55em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 2px 18px rgba(0, 10, 7, 0.74);
-    }
-    .hero__name {
-      margin-top: clamp(12px, 1.8vh, 20px);
-      color: #fff6de;
-      font-size: clamp(2.75rem, 7.5vw, 6.75rem);
-      letter-spacing: 0.01em;
-      line-height: 0.98;
+
+    .hero__hi {
+      display: block;
+      color: #ffd35e;
+      font-family: "ZCOOL KuaiLe", "Yuanti SC", "PingFang SC", sans-serif;
+      font-size: clamp(7rem, 16.5vw, 15rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.68;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 0 46px rgba(255, 225, 155, 0.34), 0 3px 18px rgba(0, 12, 8, 0.62);
+      background: linear-gradient(180deg, #fff4b5 0%, #ffdd76 55%, #f4b53a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: clamp(5px, 0.7vw, 10px) #0e3a2a;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 7px 0 #09281d) drop-shadow(0 18px 14px rgba(0, 0, 0, 0.38));
+      transform: rotate(-5deg);
     }
-    .hero__name em {
-      color: #f2d492;
-      font-style: normal;
+    .hero__iam {
+      display: inline-block;
+      margin: 0;
+      color: #fff7de;
+      font-family: "ZCOOL KuaiLe", "Yuanti SC", "PingFang SC", sans-serif;
+      font-size: clamp(2.2rem, 4.8vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #fffdf1 0%, #ffe7aa 55%, #f6cf78 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: clamp(2.5px, 0.22vw, 3.5px) #0e3a2a;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 5px 0 #09281d) drop-shadow(0 11px 12px rgba(0, 0, 0, 0.3));
+      transform: rotate(2.2deg);
     }
 
     .enter-wrap {
@@ -171,7 +167,7 @@
       transition: opacity 0.45s ease, transform 0.75s cubic-bezier(0.2, 0.75, 0.2, 1);
     }
     .enter-wrap > .garden-button {
-      animation: buttonEnter 1.05s 0.7s both cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: buttonEnter 0.55s 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .garden-button {
       display: flex;
@@ -251,20 +247,16 @@
     }
 
     @media (max-width: 700px) {
-      .hero { padding-top: clamp(70px, 12vh, 104px); }
-      .hero__eyebrow { gap: 9px; font-size: 0.49rem; letter-spacing: 0.23em; }
-      .hero__eyebrow::before, .hero__eyebrow::after { width: 22px; }
-      .hero__welcome { font-size: clamp(0.94rem, 3.7vw, 1.12rem); letter-spacing: 0.48em; text-indent: 0.48em; }
-      .hero__name { font-size: clamp(2.75rem, 11.6vw, 3.6rem); }
+      .hero { padding: 0 14px 9vh; }
+      .hero__hi { font-size: clamp(6.2rem, 22vw, 10rem); }
+      .hero__iam { font-size: clamp(2rem, 8.3vw, 2.8rem); }
       .enter-wrap { bottom: max(86px, env(safe-area-inset-bottom)); }
     }
 
     @media (max-height: 620px) {
-      .hero { padding-top: 34px; }
-      .hero__title { margin-top: 14px; }
-      .hero__welcome { font-size: 0.86rem; }
-      .hero__name { margin-top: 8px; font-size: clamp(2.2rem, 6.4vw, 4.1rem); }
-      .hero::before { height: 86vh; }
+      .hero { padding: 0 14px 4vh; }
+      .hero__hi { font-size: clamp(4.4rem, 17vh, 7.5rem); }
+      .hero__iam { font-size: clamp(1.55rem, 4.8vh, 2.45rem); }
       .enter-wrap { bottom: 22px; }
     }
 
@@ -277,16 +269,14 @@
 <body>
   <main>
     <canvas id="garden-canvas" role="img" tabindex="0"
-            aria-describedby="garden-description"
-            title="点击一朵飘起的小花，让它停在半空；再点一下，继续飘。"></canvas>
+            aria-describedby="garden-description"></canvas>
     <p class="sr-only" id="garden-description">夜色里的彩色雏菊小花园。一束暖光照亮花园，雏菊一朵朵开满整页，随后整朵小花向上飘。点击一朵小花可以让它停在半空，再点一下继续飘；空格键或 P 键可以停住或继续整个花园。</p>
 
     <header class="hero" id="hero">
       <div class="hero__inner">
-        <p class="hero__eyebrow" aria-hidden="true">Welcome to the secret garden</p>
-        <h1 class="hero__title" aria-label="欢迎进入李淼的秘密花园">
-          <span class="hero__welcome" aria-hidden="true">欢迎进入</span>
-          <span class="hero__name" aria-hidden="true">李淼的<em>秘密花园</em></span>
+        <h1 class="hero__title" aria-label="Hi，我是李淼。">
+          <span class="hero__hi" aria-hidden="true">Hi</span>
+          <span class="hero__iam" aria-hidden="true">我是李淼。</span>
         </h1>
       </div>
     </header>
@@ -340,7 +330,6 @@
 
       let flowers = [];
       let floaters = [];
-      let floaterSpawnClock = 0;
       let flowerImages = [];
       let beamLayer = null;
 
@@ -423,8 +412,8 @@
             phase: random() * TAU,
             sway: 0.006 + random() * 0.018,
             swaySpeed: 0.45 + random() * 0.55,
-            start: 0.78 + d * 8.8 + random() * 1.2,
-            duration: 1.3 + random() * 1.25,
+            start: 0.06 + d * 0.32 + random() * 0.12,
+            duration: 0.25 + random() * 0.2,
           });
         }
 
@@ -446,14 +435,20 @@
             phase: random() * TAU,
             sway: 0.009 + random() * 0.018,
             swaySpeed: 0.55 + random() * 0.5,
-            start: 0.78 + d * 8.8 + random() * 1.2,
-            duration: 1.3 + random() * 1.25,
+            start: 0.06 + d * 0.32 + random() * 0.12,
+            duration: 0.25 + random() * 0.2,
           });
         }
 
         flowers.sort((a, b) => a.y - b.y);
+        const lastBloom = flowers.reduce((m, f) => Math.max(m, f.start + f.duration), 0);
+        const compress = 0.96 / Math.max(0.001, lastBloom);
+        for (const f of flowers) {
+          f.start *= compress;
+          f.duration *= compress;
+        }
         flowerCount = flowers.length;
-        readyElapsed = flowers.reduce((m, f) => Math.max(m, f.start + f.duration), 0);
+        readyElapsed = 0.96;
       }
 
       // A soft cone of evening light, pre-rendered once per size. Several
@@ -525,7 +520,6 @@
         buildFlowers();
         buildBeam();
         floaters = [];
-        floaterSpawnClock = 0;
         hovered = null;
       }
 
@@ -533,18 +527,11 @@
       // Whole little daisies floating upward
       // ----------------------------------------------------------------
 
-      const FLOATER_MAX = 150;
+      const FLOATER_MAX = 220;
       const motionRandom = mulberry32(60421);
 
       function spawnFloater() {
-        let flower = null;
-        for (let tries = 0; tries < 32; tries++) {
-          const candidate = flowers[Math.floor(motionRandom() * flowers.length)];
-          if (candidate && elapsed >= candidate.start + candidate.duration * 0.92) {
-            flower = candidate;
-            break;
-          }
-        }
+        const flower = flowers[Math.floor(motionRandom() * flowers.length)];
         if (!flower) return false;
 
         let slot = floaters.find((p) => !p.active);
@@ -574,6 +561,7 @@
           sway: 6 + r() * 14,
           vx: (r() - 0.5) * 9 + 1.5,
           speed: 25 + r() * 26 + flower.radius * 0.22,
+          boost: 150 + r() * 240,
           alpha: 0.82 + r() * 0.18,
           hitR: size * 0.43 + 4,
         });
@@ -594,22 +582,19 @@
       }
 
       function updateFloaters(dt) {
-        if (elapsed < 1) return;
+        if (elapsed < 0.08) return;
 
-        const ready = flowers.reduce((n, f) => n + (elapsed >= f.start + f.duration * 0.92 ? 1 : 0), 0);
-        const readyFraction = ready / flowers.length;
-
-        if (readyFraction > 0) {
-          floaterSpawnClock += dt * (0.4 + readyFraction * 5.4);
-          let safe = 0;
-          while (floaterSpawnClock >= 1 && safe < 12) {
-            if (!spawnFloater()) {
-              floaterSpawnClock = 0;
-              break;
-            }
-            floaterSpawnClock -= 1;
-            safe += 1;
-          }
+        // A full, one-second updraft: fill the whole page with 220 whole
+        // daisies by 0.92s (not 150 over half a minute).
+        const burst = clamp((elapsed - 0.08) / 0.84, 0, 1);
+        const target = Math.round(FLOATER_MAX * easeOutCubic(burst));
+        let activeCount = 0;
+        for (const p of floaters) if (p.active) activeCount += 1;
+        let guard = 0;
+        while (activeCount < target && guard < FLOATER_MAX) {
+          if (!spawnFloater()) break;
+          activeCount += 1;
+          guard += 1;
         }
 
         for (const p of floaters) {
@@ -617,7 +602,8 @@
           p.phase += p.frequency * dt;
           p.rot += p.spin * dt;
           p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
-          p.y -= p.speed * dt;
+          p.boost *= Math.exp(-3.1 * dt);
+          p.y -= (p.speed + p.boost) * dt;
 
           if (p.x < -70) p.x = W + 70;
           if (p.x > W + 70) p.x = -70;
@@ -708,9 +694,9 @@
       // ----------------------------------------------------------------
 
       function lightAmount() {
-        const rise = easeOutCubic(clamp(elapsed / 1.8, 0, 1));
-        const after = lerp(1, 0.78, smoothstep(11, 18, elapsed));
-        const breathe = 0.94 + 0.06 * Math.sin(elapsed * 0.6);
+        const rise = easeOutCubic(clamp(elapsed / 0.24, 0, 1));
+        const after = lerp(1, 0.78, smoothstep(1.2, 4.2, elapsed));
+        const breathe = 0.96 + 0.04 * Math.sin(elapsed * 0.8);
         return rise * after * breathe;
       }
       function lerp(a, b, t) { return a + (b - a) * t; }
@@ -735,6 +721,34 @@
           ctx.globalAlpha = amount;
           ctx.drawImage(beamLayer, 0, 0, W, H);
         }
+        ctx.restore();
+      }
+
+      function drawBurst() {
+        if (elapsed > 1.15) return;
+        const t = clamp(elapsed / 0.95, 0, 1);
+        if (t <= 0) return;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+
+        const flash = Math.sin(Math.PI * t);
+        const fg = ctx.createRadialGradient(
+          W * 0.5, H * 0.64, 0,
+          W * 0.5, H * 0.64, Math.max(W, H) * 0.66
+        );
+        fg.addColorStop(0, `rgba(255, 243, 196, ${(0.12 * flash).toFixed(3)})`);
+        fg.addColorStop(0.5, `rgba(255, 209, 128, ${(0.07 * flash).toFixed(3)})`);
+        fg.addColorStop(1, "rgba(255, 170, 86, 0)");
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, 0, W, H);
+
+        const ring = easeOutCubic(t);
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H * 0.94, Math.min(W, H) * 0.05 + ring * Math.max(W, H) * 0.76, 0, TAU);
+        ctx.strokeStyle = `rgba(255, 239, 183, ${(0.26 * (1 - t)).toFixed(3)})`;
+        ctx.lineWidth = 2 + 8 * (1 - t);
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -811,6 +825,7 @@
 
         ctx.clearRect(0, 0, W, H);
         drawLight(lightAmount());
+        drawBurst();
         drawFlowers();
         drawFloaters(elapsed);
 
@@ -834,12 +849,10 @@
         reduced = event.matches;
         if (reduced) {
           elapsed = readyElapsed + 0.5;
-          floaterSpawnClock = 0;
           prepopulateReducedFloaters();
         } else {
           elapsed = 0;
           floaters = [];
-          floaterSpawnClock = 0;
         }
         lastFrame = 0;
       });
@@ -902,7 +915,6 @@
         reset: () => {
           elapsed = 0;
           floaters = [];
-          floaterSpawnClock = 0;
           hovered = null;
           allStill = false;
           lastFrame = 0;
